@@ -9,7 +9,7 @@
   let { views, active = views[0]?.id, onSelect } = $props();
 </script>
 
-<div class="flex items-center gap-1 overflow-x-auto" role="tablist" aria-label="Views">
+<div class="flex items-center gap-1 overflow-x-auto" role="tablist" aria-label="Visualizações">
   {#each views as v (v.id)}
     {@const isActive = v.id === active}
     <button

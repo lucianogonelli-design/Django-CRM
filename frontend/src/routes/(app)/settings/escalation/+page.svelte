@@ -52,7 +52,7 @@
 
   $effect(() => {
     if (form?.success) {
-      toast.success('Escalation policy saved');
+      toast.success('Política de escalonamento salva');
       dialogOpen = false;
       invalidateAll();
     } else if (form?.error) {
@@ -64,12 +64,12 @@
 </script>
 
 <svelte:head>
-  <title>Escalation Policies - Settings - BottleCRM</title>
+  <title>Políticas de escalonamento - Configurações - BottleCRM</title>
 </svelte:head>
 
 <PageHeader
-  title="Escalation"
-  subtitle="When a ticket breaches its first-response or resolution SLA, the configured policy fires once per cooldown window"
+  title="Escalonamento"
+  subtitle="Quando um ticket viola o SLA de primeira resposta ou de resolução, a política configurada dispara uma vez por janela de espera"
 />
 
 <div class="flex-1 p-4 md:p-6 lg:p-8">
@@ -80,9 +80,7 @@
       <div class="flex gap-2">
         <AlertTriangle class="h-4 w-4 flex-shrink-0" />
         <div>
-          The escalation scanner runs every 5 minutes via Celery beat. A ticket is
-          escalated at most once every 60 minutes and at most 3 times total.
-          Tickets without a configured policy for their priority are skipped.
+          O verificador de escalonamento roda a cada 5 minutos via Celery beat. Um ticket é escalonado no máximo uma vez a cada 60 minutos e no máximo 3 vezes no total. Tickets sem política configurada para sua prioridade são ignorados.
         </div>
       </div>
     </section>
@@ -93,19 +91,17 @@
       <header class="flex items-center justify-between border-b border-[var(--border-default)] p-4">
         <div>
           <h2 class="text-base font-medium text-[var(--text-primary)]">
-            Policies by priority
+            Políticas por prioridade
           </h2>
           <p class="text-sm text-[var(--text-secondary)]">
-            One policy per priority. Each policy chooses what happens on a
-            first-response breach and a resolution breach independently.
+            Uma política por prioridade. Cada política define o que acontece em uma violação de primeira resposta e de resolução, de forma independente.
           </p>
         </div>
       </header>
 
       {#if policies.length === 0 && missingPriorities.length === priorities.length}
         <div class="p-6 text-center text-sm text-[var(--text-secondary)]">
-          No policies configured yet. Add one for each priority you want to
-          escalate.
+          Nenhuma política configurada ainda. Adicione uma para cada prioridade que deseja escalonar.
         </div>
       {/if}
 
@@ -132,20 +128,20 @@
                 value={policy.is_active === false ? 'false' : 'true'}
               />
               {#if policy.is_active === false}
-                <span class="text-xs text-[var(--text-secondary)]">(Inactive)</span>
+                <span class="text-xs text-[var(--text-secondary)]">(Inativo)</span>
               {/if}
             </div>
             <div class="flex items-center gap-1">
               <Button type="submit" size="sm" class="gap-1">
                 <Save class="h-3.5 w-3.5" />
-                Save
+                Salvar
               </Button>
             </div>
           </div>
 
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div class="space-y-1.5">
-              <Label class="text-xs">First-response breach</Label>
+              <Label class="text-xs">Violação de primeira resposta</Label>
               <select
                 name="first_response_action"
                 value={policy.first_response_action}
@@ -160,7 +156,7 @@
                 value={policy.first_response_target?.id || ''}
                 class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-3 py-2 text-sm"
               >
-                <option value="">— Target user —</option>
+                <option value="">— Usuário alvo —</option>
                 {#each profiles as p (p.id)}
                   <option value={p.id}>{p.name}</option>
                 {/each}
@@ -168,7 +164,7 @@
             </div>
 
             <div class="space-y-1.5">
-              <Label class="text-xs">Resolution breach</Label>
+              <Label class="text-xs">Violação de resolução</Label>
               <select
                 name="resolution_action"
                 value={policy.resolution_action}
@@ -183,7 +179,7 @@
                 value={policy.resolution_target?.id || ''}
                 class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-3 py-2 text-sm"
               >
-                <option value="">— Target user —</option>
+                <option value="">— Usuário alvo —</option>
                 {#each profiles as p (p.id)}
                   <option value={p.id}>{p.name}</option>
                 {/each}
@@ -191,13 +187,13 @@
             </div>
 
             <div class="space-y-1.5 md:col-span-2">
-              <Label class="text-xs">CC team (optional)</Label>
+              <Label class="text-xs">Equipe em cópia (opcional)</Label>
               <select
                 name="notify_team_id"
                 value={policy.notify_team?.id || ''}
                 class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-3 py-2 text-sm"
               >
-                <option value="">— None —</option>
+                <option value="">— Nenhum —</option>
                 {#each teams as t (t.id)}
                   <option value={t.id}>{t.name}</option>
                 {/each}
@@ -209,7 +205,7 @@
 
       {#if missingPriorities.length > 0}
         <div class="border-t border-[var(--border-default)] p-4">
-          <p class="mb-2 text-xs text-[var(--text-secondary)]">Missing policies:</p>
+          <p class="mb-2 text-xs text-[var(--text-secondary)]">Políticas ausentes:</p>
           <div class="flex flex-wrap gap-2">
             {#each missingPriorities as priority (priority)}
               <Button
@@ -229,7 +225,7 @@
 
     {#if policies.length > 0}
       <section class="rounded-lg border border-[var(--border-default)] bg-[var(--surface-default)] p-4">
-        <h3 class="mb-3 text-sm font-medium text-[var(--text-primary)]">Delete a policy</h3>
+        <h3 class="mb-3 text-sm font-medium text-[var(--text-primary)]">Excluir uma política</h3>
         <div class="flex flex-wrap gap-2">
           {#each policies as policy (policy.id)}
             <form method="POST" action="?/delete" use:enhance class="inline">
@@ -254,9 +250,9 @@
 <Dialog.Root bind:open={dialogOpen}>
   <Dialog.Content class="sm:max-w-md">
     <Dialog.Header>
-      <Dialog.Title>New escalation policy</Dialog.Title>
+      <Dialog.Title>Nova política de escalonamento</Dialog.Title>
       <Dialog.Description>
-        Add an escalation policy for {dialogPriority} tickets.
+        Adicione uma política de escalonamento para tickets de prioridade {dialogPriority}.
       </Dialog.Description>
     </Dialog.Header>
 
@@ -274,7 +270,7 @@
       <input type="hidden" name="is_active" value="true" />
 
       <div class="space-y-1.5">
-        <Label class="text-xs">First-response action</Label>
+        <Label class="text-xs">Ação de primeira resposta</Label>
         <select
           name="first_response_action"
           bind:value={dialogFirstAction}
@@ -289,7 +285,7 @@
           bind:value={dialogFirstTargetId}
           class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-3 py-2 text-sm"
         >
-          <option value="">— Target user —</option>
+          <option value="">— Usuário alvo —</option>
           {#each profiles as p (p.id)}
             <option value={p.id}>{p.name}</option>
           {/each}
@@ -297,7 +293,7 @@
       </div>
 
       <div class="space-y-1.5">
-        <Label class="text-xs">Resolution action</Label>
+        <Label class="text-xs">Ação de resolução</Label>
         <select
           name="resolution_action"
           bind:value={dialogResolutionAction}
@@ -312,7 +308,7 @@
           bind:value={dialogResolutionTargetId}
           class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-3 py-2 text-sm"
         >
-          <option value="">— Target user —</option>
+          <option value="">— Usuário alvo —</option>
           {#each profiles as p (p.id)}
             <option value={p.id}>{p.name}</option>
           {/each}
@@ -320,13 +316,13 @@
       </div>
 
       <div class="space-y-1.5">
-        <Label class="text-xs">CC team (optional)</Label>
+        <Label class="text-xs">Equipe em cópia (opcional)</Label>
         <select
           name="notify_team_id"
           bind:value={dialogNotifyTeamId}
           class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-3 py-2 text-sm"
         >
-          <option value="">— None —</option>
+          <option value="">— Nenhum —</option>
           {#each teams as t (t.id)}
             <option value={t.id}>{t.name}</option>
           {/each}
@@ -335,9 +331,9 @@
 
       <Dialog.Footer>
         <Button type="button" variant="outline" onclick={() => (dialogOpen = false)}>
-          Cancel
+          Cancelar
         </Button>
-        <Button type="submit">Create</Button>
+        <Button type="submit">Criar</Button>
       </Dialog.Footer>
     </form>
   </Dialog.Content>

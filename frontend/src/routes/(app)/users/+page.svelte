@@ -83,21 +83,21 @@
   $effect(() => {
     if (form?.success) {
       if (form.action === 'add_user') {
-        toast.success('Member added successfully');
+        toast.success('Membro adicionado com sucesso');
       } else if (form.action === 'create_team') {
-        toast.success('Team created successfully');
+        toast.success('Equipe criada com sucesso');
         teamDialogOpen = false;
         editingTeam = null;
       } else if (form.action === 'update_team') {
-        toast.success('Team updated successfully');
+        toast.success('Equipe atualizada com sucesso');
         teamDialogOpen = false;
         editingTeam = null;
       } else if (form.action === 'delete_team') {
-        toast.success('Team deleted successfully');
+        toast.success('Equipe excluída com sucesso');
       } else if (form.action === 'remove_user') {
-        toast.success('User deactivated');
+        toast.success('Usuário desativado');
       } else if (form.action === 'activate_user') {
-        toast.success('User activated');
+        toast.success('Usuário ativado');
       }
       invalidateAll();
     } else if (form?.error) {
@@ -220,12 +220,12 @@
 </script>
 
 <svelte:head>
-  <title>Users & Teams - BottleCRM</title>
+  <title>Usuários e equipes - BottleCRM</title>
 </svelte:head>
 
-<PageHeader title="Users & Teams" subtitle="Manage users and teams in your organization">
+<PageHeader title="Usuários e equipes" subtitle="Gerencie usuários e equipes na sua organização">
   {#snippet tabs()}
-    <ViewTabs views={[{ id: 'all', label: 'All', count: users.length }]} active="all" />
+    <ViewTabs views={[{ id: 'all', label: 'Todos', count: users.length }]} active="all" />
   {/snippet}
 </PageHeader>
 
@@ -257,7 +257,7 @@
           </Tabs.Trigger>
           <Tabs.Trigger value="teams" class="gap-2">
             <UsersRound class="h-4 w-4" />
-            Teams
+            Equipes
           </Tabs.Trigger>
         </Tabs.List>
 
@@ -274,10 +274,10 @@
                 </div>
                 <div>
                   <h3 class="text-[16px] font-medium leading-[1.3] text-[color:var(--text-primary)]">
-                    Add New Member
+                    Adicionar novo membro
                   </h3>
                   <p class="text-[12px] text-[color:var(--text-muted)]">
-                    Invite a user to join your organization
+                    Convide um usuário para ingressar na sua organização
                   </p>
                 </div>
               </div>
@@ -288,7 +288,7 @@
                 class="flex flex-col gap-4 sm:flex-row sm:items-end"
               >
                 <div class="flex-1">
-                  <Label class="" for="add-user-email">Email Address *</Label>
+                  <Label class="" for="add-user-email">Endereço de e-mail *</Label>
                   <Input
                     id="add-user-email"
                     name="email"
@@ -299,19 +299,19 @@
                   />
                 </div>
                 <div class="sm:w-40">
-                  <Label class="" for="add-user-role">Role</Label>
+                  <Label class="" for="add-user-role">Papel</Label>
                   <select
                     id="add-user-role"
                     name="role"
                     class="border-input bg-background ring-offset-background focus-visible:ring-ring mt-1.5 flex h-10 w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
-                    <option value="USER">User</option>
-                    <option value="ADMIN">Admin</option>
+                    <option value="USER">Usuário</option>
+                    <option value="ADMIN">Administrador</option>
                   </select>
                 </div>
                 <Button type="submit">
                   <Plus class="mr-2 h-4 w-4" />
-                  Add Member
+                  Adicionar membro
                 </Button>
               </form>
           </SectionCard>
@@ -330,7 +330,7 @@
                     Team Members
                   </h3>
                   <p class="text-[12px] text-[color:var(--text-muted)]">
-                    {users.length} member{users.length !== 1 ? 's' : ''} in your organization
+                    {users.length} membro{users.length !== 1 ? 's' : ''} na sua organização
                   </p>
                 </div>
               </div>
@@ -339,10 +339,10 @@
                 <Table.Root>
                   <Table.Header>
                     <Table.Row>
-                      <Table.Head class="w-[300px]">Member</Table.Head>
-                      <Table.Head>Role</Table.Head>
-                      <Table.Head>Joined</Table.Head>
-                      <Table.Head class="w-[80px]">Actions</Table.Head>
+                      <Table.Head class="w-[300px]">Membro</Table.Head>
+                      <Table.Head>Papel</Table.Head>
+                      <Table.Head>Ingressou</Table.Head>
+                      <Table.Head class="w-[80px]">Ações</Table.Head>
                     </Table.Row>
                   </Table.Header>
                   <Table.Body>
@@ -364,11 +364,11 @@
                               <div class="flex items-center gap-2">
                                 <span class="text-foreground font-medium">{user.name}</span>
                                 {#if user.isSelf}
-                                  <Badge variant="secondary" class="text-xs">You</Badge>
+                                  <Badge variant="secondary" class="text-xs">Você</Badge>
                                 {/if}
                                 {#if !user.isActive}
                                   <Badge variant="outline" class="text-muted-foreground text-xs"
-                                    >Inactive</Badge
+                                    >Inativo</Badge
                                   >
                                 {/if}
                               </div>
@@ -410,8 +410,8 @@
                                 name="role"
                                 class="border-input bg-background h-8 rounded-md border px-2 text-sm"
                               >
-                                <option value="USER" selected={user.role === 'USER'}>User</option>
-                                <option value="ADMIN" selected={user.role === 'ADMIN'}>Admin</option
+                                <option value="USER" selected={user.role === 'USER'}>Usuário</option>
+                                <option value="ADMIN" selected={user.role === 'ADMIN'}>Administrador</option
                                 >
                               </select>
                               <Button type="submit" size="icon" class="h-7 w-7" variant="default">
@@ -444,7 +444,7 @@
                               size="icon"
                               class="h-8 w-8 text-[var(--color-success-default)] hover:bg-[var(--color-success-light)]"
                               onclick={() => handleActivateUser(user.id)}
-                              title="Activate user"
+                              title="Ativar usuário"
                             >
                               <UserCheck class="h-4 w-4" />
                             </Button>
@@ -453,25 +453,25 @@
                             <AlertDialog.Root>
                               <AlertDialog.Trigger
                                 class="text-destructive hover:bg-destructive/10 inline-flex h-8 w-8 items-center justify-center rounded-md"
-                                title="Deactivate user"
+                                title="Desativar usuário"
                               >
                                 <Trash2 class="h-4 w-4" />
                               </AlertDialog.Trigger>
                               <AlertDialog.Content>
                                 <AlertDialog.Header>
-                                  <AlertDialog.Title>Deactivate Team Member</AlertDialog.Title>
+                                  <AlertDialog.Title>Desativar membro da equipe</AlertDialog.Title>
                                   <AlertDialog.Description>
-                                    Are you sure you want to deactivate <strong>{user.name}</strong
-                                    >? They will no longer be able to access the organization.
+                                    Tem certeza de que deseja desativar <strong>{user.name}</strong
+                                    >? Essa pessoa não poderá mais acessar a organização.
                                   </AlertDialog.Description>
                                 </AlertDialog.Header>
                                 <AlertDialog.Footer>
-                                  <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+                                  <AlertDialog.Cancel>Cancelar</AlertDialog.Cancel>
                                   <Button
                                     variant="destructive"
                                     onclick={() => handleRemoveUser(user.id)}
                                   >
-                                    Deactivate
+                                    Desativar
                                   </Button>
                                 </AlertDialog.Footer>
                               </AlertDialog.Content>
@@ -485,7 +485,7 @@
                       <Table.Row>
                         <Table.Cell colspan={4} class="py-8 text-center">
                           <Users class="text-muted-foreground/50 mx-auto h-8 w-8" />
-                          <p class="text-muted-foreground mt-2 text-sm">No team members found</p>
+                          <p class="text-muted-foreground mt-2 text-sm">Nenhum membro de equipe encontrado</p>
                         </Table.Cell>
                       </Table.Row>
                     {/if}
@@ -500,14 +500,14 @@
           <!-- Header with Create Button -->
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-lg font-semibold">Teams</h2>
+              <h2 class="text-lg font-semibold">Equipes</h2>
               <p class="text-muted-foreground text-sm">
-                Create teams to group users for assignments and access control.
+                Crie equipes para agrupar usuários para atribuições e controle de acesso.
               </p>
             </div>
             <Button onclick={openCreateTeamDialog}>
               <Plus class="mr-2 h-4 w-4" />
-              Create Team
+              Criar equipe
             </Button>
           </div>
 
@@ -526,14 +526,13 @@
               >
                 <UsersRound class="h-8 w-8 text-[var(--color-primary-default)]" />
               </div>
-              <h3 class="mb-2 text-lg font-semibold">No teams yet</h3>
+              <h3 class="mb-2 text-lg font-semibold">Nenhuma equipe ainda</h3>
               <p class="text-muted-foreground mx-auto mb-6 max-w-sm text-sm">
-                Teams help you organize users and manage access to records. Create your first team
-                to get started.
+                As equipes ajudam a organizar usuários e gerenciar o acesso aos registros. Crie sua primeira equipe para começar.
               </p>
               <Button onclick={openCreateTeamDialog}>
                 <Plus class="mr-2 h-4 w-4" />
-                Create Your First Team
+                Crie sua primeira equipe
               </Button>
             </SectionCard>
           {/if}

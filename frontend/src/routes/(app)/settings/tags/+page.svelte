@@ -89,7 +89,7 @@
         archive: 'Tag archived successfully',
         restore: 'Tag restored successfully'
       };
-      toast.success(messages[form.action] || 'Operation successful');
+      toast.success(messages[form.action] || 'Operação concluída com sucesso');
       closeDialogs();
       invalidateAll();
     } else if (form?.error) {
@@ -159,7 +159,7 @@
 
 <PageHeader
   title="Tags"
-  subtitle="Create and manage tags to organize contacts, companies, deals, and tickets."
+  subtitle="Crie e gerencie tags para organizar contatos, empresas, negócios e tickets."
 >
   {#snippet actions()}
     <Button
@@ -167,7 +167,7 @@
       class="border-0 bg-[var(--color-primary-default)] text-white hover:bg-[var(--color-primary-dark)]"
     >
       <Plus class="mr-2 h-4 w-4" />
-      Create tag
+      Criar tag
     </Button>
   {/snippet}
 </PageHeader>
@@ -180,7 +180,7 @@
         <Search class="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
         <Input
           type="text"
-          placeholder="Search tags..."
+          placeholder="Buscar tags..."
           bind:value={searchQuery}
           class="bg-background h-9 pl-9"
         />
@@ -215,22 +215,21 @@
             <Tag class="text-muted-foreground h-7 w-7" />
           </div>
           {#if searchQuery}
-            <h3 class="text-foreground text-lg font-medium">No tags found</h3>
+            <h3 class="text-foreground text-lg font-medium">Nenhuma tag encontrada</h3>
             <p class="text-muted-foreground mt-1 text-sm">
-              No tags match "{searchQuery}". Try a different search term.
+              Nenhuma tag corresponde a "{searchQuery}". Tente outro termo de busca.
             </p>
           {:else}
-            <h3 class="text-foreground text-lg font-medium">No tags yet</h3>
+            <h3 class="text-foreground text-lg font-medium">Nenhuma tag ainda</h3>
             <p class="text-muted-foreground mt-1 max-w-sm text-sm">
-              Tags help you organize and filter your CRM records. Create your first tag to get
-              started.
+              As tags ajudam a organizar e filtrar seus registros do CRM. Crie sua primeira tag para começar.
             </p>
             <Button
               onclick={openCreate}
               class="mt-4 border-0 bg-[var(--color-primary-default)] text-white hover:bg-[var(--color-primary-dark)]"
             >
               <Plus class="mr-2 h-4 w-4" />
-              Create tag
+              Criar tag
             </Button>
           {/if}
         </div>
@@ -242,17 +241,17 @@
                 <th
                   class="text-muted-foreground px-4 py-3 text-left text-xs font-semibold tracking-wider uppercase"
                 >
-                  Tag name
+                  Nome da tag
                 </th>
                 <th
                   class="text-muted-foreground px-4 py-3 text-left text-xs font-semibold tracking-wider uppercase"
                 >
-                  Description
+                  Descrição
                 </th>
                 <th
                   class="text-muted-foreground px-4 py-3 text-right text-xs font-semibold tracking-wider uppercase"
                 >
-                  Actions
+                  Ações
                 </th>
               </tr>
             </thead>
@@ -287,7 +286,7 @@
                         class="text-muted-foreground hover:text-foreground h-8 px-2"
                       >
                         <Pencil class="h-4 w-4" />
-                        <span class="ml-1.5">Edit</span>
+                        <span class="ml-1.5">Editar</span>
                       </Button>
                       <DropdownMenu.Root>
                         <DropdownMenu.Trigger>
@@ -328,13 +327,13 @@
           <Archive class="text-muted-foreground h-7 w-7" />
         </div>
         {#if searchQuery}
-          <h3 class="text-foreground text-lg font-medium">No archived tags found</h3>
+          <h3 class="text-foreground text-lg font-medium">Nenhuma tag arquivada encontrada</h3>
           <p class="text-muted-foreground mt-1 text-sm">
-            No archived tags match "{searchQuery}".
+            Nenhuma tag arquivada corresponde a "{searchQuery}".
           </p>
         {:else}
-          <h3 class="text-foreground text-lg font-medium">No archived tags</h3>
-          <p class="text-muted-foreground mt-1 text-sm">Archived tags will appear here.</p>
+          <h3 class="text-foreground text-lg font-medium">Nenhuma tag arquivada</h3>
+          <p class="text-muted-foreground mt-1 text-sm">Tags arquivadas aparecerão aqui.</p>
         {/if}
       </div>
     {:else}
@@ -345,17 +344,17 @@
               <th
                 class="text-muted-foreground px-4 py-3 text-left text-xs font-semibold tracking-wider uppercase"
               >
-                Tag name
+                Nome da tag
               </th>
               <th
                 class="text-muted-foreground px-4 py-3 text-left text-xs font-semibold tracking-wider uppercase"
               >
-                Description
+                Descrição
               </th>
               <th
                 class="text-muted-foreground px-4 py-3 text-right text-xs font-semibold tracking-wider uppercase"
               >
-                Actions
+                Ações
               </th>
             </tr>
           </thead>
@@ -409,9 +408,9 @@
 <Dialog.Root bind:open={createDialogOpen}>
   <Dialog.Content class="gap-0 overflow-hidden p-0 sm:max-w-md">
     <div class="border-border border-b px-6 py-4">
-      <Dialog.Title class="text-lg font-semibold">Create a tag</Dialog.Title>
+      <Dialog.Title class="text-lg font-semibold">Criar uma tag</Dialog.Title>
       <Dialog.Description class="text-muted-foreground mt-1 text-sm">
-        Tags help you organize and segment your records.
+        As tags ajudam a organizar e segmentar seus registros.
       </Dialog.Description>
     </div>
     <form
@@ -428,19 +427,19 @@
       <div class="space-y-5 px-6 py-5">
         <div class="space-y-2">
           <Label for="name" class="text-sm font-medium">
-            Tag name <span class="text-destructive">*</span>
+            Nome da tag <span class="text-destructive">*</span>
           </Label>
           <Input
             id="name"
             name="name"
             bind:value={formName}
-            placeholder="e.g., VIP Customer, Hot Lead"
+            placeholder="ex.: Cliente VIP, Lead quente"
             class="h-10"
           />
         </div>
 
         <div class="space-y-2">
-          <Label class="text-sm font-medium">Color</Label>
+          <Label class="text-sm font-medium">Cor</Label>
           <div class="flex flex-wrap gap-2">
             {#each TAG_COLORS as color}
               <button
@@ -464,20 +463,20 @@
 
         <div class="space-y-2">
           <Label for="description" class="text-sm font-medium">
-            Description <span class="text-muted-foreground font-normal">(optional)</span>
+            Descrição <span class="text-muted-foreground font-normal">(opcional)</span>
           </Label>
           <Input
             id="description"
             name="description"
             bind:value={formDescription}
-            placeholder="Describe what this tag is for..."
+            placeholder="Descreva para que serve esta tag..."
             class="h-10"
           />
         </div>
 
         <!-- Preview -->
         <div class="pt-2">
-          <Label class="text-muted-foreground text-sm font-medium">Preview</Label>
+          <Label class="text-muted-foreground text-sm font-medium">Prévia</Label>
           <div class="mt-2 flex items-center">
             <span
               class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-medium {getHubspotBadgeClass(
@@ -485,7 +484,7 @@
               )}"
             >
               <span class="h-2 w-2 rounded-full {getColorDotClass(formColor)}"></span>
-              {formName || 'Tag name'}
+              {formName || 'Nome da tag'}
             </span>
           </div>
         </div>
@@ -493,14 +492,14 @@
 
       <div class="border-border bg-muted/30 flex justify-end gap-2 border-t px-6 py-4">
         <Button variant="outline" type="button" onclick={() => (createDialogOpen = false)}>
-          Cancel
+          Cancelar
         </Button>
         <Button
           type="submit"
           disabled={!formName.trim() || isLoading}
           class="border-0 bg-[var(--color-primary-default)] text-white hover:bg-[var(--color-primary-dark)]"
         >
-          {isLoading ? 'Creating...' : 'Create tag'}
+          {isLoading ? 'Criando...' : 'Criar tag'}
         </Button>
       </div>
     </form>
@@ -511,9 +510,9 @@
 <Dialog.Root bind:open={editDialogOpen}>
   <Dialog.Content class="gap-0 overflow-hidden p-0 sm:max-w-md">
     <div class="border-border border-b px-6 py-4">
-      <Dialog.Title class="text-lg font-semibold">Edit tag</Dialog.Title>
+      <Dialog.Title class="text-lg font-semibold">Editar tag</Dialog.Title>
       <Dialog.Description class="text-muted-foreground mt-1 text-sm">
-        Update the tag name, color, or description.
+        Atualize o nome, a cor ou a descrição da tag.
       </Dialog.Description>
     </div>
     <form
@@ -531,13 +530,13 @@
       <div class="space-y-5 px-6 py-5">
         <div class="space-y-2">
           <Label for="edit-name" class="text-sm font-medium">
-            Tag name <span class="text-destructive">*</span>
+            Nome da tag <span class="text-destructive">*</span>
           </Label>
           <Input id="edit-name" name="name" bind:value={formName} class="h-10" />
         </div>
 
         <div class="space-y-2">
-          <Label class="text-sm font-medium">Color</Label>
+          <Label class="text-sm font-medium">Cor</Label>
           <div class="flex flex-wrap gap-2">
             {#each TAG_COLORS as color}
               <button
@@ -561,7 +560,7 @@
 
         <div class="space-y-2">
           <Label for="edit-description" class="text-sm font-medium">
-            Description <span class="text-muted-foreground font-normal">(optional)</span>
+            Descrição <span class="text-muted-foreground font-normal">(opcional)</span>
           </Label>
           <Input
             id="edit-description"
@@ -573,7 +572,7 @@
 
         <!-- Preview -->
         <div class="pt-2">
-          <Label class="text-muted-foreground text-sm font-medium">Preview</Label>
+          <Label class="text-muted-foreground text-sm font-medium">Prévia</Label>
           <div class="mt-2 flex items-center">
             <span
               class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-sm font-medium {getHubspotBadgeClass(
@@ -581,7 +580,7 @@
               )}"
             >
               <span class="h-2 w-2 rounded-full {getColorDotClass(formColor)}"></span>
-              {formName || 'Tag name'}
+              {formName || 'Nome da tag'}
             </span>
           </div>
         </div>
@@ -589,14 +588,14 @@
 
       <div class="border-border bg-muted/30 flex justify-end gap-2 border-t px-6 py-4">
         <Button variant="outline" type="button" onclick={() => (editDialogOpen = false)}>
-          Cancel
+          Cancelar
         </Button>
         <Button
           type="submit"
           disabled={!formName.trim() || isLoading}
           class="border-0 bg-[var(--color-primary-default)] text-white hover:bg-[var(--color-primary-dark)]"
         >
-          {isLoading ? 'Saving...' : 'Save'}
+          {isLoading ? 'Salvando...' : 'Salvar'}
         </Button>
       </div>
     </form>

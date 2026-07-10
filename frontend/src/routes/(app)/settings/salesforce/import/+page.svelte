@@ -30,12 +30,12 @@
   let importHistory = $derived(polledHistory ?? serverHistory);
 
   const OBJECT_TYPES = [
-    { value: 'Account', label: 'Accounts', description: 'Companies and organizations', depends: [] },
-    { value: 'Contact', label: 'Contacts', description: 'People associated with accounts', depends: ['Account'] },
-    { value: 'Opportunity', label: 'Opportunities', description: 'Sales deals and pipeline', depends: ['Account'] },
-    { value: 'Product2', label: 'Products', description: 'Product catalog', depends: [] },
-    { value: 'Order', label: 'Orders', description: 'Sales orders', depends: ['Account'] },
-    { value: 'Quote', label: 'Quotes', description: 'Price quotes and estimates', depends: ['Account', 'Contact'] }
+    { value: 'Account', label: 'Contas', description: 'Empresas e organizações', depends: [] },
+    { value: 'Contact', label: 'Contatos', description: 'Pessoas associadas a contas', depends: ['Account'] },
+    { value: 'Opportunity', label: 'Oportunidades', description: 'Negócios de vendas e funil', depends: ['Account'] },
+    { value: 'Product2', label: 'Produtos', description: 'Catálogo de produtos', depends: [] },
+    { value: 'Order', label: 'Pedidos', description: 'Pedidos de venda', depends: ['Account'] },
+    { value: 'Quote', label: 'Cotações', description: 'Cotações e orçamentos', depends: ['Account', 'Contact'] }
   ];
 
   /** @type {Set<string>} */
@@ -72,7 +72,7 @@
 
   $effect(() => {
     if (form?.importError) toast.error(form.importError);
-    if (form?.importCancelled) toast.success('Import cancelled');
+    if (form?.importCancelled) toast.success('Importação cancelada');
   });
 
   // ── Polling ──────────────────────────────────────────────────────────
@@ -166,14 +166,14 @@
 </script>
 
 <svelte:head>
-  <title>Salesforce Import - BottleCRM</title>
+  <title>Importação do Salesforce - BottleCRM</title>
 </svelte:head>
 
-<PageHeader title="Import from Salesforce" subtitle="Select data to import">
+<PageHeader title="Importar do Salesforce" subtitle="Selecione os dados a importar">
   {#snippet actions()}
     <Button variant="outline" href="/settings/salesforce" class="gap-2">
       <ArrowLeft class="size-4" />
-      Back to Connection
+      Voltar à conexão
     </Button>
   {/snippet}
 </PageHeader>
@@ -187,10 +187,10 @@
           <Loader2 class="size-5 animate-spin text-blue-600 dark:text-blue-400" />
           <div>
             <h3 class="text-[16px] font-medium leading-[1.3] text-[color:var(--text-primary)]">
-              Import In Progress
+              Importação em andamento
             </h3>
             <p class="text-[12px] text-[color:var(--text-muted)]">
-              Your Salesforce data is being imported...
+              Seus dados do Salesforce estão sendo importados...
             </p>
           </div>
         </div>
@@ -198,7 +198,7 @@
         <div class="space-y-4">
           <div>
             <div class="mb-2 flex items-center justify-between text-sm">
-              <span class="text-muted-foreground">Overall Progress</span>
+              <span class="text-muted-foreground">Progresso geral</span>
               <span class="text-foreground font-medium">{overallProgress}%</span>
             </div>
             <Progress.Root value={overallProgress} max={100} class="h-2" />
@@ -261,9 +261,9 @@
             <input type="hidden" name="job_id" value={activeJob.id} />
             <Button type="submit" variant="outline" disabled={isCancelling} class="text-destructive hover:bg-destructive/10 gap-2">
               <XCircle class="size-4" />
-              {isCancelling ? 'Cancelling...' : 'Cancel Import'}
+              {isCancelling ? 'Cancelando...' : 'Cancelar importação'}
             </Button>
-            <span class="text-muted-foreground ml-2 text-xs">Already-imported data will be kept.</span>
+            <span class="text-muted-foreground ml-2 text-xs">Os dados já importados serão mantidos.</span>
           </form>
         </div>
     </SectionCard>
@@ -283,15 +283,15 @@
           {/if}
           <div>
             <h3 class="text-[16px] font-medium leading-[1.3] text-[color:var(--text-primary)]">
-              Import {activeJob.status === 'COMPLETED' ? 'Completed' : activeJob.status === 'CANCELLED' ? 'Cancelled' : 'Failed'}
+              Import {activeJob.status === 'COMPLETED' ? 'Completed' : activeJob.status === 'CANCELLED' ? 'Cancelada' : 'Falhou'}
             </h3>
             <p class="text-[12px] text-[color:var(--text-muted)]">
               {#if activeJob.status === 'COMPLETED'}
-                Your Salesforce data has been imported successfully.
+                Seus dados do Salesforce foram importados com sucesso.
               {:else if activeJob.status === 'CANCELLED'}
-                The import was cancelled. Already-imported data has been kept.
+                A importação foi cancelada. Os dados já importados foram mantidos.
               {:else}
-                The import encountered errors. Check the details below.
+                A importação encontrou erros. Verifique os detalhes abaixo.
               {/if}
             </p>
           </div>
@@ -314,10 +314,10 @@
       {#snippet title()}
         <div class="flex min-w-0 flex-col gap-0.5">
           <h3 class="truncate text-[16px] font-medium leading-[1.3] text-[color:var(--text-primary)]">
-            Select Data to Import
+            Selecionar dados para importar
           </h3>
           <p class="text-[12px] text-[color:var(--text-muted)]">
-            Choose which Salesforce objects you want to import. Dependencies will be resolved automatically.
+            Escolha quais objetos do Salesforce você deseja importar. As dependências serão resolvidas automaticamente.
           </p>
         </div>
       {/snippet}
@@ -359,7 +359,7 @@
               if (result.type === 'success' && result.data?.jobId) {
                 polledJob = null;
                 polledHistory = null;
-                toast.success('Import started');
+                toast.success('Importação iniciada');
                 await goto(`?job=${result.data.jobId}`, { invalidateAll: true });
               } else {
                 await update();
@@ -370,7 +370,7 @@
             <Button type="submit" disabled={selectedTypes.size === 0 || isStarting}
               class="gap-2 border-0 bg-[var(--color-primary-default)] text-white hover:bg-[var(--color-primary-dark)]">
               <Download class="size-4" />
-              {isStarting ? 'Starting...' : 'Start Import'}
+              {isStarting ? 'Iniciando...' : 'Iniciar importação'}
             </Button>
           </form>
         </div>
@@ -384,18 +384,18 @@
         <h3 class="text-[16px] font-medium leading-[1.3] text-[color:var(--text-primary)]">
           Import History
         </h3>
-        <p class="text-[12px] text-[color:var(--text-muted)]">Click a row to see details</p>
+        <p class="text-[12px] text-[color:var(--text-muted)]">Clique em uma linha para ver os detalhes</p>
       </div>
         <Table.Root>
           <Table.Header>
             <Table.Row>
               <Table.Head class="w-8"></Table.Head>
-              <Table.Head>Date</Table.Head>
+              <Table.Head>Data</Table.Head>
               <Table.Head>Status</Table.Head>
-              <Table.Head>Objects</Table.Head>
-              <Table.Head class="text-right">Imported</Table.Head>
-              <Table.Head class="text-right">Skipped</Table.Head>
-              <Table.Head class="text-right">Errors</Table.Head>
+              <Table.Head>Objetos</Table.Head>
+              <Table.Head class="text-right">Importado</Table.Head>
+              <Table.Head class="text-right">Ignorado</Table.Head>
+              <Table.Head class="text-right">Erros</Table.Head>
             </Table.Row>
           </Table.Header>
           <Table.Body>
@@ -431,7 +431,7 @@
                         <div>
                           <h4 class="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-red-600 dark:text-red-400">
                             <AlertTriangle class="size-3.5" />
-                            {errors.length} {errors.length === 1 ? 'Error' : 'Errors'}
+                            {errors.length} {errors.length === 1 ? 'Erro' : 'Erros'}
                           </h4>
                           <div class="max-h-60 space-y-1 overflow-y-auto">
                             {#each errors as err}
@@ -453,7 +453,7 @@
                       {#if skips.length > 0}
                         <div>
                           <h4 class="mb-2 text-xs font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400">
-                            {skips.length} {skips.length === 1 ? 'Record' : 'Records'} Skipped
+                            {skips.length} {skips.length === 1 ? 'Registro' : 'Registros'} Skipped
                           </h4>
                           <div class="max-h-40 space-y-1 overflow-y-auto">
                             {#each skips as skip}
@@ -475,7 +475,7 @@
                       {#if errors.length === 0 && skips.length === 0}
                         <div class="flex items-center gap-2 text-sm text-emerald-600 dark:text-emerald-400">
                           <CheckCircle class="size-4" />
-                          All records imported successfully.
+                          Todos os registros foram importados com sucesso.
                         </div>
                       {/if}
                     </div>

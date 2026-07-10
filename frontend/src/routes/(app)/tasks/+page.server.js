@@ -19,7 +19,7 @@ export async function load({ locals, cookies, url }) {
   const org = locals.org;
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   // Parse view mode from URL
@@ -312,7 +312,7 @@ export const actions = {
       const tags = JSON.parse(tagsJson);
 
       if (!subject) {
-        return { success: false, error: 'Subject is required' };
+        return { success: false, error: 'O assunto é obrigatório' };
       }
 
       // Transform to Django field names
@@ -344,7 +344,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error creating task:', err);
-      return { success: false, error: 'Failed to create task' };
+      return { success: false, error: 'Falha ao criar tarefa' };
     }
   },
 
@@ -376,7 +376,7 @@ export const actions = {
       const tags = JSON.parse(tagsJson);
 
       if (!taskId || !subject) {
-        return { success: false, error: 'Task ID and subject are required' };
+        return { success: false, error: 'ID da tarefa e assunto são obrigatórios' };
       }
 
       // Transform to Django field names
@@ -408,7 +408,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error updating task:', err);
-      return { success: false, error: 'Failed to update task' };
+      return { success: false, error: 'Falha ao atualizar tarefa' };
     }
   },
 
@@ -420,7 +420,7 @@ export const actions = {
       const taskId = form.get('taskId')?.toString();
 
       if (!taskId) {
-        return { success: false, error: 'Task ID is required' };
+        return { success: false, error: 'O ID da tarefa é obrigatório' };
       }
 
       // Update with PATCH, changing only status to Completed
@@ -436,7 +436,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error completing task:', err);
-      return { success: false, error: 'Failed to complete task' };
+      return { success: false, error: 'Falha ao concluir tarefa' };
     }
   },
 
@@ -448,7 +448,7 @@ export const actions = {
       const taskId = form.get('taskId')?.toString();
 
       if (!taskId) {
-        return { success: false, error: 'Task ID is required' };
+        return { success: false, error: 'O ID da tarefa é obrigatório' };
       }
 
       // Update with PATCH, changing only status to New
@@ -464,7 +464,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error reopening task:', err);
-      return { success: false, error: 'Failed to reopen task' };
+      return { success: false, error: 'Falha ao reabrir tarefa' };
     }
   },
 
@@ -476,7 +476,7 @@ export const actions = {
       const taskId = form.get('taskId')?.toString();
 
       if (!taskId) {
-        return { success: false, error: 'Task ID is required' };
+        return { success: false, error: 'O ID da tarefa é obrigatório' };
       }
 
       await apiRequest(`/tasks/${taskId}/`, { method: 'DELETE' }, { cookies, org });
@@ -484,7 +484,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error deleting task:', err);
-      return { success: false, error: 'Failed to delete task' };
+      return { success: false, error: 'Falha ao excluir tarefa' };
     }
   },
 
@@ -500,11 +500,11 @@ export const actions = {
       const belowTaskId = form.get('belowTaskId')?.toString() || null;
 
       if (!taskId) {
-        return { success: false, error: 'Task ID is required' };
+        return { success: false, error: 'O ID da tarefa é obrigatório' };
       }
 
       if (!status && !stageId) {
-        return { success: false, error: 'Either status or stageId is required' };
+        return { success: false, error: 'É necessário informar status ou stageId' };
       }
 
       /** @type {Record<string, string>} */
@@ -526,7 +526,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error moving task:', err);
-      return { success: false, error: 'Failed to move task' };
+      return { success: false, error: 'Falha ao mover tarefa' };
     }
   },
 
@@ -534,13 +534,13 @@ export const actions = {
     const org = locals.org;
     const form = await request.formData();
     const taskId = form.get('taskId')?.toString();
-    if (!taskId) return fail(400, { error: 'Missing task id' });
+    if (!taskId) return fail(400, { error: 'ID da tarefa ausente' });
     const raw = form.get('custom_fields')?.toString() || '{}';
     let parsed;
     try {
       parsed = JSON.parse(raw);
     } catch {
-      return fail(400, { error: 'Malformed custom_fields payload' });
+      return fail(400, { error: 'Payload de custom_fields malformado' });
     }
     try {
       await apiRequest(

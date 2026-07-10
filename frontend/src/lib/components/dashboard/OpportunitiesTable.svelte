@@ -30,37 +30,37 @@
   const stageConfig =
     /** @type {Record<string, { label: string, bg: string, text: string, border: string }>} */ ({
       PROSPECTING: {
-        label: 'Prospecting',
+        label: 'Prospecção',
         bg: 'bg-[var(--stage-new-bg)] dark:bg-[var(--stage-new)]/15',
         text: 'text-[var(--stage-new)]',
         border: 'border-[var(--stage-new)]/30'
       },
       QUALIFICATION: {
-        label: 'Qualification',
+        label: 'Qualificação',
         bg: 'bg-[var(--stage-qualified-bg)] dark:bg-[var(--stage-qualified)]/15',
         text: 'text-[var(--stage-qualified)]',
         border: 'border-[var(--stage-qualified)]/30'
       },
       PROPOSAL: {
-        label: 'Proposal',
+        label: 'Proposta',
         bg: 'bg-[var(--stage-proposal-bg)] dark:bg-[var(--stage-proposal)]/15',
         text: 'text-[var(--stage-proposal)]',
         border: 'border-[var(--stage-proposal)]/30'
       },
       NEGOTIATION: {
-        label: 'Negotiation',
+        label: 'Negociação',
         bg: 'bg-[var(--stage-negotiation-bg)] dark:bg-[var(--stage-negotiation)]/15',
         text: 'text-[var(--stage-negotiation)]',
         border: 'border-[var(--stage-negotiation)]/30'
       },
       CLOSED_WON: {
-        label: 'Won',
+        label: 'Ganho',
         bg: 'bg-[var(--stage-won-bg)] dark:bg-[var(--stage-won)]/15',
         text: 'text-[var(--stage-won)]',
         border: 'border-[var(--stage-won)]/30'
       },
       CLOSED_LOST: {
-        label: 'Lost',
+        label: 'Perdido',
         bg: 'bg-[var(--stage-lost-bg)] dark:bg-[var(--stage-lost)]/15',
         text: 'text-[var(--stage-lost)]',
         border: 'border-[var(--stage-lost)]/30'
@@ -88,8 +88,8 @@
   function formatDaysUntilClose(days) {
     if (days === null) return '';
     if (days < 0) return `${Math.abs(days)}d overdue`;
-    if (days === 0) return 'Today';
-    if (days === 1) return 'Tomorrow';
+    if (days === 0) return 'Hoje';
+    if (days === 1) return 'Amanhã';
     return `${days}d`;
   }
 
@@ -117,7 +117,7 @@
       </h3>
     </div>
     <Button variant="ghost" size="sm" href="/opportunities" class="gap-1 text-xs font-medium">
-      View all
+      Ver tudo
       <ChevronRight class="size-3.5" />
     </Button>
   </div>
@@ -131,8 +131,8 @@
         >
           <Sparkles class="size-6 text-[var(--text-tertiary)]" />
         </div>
-        <p class="text-sm font-medium text-[var(--text-secondary)]">No open opportunities</p>
-        <p class="text-xs text-[var(--text-tertiary)]">Create one to start tracking</p>
+        <p class="text-sm font-medium text-[var(--text-secondary)]">Nenhuma oportunidade aberta</p>
+        <p class="text-xs text-[var(--text-tertiary)]">Crie uma para começar a acompanhar</p>
       </div>
     {:else}
       <div class="divide-y divide-[var(--border-default)]/30">
@@ -152,7 +152,7 @@
                   {opp.name}
                 </p>
                 <p class="mt-0.5 truncate text-xs text-[var(--text-secondary)]">
-                  {opp.account?.name || 'No account'}
+                  {opp.account?.name || 'Sem conta'}
                 </p>
               </div>
               <span

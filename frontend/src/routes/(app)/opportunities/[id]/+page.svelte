@@ -64,7 +64,7 @@
 <PageHeader
   title={opp?.name || 'Opportunity'}
   breadcrumb={[
-    { label: 'Opportunities', href: '/opportunities' },
+    { label: 'Oportunidades', href: '/opportunities' },
     { label: opp?.name || '—' }
   ]}
 >
@@ -83,7 +83,7 @@
           <span class="flex size-4 items-center justify-center rounded-full bg-[color:var(--bg-elevated)] text-[9px] font-medium text-[color:var(--text-muted)]">
             {getNameInitials(opp.assigned_to[0].user_details?.email || '?', '')}
           </span>
-          {opp.assigned_to[0].user_details?.email || 'Unassigned'}
+          {opp.assigned_to[0].user_details?.email || 'Não atribuído'}
         </span>
       {/if}
     </div>
@@ -104,11 +104,11 @@
 
   {#snippet actions()}
     <div class="flex items-center gap-1.5">
-      <Button variant="ghost" size="icon" aria-label="Email"><Mail class="size-4" /></Button>
-      <Button variant="ghost" size="icon" aria-label="Call"><Phone class="size-4" /></Button>
-      <Button variant="ghost" size="icon" aria-label="More"><MoreHorizontal class="size-4" /></Button>
+      <Button variant="ghost" size="icon" aria-label="E-mail"><Mail class="size-4" /></Button>
+      <Button variant="ghost" size="icon" aria-label="Ligação"><Phone class="size-4" /></Button>
+      <Button variant="ghost" size="icon" aria-label="Mais"><MoreHorizontal class="size-4" /></Button>
       <Button variant="outline" size="sm" onclick={() => opp?.id && goto(`/opportunities/${opp.id}/edit`)}>
-        <Pencil class="mr-1.5 size-3.5" /> Edit
+        <Pencil class="mr-1.5 size-3.5" /> Editar
       </Button>
     </div>
   {/snippet}
@@ -122,15 +122,15 @@
 <!-- Tabs -->
 <Tabs.Root bind:value={tab} class="px-7 md:px-8">
   <Tabs.List class="">
-    <Tabs.Trigger class="" value="overview">Overview</Tabs.Trigger>
+    <Tabs.Trigger class="" value="overview">Visão geral</Tabs.Trigger>
     <Tabs.Trigger class="" value="activity">
-      Activity
+      Atividade
       <span class="ml-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[color:var(--bg-elevated)] px-1 text-[10px] tabular-nums text-[color:var(--text-subtle)]">
         {timelineItems.length}
       </span>
     </Tabs.Trigger>
     <Tabs.Trigger class="" value="files">
-      Files
+      Arquivos
       <span class="ml-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[color:var(--bg-elevated)] px-1 text-[10px] tabular-nums text-[color:var(--text-subtle)]">
         {attachments.length}
       </span>
@@ -142,11 +142,11 @@
       <!-- Main column -->
       <div class="flex flex-col gap-6">
         <!-- About card -->
-        <SectionCard title="About">
+        <SectionCard title="Sobre">
             {#if opp?.description}
               <p class="text-[13px] leading-[1.6] text-[color:var(--text-muted)]">{opp.description}</p>
             {:else}
-              <p class="text-[12px] italic text-[color:var(--text-subtle)]">No description.</p>
+              <p class="text-[12px] italic text-[color:var(--text-subtle)]">Sem descrição.</p>
             {/if}
           </SectionCard>
 
@@ -155,12 +155,12 @@
             target="Opportunity"
             definitions={customFieldDefinitions}
             values={customFieldValues}
-            title="Custom Fields"
+            title="Campos personalizados"
           />
         {/if}
 
         <!-- Activity timeline card -->
-        <SectionCard title="Activity" class="px-4 py-2">
+        <SectionCard title="Atividade" class="px-4 py-2">
             <Timeline isEmpty={timelineItems.length === 0}>
               {#each timelineItems as item (item.id)}
                 {#if item.kind === 'comment'}
@@ -171,7 +171,7 @@
                   >
                     {#snippet icon()}<MessageSquare class="size-3.5" />{/snippet}
                     {#snippet text()}
-                      <strong>{item.payload.commented_by_user || 'Someone'}</strong> commented
+                      <strong>{item.payload.commented_by_user || 'Alguém'}</strong> commented
                     {/snippet}
                   </TimelineItem>
                 {:else if item.kind === 'attachment'}
@@ -180,8 +180,8 @@
                   >
                     {#snippet icon()}<Paperclip class="size-3.5" />{/snippet}
                     {#snippet text()}
-                      <strong>{item.payload.created_by_user || 'Someone'}</strong> uploaded
-                      <strong>{item.payload.file_name || 'a file'}</strong>
+                      <strong>{item.payload.created_by_user || 'Alguém'}</strong> uploaded
+                      <strong>{item.payload.file_name || 'um arquivo'}</strong>
                     {/snippet}
                   </TimelineItem>
                 {:else}
@@ -191,7 +191,7 @@
                   >
                     {#snippet icon()}<Calendar class="size-3.5" />{/snippet}
                     {#snippet text()}
-                      Opportunity created
+                      Oportunidade criada
                     {/snippet}
                   </TimelineItem>
                 {/if}
@@ -202,36 +202,36 @@
 
       <!-- Right rail -->
       <div class="flex flex-col gap-6">
-        <SectionCard title="Details">
+        <SectionCard title="Detalhes">
             <dl class="grid grid-cols-1 gap-y-3 text-[12px]">
               <div class="flex items-baseline justify-between gap-3">
-                <dt class="text-[color:var(--text-subtle)]">Account</dt>
+                <dt class="text-[color:var(--text-subtle)]">Conta</dt>
                 <dd class="truncate text-right font-medium text-[color:var(--text)]">{opp?.account?.name || '—'}</dd>
               </div>
               <div class="flex items-baseline justify-between gap-3">
-                <dt class="text-[color:var(--text-subtle)]">Stage</dt>
+                <dt class="text-[color:var(--text-subtle)]">Etapa</dt>
                 <dd class="truncate text-right text-[color:var(--text-muted)]">
                   {OPPORTUNITY_STAGES.find((s) => s.value === opp?.stage)?.label || opp?.stage || '—'}
                 </dd>
               </div>
               <div class="flex items-baseline justify-between gap-3">
-                <dt class="text-[color:var(--text-subtle)]">Close date</dt>
+                <dt class="text-[color:var(--text-subtle)]">Data de fechamento</dt>
                 <dd class="text-right text-[color:var(--text-muted)]">{opp?.closed_on ? formatDate(opp.closed_on) : '—'}</dd>
               </div>
               <div class="flex items-baseline justify-between gap-3">
-                <dt class="text-[color:var(--text-subtle)]">Probability</dt>
+                <dt class="text-[color:var(--text-subtle)]">Probabilidade</dt>
                 <dd class="text-right tabular-nums text-[color:var(--text-muted)]">{opp?.probability != null ? `${opp.probability}%` : '—'}</dd>
               </div>
               <div class="flex items-baseline justify-between gap-3">
-                <dt class="text-[color:var(--text-subtle)]">Source</dt>
+                <dt class="text-[color:var(--text-subtle)]">Origem</dt>
                 <dd class="truncate text-right text-[color:var(--text-muted)]">{opp?.lead_source || '—'}</dd>
               </div>
             </dl>
           </SectionCard>
 
-        <SectionCard title="Contacts">
+        <SectionCard title="Contatos">
             {#if contacts.length === 0}
-              <p class="text-[12px] italic text-[color:var(--text-subtle)]">No contacts linked.</p>
+              <p class="text-[12px] italic text-[color:var(--text-subtle)]">Nenhum contato vinculado.</p>
             {:else}
               <ul class="flex flex-col gap-2">
                 {#each contacts as ct (ct.id)}
@@ -248,7 +248,7 @@
 
         <SectionCard title="Tags">
             {#if (opp?.tags || []).length === 0}
-              <p class="text-[12px] italic text-[color:var(--text-subtle)]">No tags.</p>
+              <p class="text-[12px] italic text-[color:var(--text-subtle)]">Nenhuma tag.</p>
             {:else}
               <div class="flex flex-wrap gap-1.5">
                 {#each opp.tags as tag, i (tag.id ?? tag.slug ?? tag.name ?? i)}
@@ -265,18 +265,18 @@
 
   <Tabs.Content class="" value="activity">
     <div class="pt-4 pb-8">
-      <SectionCard title="All activity" class="px-4 py-2">
+      <SectionCard title="Toda a atividade" class="px-4 py-2">
           <Timeline isEmpty={timelineItems.length === 0}>
             {#each timelineItems as item (item.id)}
               {#if item.kind === 'comment'}
                 <TimelineItem variant="violet" time={item.ts ? formatRelativeDate(item.ts) : ''} quote={item.payload.comment || ''}>
                   {#snippet icon()}<MessageSquare class="size-3.5" />{/snippet}
-                  {#snippet text()}<strong>{item.payload.commented_by_user || 'Someone'}</strong> commented{/snippet}
+                  {#snippet text()}<strong>{item.payload.commented_by_user || 'Alguém'}</strong> commented{/snippet}
                 </TimelineItem>
               {:else if item.kind === 'attachment'}
                 <TimelineItem time={item.ts ? formatRelativeDate(item.ts) : ''}>
                   {#snippet icon()}<Paperclip class="size-3.5" />{/snippet}
-                  {#snippet text()}<strong>{item.payload.created_by_user || 'Someone'}</strong> uploaded <strong>{item.payload.file_name || 'a file'}</strong>{/snippet}
+                  {#snippet text()}<strong>{item.payload.created_by_user || 'Alguém'}</strong> uploaded <strong>{item.payload.file_name || 'um arquivo'}</strong>{/snippet}
                 </TimelineItem>
               {:else}
                 <TimelineItem variant="success" time={item.ts ? formatRelativeDate(item.ts) : ''}>
@@ -292,9 +292,9 @@
 
   <Tabs.Content class="" value="files">
     <div class="pt-4 pb-8">
-      <SectionCard title="Files">
+      <SectionCard title="Arquivos">
           {#if attachments.length === 0}
-            <p class="text-[12px] italic text-[color:var(--text-subtle)]">No files uploaded.</p>
+            <p class="text-[12px] italic text-[color:var(--text-subtle)]">Nenhum arquivo enviado.</p>
           {:else}
             <ul class="flex flex-col divide-y divide-[color:var(--border-faint)]">
               {#each attachments as a (a.id)}

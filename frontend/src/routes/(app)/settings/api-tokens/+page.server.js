@@ -24,7 +24,7 @@ export const actions = {
   create: async ({ request, cookies, locals }) => {
     const form = await request.formData();
     const name = String(form.get('name') || '').trim();
-    if (!name) return fail(400, { error: 'Name is required' });
+    if (!name) return fail(400, { error: 'O nome é obrigatório' });
 
     const expiresRaw = String(form.get('expires_at') || '').trim();
     /** @type {{ name: string, expires_at?: string }} */
@@ -48,7 +48,7 @@ export const actions = {
   revoke: async ({ request, cookies, locals }) => {
     const form = await request.formData();
     const id = String(form.get('id') || '');
-    if (!id) return fail(400, { error: 'Missing token id' });
+    if (!id) return fail(400, { error: 'ID do token ausente' });
     try {
       await apiRequest(
         `/profile/tokens/${id}/`,

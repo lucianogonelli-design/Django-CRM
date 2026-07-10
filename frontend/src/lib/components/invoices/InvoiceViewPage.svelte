@@ -94,7 +94,7 @@
   }
 
   // Get company display name
-  const companyDisplayName = $derived(company?.companyName || company?.name || 'Your Company');
+  const companyDisplayName = $derived(company?.companyName || company?.name || 'Sua empresa');
 
   // Format city, state, postcode line
   function formatCityStateZip(city, state, postcode) {
@@ -137,7 +137,7 @@
           <p>Tel: {company.phone}</p>
         {/if}
         {#if company?.email}
-          <p>Email: <a href="mailto:{company.email}">{company.email}</a></p>
+          <p>E-mail: <a href="mailto:{company.email}">{company.email}</a></p>
         {/if}
         {#if company?.website}
           <p>
@@ -149,7 +149,7 @@
       </div>
 
       <div class="invoice-branding">
-        <div class="invoice-title">Invoice</div>
+        <div class="invoice-title">Fatura</div>
         {#if company?.logoUrl}
           <div class="logo-container">
             <img src={company.logoUrl} alt="{companyDisplayName} Logo" class="logo" />
@@ -165,7 +165,7 @@
     <!-- Client & Invoice Details Section -->
     <section class="info-section">
       <div class="client-address">
-        <h3>{invoice.clientName || 'Client Name'}</h3>
+        <h3>{invoice.clientName || 'Nome do cliente'}</h3>
         {#if invoice.clientAddressLine}
           <p>{invoice.clientAddressLine}</p>
         {/if}
@@ -180,41 +180,41 @@
       <div class="invoice-meta">
         {#if invoice.invoiceTitle}
           <div class="meta-row">
-            <span class="meta-label">Reference:</span>
+            <span class="meta-label">Referência:</span>
             <span class="meta-value">{invoice.invoiceTitle}</span>
           </div>
         {/if}
         <div class="meta-row">
-          <span class="meta-label">Invoice #:</span>
+          <span class="meta-label">Fatura nº:</span>
           <span class="meta-value">{invoice.invoiceNumber}</span>
         </div>
         {#if invoice.poNumber}
           <div class="meta-row">
-            <span class="meta-label">PO Number:</span>
+            <span class="meta-label">Nº do pedido de compra:</span>
             <span class="meta-value">{invoice.poNumber}</span>
           </div>
         {/if}
         {#if invoice.billingPeriod}
           <div class="meta-row">
-            <span class="meta-label">Billing Period:</span>
+            <span class="meta-label">Período de faturamento:</span>
             <span class="meta-value">{invoice.billingPeriod}</span>
           </div>
         {/if}
         {#if invoice.paymentTerms}
           <div class="meta-row">
-            <span class="meta-label">Terms:</span>
+            <span class="meta-label">Termos:</span>
             <span class="meta-value">{formatPaymentTerms(invoice.paymentTerms)}</span>
           </div>
         {/if}
         {#if invoice.issueDate}
           <div class="meta-row">
-            <span class="meta-label">Invoice Date:</span>
+            <span class="meta-label">Data da fatura:</span>
             <span class="meta-value">{formatDate(invoice.issueDate)}</span>
           </div>
         {/if}
         {#if invoice.dueDate}
           <div class="meta-row">
-            <span class="meta-label">Due Date:</span>
+            <span class="meta-label">Data de vencimento:</span>
             <span class="meta-value">{formatDate(invoice.dueDate)}</span>
           </div>
         {/if}
@@ -225,9 +225,9 @@
     <table class="line-items-table">
       <thead>
         <tr>
-          <th class="desc-col">Description</th>
-          <th class="qty-col">Quantity</th>
-          <th class="price-col">Price</th>
+          <th class="desc-col">Descrição</th>
+          <th class="qty-col">Quantidade</th>
+          <th class="price-col">Preço</th>
           <th class="total-col">Total</th>
         </tr>
       </thead>
@@ -253,7 +253,7 @@
           {/each}
         {:else}
           <tr>
-            <td colspan="4" class="no-items">No line items</td>
+            <td colspan="4" class="no-items">Nenhum item</td>
           </tr>
         {/if}
       </tbody>
@@ -270,21 +270,21 @@
             >
           </tr>
           <tr>
-            <td class="totals-label">Shipping</td>
+            <td class="totals-label">Transporte de cargas</td>
             <td class="totals-value">
               {formatCurrency(Number(invoice.shippingAmount || 0), invoice.currency)}
             </td>
           </tr>
           {#if Number(invoice.discountAmount || 0) > 0}
             <tr>
-              <td class="totals-label">Discount</td>
+              <td class="totals-label">Desconto</td>
               <td class="totals-value"
                 >-{formatCurrency(Number(invoice.discountAmount), invoice.currency)}</td
               >
             </tr>
           {/if}
           <tr>
-            <td class="totals-label">Tax</td>
+            <td class="totals-label">Imposto</td>
             <td class="totals-value">
               {formatCurrency(Number(invoice.taxAmount || 0), invoice.currency)}
             </td>
@@ -297,13 +297,13 @@
           </tr>
           {#if Number(invoice.amountPaid || 0) > 0}
             <tr>
-              <td class="totals-label">Amount Paid</td>
+              <td class="totals-label">Valor pago</td>
               <td class="totals-value paid"
                 >-{formatCurrency(Number(invoice.amountPaid), invoice.currency)}</td
               >
             </tr>
             <tr class="amount-due">
-              <td class="totals-label">Amount Due</td>
+              <td class="totals-label">Valor devido</td>
               <td class="totals-value"
                 >{formatCurrency(Number(invoice.amountDue || 0), invoice.currency)}</td
               >
@@ -316,14 +316,14 @@
     <!-- Notes Section -->
     {#if invoice.notes}
       <div class="footer-notes">
-        <h4>Description:</h4>
+        <h4>Descrição:</h4>
         <p>{invoice.notes}</p>
       </div>
     {/if}
 
     <!-- Footer Section -->
     <div class="sign-off">
-      <p>Yours Sincerely,</p>
+      <p>Atenciosamente,</p>
       <br />
       <p class="sign-company">{companyDisplayName}</p>
       {#if invoice.clientName}
@@ -339,7 +339,7 @@
       {#if company?.taxId}
         <p>Tax ID: {company.taxId}</p>
       {/if}
-      <p>Copyright &copy; {new Date().getFullYear()}. {companyDisplayName}. All rights reserved.</p>
+      <p>Copyright &copy; {new Date().getFullYear()}. {companyDisplayName}. Todos os direitos reservados.</p>
     </div>
   </div>
 </div>

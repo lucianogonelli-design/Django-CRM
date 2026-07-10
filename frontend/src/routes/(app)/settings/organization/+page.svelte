@@ -30,23 +30,23 @@
 
   // Country options with flag emojis
   const countryOptions = [
-    { value: '', label: 'Select Country', flag: '' },
-    { value: 'US', label: 'United States', flag: '🇺🇸' },
-    { value: 'GB', label: 'United Kingdom', flag: '🇬🇧' },
-    { value: 'CA', label: 'Canada', flag: '🇨🇦' },
-    { value: 'AU', label: 'Australia', flag: '🇦🇺' },
-    { value: 'DE', label: 'Germany', flag: '🇩🇪' },
-    { value: 'FR', label: 'France', flag: '🇫🇷' },
-    { value: 'IN', label: 'India', flag: '🇮🇳' },
-    { value: 'JP', label: 'Japan', flag: '🇯🇵' },
-    { value: 'SG', label: 'Singapore', flag: '🇸🇬' },
-    { value: 'AE', label: 'United Arab Emirates', flag: '🇦🇪' },
-    { value: 'BR', label: 'Brazil', flag: '🇧🇷' },
-    { value: 'MX', label: 'Mexico', flag: '🇲🇽' },
-    { value: 'CH', label: 'Switzerland', flag: '🇨🇭' },
-    { value: 'NL', label: 'Netherlands', flag: '🇳🇱' },
-    { value: 'ES', label: 'Spain', flag: '🇪🇸' },
-    { value: 'IT', label: 'Italy', flag: '🇮🇹' }
+    { value: '', label: 'Selecionar país', flag: '' },
+    { value: 'US', label: 'Estados Unidos', flag: '🇺🇸' },
+    { value: 'GB', label: 'Reino Unido', flag: '🇬🇧' },
+    { value: 'CA', label: 'Canadá', flag: '🇨🇦' },
+    { value: 'AU', label: 'Austrália', flag: '🇦🇺' },
+    { value: 'DE', label: 'Alemanha', flag: '🇩🇪' },
+    { value: 'FR', label: 'França', flag: '🇫🇷' },
+    { value: 'IN', label: 'Índia', flag: '🇮🇳' },
+    { value: 'JP', label: 'Japão', flag: '🇯🇵' },
+    { value: 'SG', label: 'Singapura', flag: '🇸🇬' },
+    { value: 'AE', label: 'Emirados Árabes Unidos', flag: '🇦🇪' },
+    { value: 'BR', label: 'Brasil', flag: '🇧🇷' },
+    { value: 'MX', label: 'México', flag: '🇲🇽' },
+    { value: 'CH', label: 'Suíça', flag: '🇨🇭' },
+    { value: 'NL', label: 'Países Baixos', flag: '🇳🇱' },
+    { value: 'ES', label: 'Espanha', flag: '🇪🇸' },
+    { value: 'IT', label: 'Itália', flag: '🇮🇹' }
   ];
 
   // Form state
@@ -68,7 +68,7 @@
   // Handle form result
   $effect(() => {
     if (form?.success) {
-      toast.success('Organization settings updated');
+      toast.success('Configurações da organização atualizadas');
       invalidateAll();
     } else if (form?.error) {
       toast.error(form.error);
@@ -83,7 +83,7 @@
   // Get currency symbol
   const currencySymbol = $derived(() => {
     try {
-      return new Intl.NumberFormat('en-US', {
+      return new Intl.NumberFormat('pt-BR', {
         style: 'currency',
         currency: formCurrency
       })
@@ -106,10 +106,10 @@
 </script>
 
 <svelte:head>
-  <title>Organization Settings - BottleCRM</title>
+  <title>Configurações da organização - BottleCRM</title>
 </svelte:head>
 
-<PageHeader title="Organization Settings" subtitle="Manage your organization preferences">
+<PageHeader title="Configurações da organização" subtitle="Gerencie as preferências da sua organização">
   {#snippet actions()}
     <Button type="submit" form="org-settings-form" disabled={isLoading} class="gap-2">
       {#if isLoading}
@@ -117,7 +117,7 @@
         Saving...
       {:else}
         <Check class="h-4 w-4" />
-        Save Changes
+        Salvar alterações
       {/if}
     </Button>
   {/snippet}
@@ -185,7 +185,7 @@
                 <div class="space-y-2">
                   <Label for="name" class="text-muted-foreground flex items-center gap-2 text-sm">
                     <Hash class="h-3.5 w-3.5" />
-                    Organization Name
+                    Nome da organização
                   </Label>
                   <div class="input-glow rounded-lg transition-shadow duration-300">
                     <Input
@@ -193,7 +193,7 @@
                       name="name"
                       type="text"
                       bind:value={formName}
-                      placeholder="Acme Corporation"
+                      placeholder="Empresa Exemplo Ltda."
                       class="h-11 border-[var(--border-default)] bg-[var(--bg-subtle)] text-base transition-colors focus:border-[var(--accent-primary)] focus:bg-transparent"
                     />
                   </div>
@@ -230,7 +230,7 @@
                   class="text-muted-foreground flex items-center gap-2 text-sm"
                 >
                   <FileText class="h-3.5 w-3.5" />
-                  About Your Organization
+                  Sobre a sua organização
                 </Label>
                 <div class="input-glow rounded-lg transition-shadow duration-300">
                   <textarea
@@ -238,7 +238,7 @@
                     name="description"
                     rows="3"
                     bind:value={formDescription}
-                    placeholder="Brief description of your organization, industry, and what you do..."
+                    placeholder="Breve descrição da sua organização, setor e o que você faz..."
                     class="border-input ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring flex min-h-[100px] w-full resize-none rounded-lg border bg-[var(--bg-subtle)] px-4 py-3 text-base transition-colors focus:border-[var(--accent-primary)] focus:bg-transparent focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                   ></textarea>
                 </div>
@@ -270,9 +270,9 @@
                   <Globe class="h-3.5 w-3.5" />
                   Regional Settings
                 </div>
-                <h3 class="text-lg font-semibold">Currency & Locale</h3>
+                <h3 class="text-lg font-semibold">Moeda e localidade</h3>
                 <p class="text-muted-foreground text-sm">
-                  Configure default currency and regional preferences
+                  Configure a moeda padrão e as preferências regionais
                 </p>
               </div>
             </div>
@@ -302,7 +302,7 @@
                   </div>
                 </div>
                 <p class="text-muted-foreground text-xs">
-                  Applied to opportunities, invoices, and financial reports
+                  Aplicado a oportunidades, faturas e relatórios financeiros
                 </p>
               </div>
 
@@ -330,7 +330,7 @@
                   </div>
                 </div>
                 <p class="text-muted-foreground text-xs">
-                  Used for addresses, date formats, and locale settings
+                  Usado para endereços, formatos de data e configurações de localidade
                 </p>
               </div>
             </div>
@@ -344,11 +344,11 @@
                 <div class="relative">
                   <div class="mb-3 flex items-center gap-2">
                     <Sparkles class="h-4 w-4 text-[var(--accent-secondary)]" />
-                    <span class="text-muted-foreground text-sm font-medium">Currency Preview</span>
+                    <span class="text-muted-foreground text-sm font-medium">Prévia da moeda</span>
                   </div>
                   <div class="flex items-baseline gap-3">
                     <span class="text-gradient text-4xl font-bold tracking-tight md:text-5xl">
-                      {new Intl.NumberFormat('en-US', {
+                      {new Intl.NumberFormat('pt-BR', {
                         style: 'currency',
                         currency: formCurrency,
                         minimumFractionDigits: 0,
@@ -360,7 +360,7 @@
                     </span>
                   </div>
                   <div class="text-muted-foreground mt-2 text-sm">
-                    Sample: {new Intl.NumberFormat('en-US', {
+                    Sample: {new Intl.NumberFormat('pt-BR', {
                       style: 'currency',
                       currency: formCurrency
                     }).format(12345.67)}
@@ -381,10 +381,10 @@
         <div class="flex items-center gap-6">
           <div class="flex items-center gap-2">
             <div class="h-2 w-2 rounded-full bg-[var(--status-success)]"></div>
-            <span class="text-muted-foreground text-sm">Settings synced</span>
+            <span class="text-muted-foreground text-sm">Configurações sincronizadas</span>
           </div>
           <div class="text-muted-foreground text-sm">
-            Last updated: {new Date().toLocaleDateString('en-US', {
+            Last updated: {new Date().toLocaleDateString('pt-BR', {
               month: 'short',
               day: 'numeric',
               year: 'numeric'
@@ -402,7 +402,7 @@
             Saving...
           {:else}
             <Check class="h-4 w-4" />
-            Save All Changes
+            Salvar todas as alterações
           {/if}
         </Button>
       </div>

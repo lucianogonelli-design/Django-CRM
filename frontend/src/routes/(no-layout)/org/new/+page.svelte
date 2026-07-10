@@ -21,7 +21,7 @@
 </script>
 
 <svelte:head>
-  <title>Create Organization | BottleCRM</title>
+  <title>Criar organização | BottleCRM</title>
 </svelte:head>
 
 <div class="flex min-h-screen flex-col bg-[var(--surface-sunken)]">
@@ -37,7 +37,7 @@
         class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)]"
       >
         <ArrowLeft class="h-4 w-4" />
-        <span>Back</span>
+        <span>Voltar</span>
       </a>
     </div>
   </header>
@@ -52,8 +52,8 @@
         >
           <Sparkles class="h-6 w-6 text-[var(--color-primary-default)]" />
         </div>
-        <h1 class="text-2xl font-bold text-[var(--text-primary)]">Create organization</h1>
-        <p class="mt-2 text-[var(--text-secondary)]">Set up a new workspace for your team</p>
+        <h1 class="text-2xl font-bold text-[var(--text-primary)]">Criar organização</h1>
+        <p class="mt-2 text-[var(--text-secondary)]">Configure um novo espaço de trabalho para sua equipe</p>
       </div>
 
       <!-- Form Card -->
@@ -75,7 +75,7 @@
           <!-- Organization Name Field -->
           <div class="space-y-2">
             <label for="org_name" class="block text-sm font-medium text-[var(--text-secondary)]">
-              Organization name
+              Nome da organização
             </label>
             <input
               type="text"
@@ -84,10 +84,10 @@
               required
               disabled={isSubmitting || !!form?.data}
               class="w-full rounded-lg border border-[var(--border-default)] px-4 py-2.5 text-[var(--text-primary)] placeholder-[var(--text-tertiary)] transition-colors focus:border-[var(--color-primary-default)] focus:ring-2 focus:ring-[var(--color-primary-default)]/20 focus:outline-none disabled:bg-[var(--surface-sunken)] disabled:text-[var(--text-secondary)]"
-              placeholder="e.g. Acme Inc."
+              placeholder="ex.: Empresa Exemplo Ltda."
             />
             <p class="text-xs text-[var(--text-secondary)]">
-              This will be your workspace name in BottleCRM
+              Este será o nome do seu espaço de trabalho no BottleCRM
             </p>
           </div>
 
@@ -99,10 +99,10 @@
               <AlertCircle class="h-5 w-5 shrink-0 text-[var(--color-negative-default)]" />
               <div>
                 <p class="text-sm font-medium text-[var(--color-negative-default)]">
-                  Unable to create organization
+                  Não foi possível criar a organização
                 </p>
                 <p class="mt-1 text-sm text-[var(--color-negative-default)]/80">
-                  {form.error.name || 'Please try again'}
+                  {form.error.name || 'Tente novamente'}
                 </p>
               </div>
             </div>
@@ -119,7 +119,7 @@
                   Organization created!
                 </p>
                 <p class="mt-1 text-sm text-[var(--color-success-default)]/80">
-                  Redirecting to your organizations...
+                  Redirecionando para suas organizações...
                 </p>
               </div>
             </div>
@@ -135,13 +135,13 @@
               <div
                 class="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
               ></div>
-              <span>Creating...</span>
+              <span>Criando...</span>
             {:else if form?.data}
               <Check class="h-4 w-4" />
-              <span>Created!</span>
+              <span>Criado!</span>
             {:else}
               <Building2 class="h-4 w-4" />
-              <span>Create organization</span>
+              <span>Criar organização</span>
             {/if}
           </button>
         </form>
@@ -149,7 +149,7 @@
 
       <!-- Help Text -->
       <p class="mt-6 text-center text-sm text-[var(--text-secondary)]">
-        You can invite team members after creating your organization
+        Você pode convidar membros da equipe depois de criar sua organização
       </p>
     </div>
   </main>

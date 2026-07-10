@@ -30,19 +30,19 @@
       href={resolve('/goals')}
       class="flex items-center gap-1 text-xs font-medium text-[var(--color-primary-default)] hover:underline"
     >
-      View All
+      Ver tudo
       <ArrowRight class="size-3" />
     </a>
   </div>
 
   {#if goals.length === 0}
     <div class="py-6 text-center">
-      <p class="mb-2 text-sm text-[var(--text-tertiary)]">No active goals</p>
+      <p class="mb-2 text-sm text-[var(--text-tertiary)]">Nenhuma meta ativa</p>
       <a
         href={resolve('/goals')}
         class="text-xs font-medium text-[var(--color-primary-default)] hover:underline"
       >
-        Create a goal
+        Criar uma meta
       </a>
     </div>
   {:else}

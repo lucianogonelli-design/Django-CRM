@@ -32,7 +32,7 @@
   };
 
   // Computed values
-  const title = $derived(item.title || 'Untitled Task');
+  const title = $derived(item.title || 'Tarefa sem título');
   const priority = $derived(item.priority);
   const dueDate = $derived(item.due_date);
   const isOverdue = $derived(item.is_overdue || false);
@@ -55,7 +55,7 @@
    * @param {any} assignee
    */
   function getAssigneeName(assignee) {
-    return assignee?.user_details?.email || assignee?.email || 'Unknown';
+    return assignee?.user_details?.email || assignee?.email || 'Desconhecido';
   }
 
   // Generate consistent avatar color from email

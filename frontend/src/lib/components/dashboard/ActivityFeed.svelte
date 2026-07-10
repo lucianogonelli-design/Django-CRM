@@ -81,7 +81,7 @@
    * @param {string | undefined} dateStr
    */
   function getDateCategory(dateStr) {
-    if (!dateStr) return 'Earlier';
+    if (!dateStr) return 'Antes';
     const date = new Date(dateStr);
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -90,10 +90,10 @@
     const weekAgo = new Date(today);
     weekAgo.setDate(weekAgo.getDate() - 7);
 
-    if (date >= today) return 'Today';
-    if (date >= yesterday) return 'Yesterday';
-    if (date >= weekAgo) return 'This Week';
-    return 'Earlier';
+    if (date >= today) return 'Hoje';
+    if (date >= yesterday) return 'Ontem';
+    if (date >= weekAgo) return 'Esta semana';
+    return 'Antes';
   }
 
   /**
@@ -103,7 +103,7 @@
   function formatTime(dateStr) {
     if (!dateStr) return '';
     const date = new Date(dateStr);
-    return date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    return date.toLocaleTimeString('pt-BR', { hour: 'numeric', minute: '2-digit' });
   }
 
   /**
@@ -112,7 +112,7 @@
    */
   function groupByDate(activities) {
     const groups = /** @type {Record<string, ActivityItem[]>} */ ({});
-    const order = ['Today', 'Yesterday', 'This Week', 'Earlier'];
+    const order = ['Hoje', 'Ontem', 'Esta semana', 'Antes'];
 
     for (const activity of activities) {
       const category = getDateCategory(activity.timestamp || activity.createdAt);
@@ -150,7 +150,7 @@
       </h3>
     </div>
     <Button variant="ghost" size="sm" href="/activities" class="gap-1 text-xs font-medium">
-      View all
+      Ver tudo
       <ChevronRight class="size-3.5" />
     </Button>
   </div>
@@ -164,8 +164,8 @@
         >
           <Clock class="size-6 text-[var(--text-tertiary)]" />
         </div>
-        <p class="text-sm font-medium text-[var(--text-secondary)]">No recent activity</p>
-        <p class="text-xs text-[var(--text-tertiary)]">Actions will appear here</p>
+        <p class="text-sm font-medium text-[var(--text-secondary)]">Nenhuma atividade recente</p>
+        <p class="text-xs text-[var(--text-tertiary)]">As ações aparecerão aqui</p>
       </div>
     {:else}
       <div class="space-y-5">
@@ -219,7 +219,7 @@
           class="mt-4 w-full text-xs font-medium"
           onclick={() => (showAll = true)}
         >
-          Show more ({activities.length - 5} more)
+          Mostrar mais ({activities.length - 5} restantes)
         </Button>
       {/if}
     {/if}

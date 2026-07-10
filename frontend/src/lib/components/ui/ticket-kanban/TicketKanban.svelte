@@ -27,7 +27,7 @@
    * @type {{
    *   data: KanbanData | null,
    *   loading?: boolean,
-   *   onStatusChange: (ticketId: string, newStatus: string, columnId: string, aboveId: string | null, belowId: string | null) => Promise<void>,
+   *   onStatusChange: (ticketId: string, newStatus: string, columnId: string, aboveId: string | null, belowId: string | null) => Promessa<void>,
    *   onCardClick: (ticketItem: any) => void
    * }}
    */
@@ -58,5 +58,5 @@
   onItemMove={onStatusChange}
   {onCardClick}
   CardComponent={TicketCard}
-  emptyMessage="No kanban data available"
+  emptyMessage="Nenhum dado de kanban disponível"
 />

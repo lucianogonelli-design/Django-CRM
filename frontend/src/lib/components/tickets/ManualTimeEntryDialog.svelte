@@ -52,7 +52,7 @@
 
   async function submit() {
     if (!description.trim()) {
-      toast.error('Description is required.');
+      toast.error('A descrição é obrigatória.');
       return;
     }
     submitting = true;
@@ -73,10 +73,10 @@
       });
       if (!res.ok) {
         const e = await res.json().catch(() => ({}));
-        toast.error(e?.error || e?.description?.[0] || 'Failed to add time entry');
+        toast.error(e?.error || e?.description?.[0] || 'Falha ao adicionar registro de horas');
         return;
       }
-      toast.success('Time entry added.');
+      toast.success('Registro de horas adicionado.');
       open = false;
       await onSaved?.();
       await invalidateAll();
@@ -89,16 +89,16 @@
 <Dialog.Root bind:open onOpenChange={(v) => onOpenChange?.(v)}>
   <Dialog.Content class="sm:max-w-md">
     <Dialog.Header>
-      <Dialog.Title>Log time</Dialog.Title>
+      <Dialog.Title>Registrar horas</Dialog.Title>
       <Dialog.Description>
-        Backfill a session you forgot to track. Stays attached to this ticket.
+        Registre uma sessão que você esqueceu de acompanhar. Fica anexada a este ticket.
       </Dialog.Description>
     </Dialog.Header>
 
     <div class="space-y-3">
       <div class="grid grid-cols-2 gap-2">
         <label class="space-y-1 text-sm">
-          <span class="font-medium">Start</span>
+          <span class="font-medium">Início</span>
           <input
             type="datetime-local"
             bind:value={startedAt}
@@ -106,7 +106,7 @@
           />
         </label>
         <label class="space-y-1 text-sm">
-          <span class="font-medium">End</span>
+          <span class="font-medium">Fim</span>
           <input
             type="datetime-local"
             bind:value={endedAt}
@@ -117,13 +117,13 @@
 
       <label class="space-y-1 text-sm">
         <span class="font-medium">
-          Description <span class="text-red-600">*</span>
+          Descrição <span class="text-red-600">*</span>
         </span>
         <textarea
           bind:value={description}
           rows="3"
           required
-          placeholder="What did you work on?"
+          placeholder="Em que você trabalhou?"
           class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-sm"
         ></textarea>
       </label>
@@ -131,10 +131,10 @@
       <div class="flex items-center justify-between gap-3">
         <label class="flex items-center gap-2 text-sm">
           <input type="checkbox" bind:checked={billable} />
-          <span>Billable</span>
+          <span>Faturável</span>
         </label>
         <label class="flex items-center gap-2 text-sm">
-          <span class="text-xs text-[var(--text-secondary)]">Rate / hr</span>
+          <span class="text-xs text-[var(--text-secondary)]">Valor / hora</span>
           <input
             type="number"
             min="0"
@@ -152,16 +152,16 @@
         type="button"
         variant="outline"
         onclick={() => (open = false)}
-        disabled={submitting}>Cancel</Button
+        disabled={submitting}>Cancelar</Button
       >
       <Button
         type="button"
         disabled={!canSubmit}
         onclick={submit}
-        title={!description.trim() ? 'Add a description first' : undefined}
+        title={!description.trim() ? 'Adicione uma descrição primeiro' : undefined}
       >
         {#if submitting}<Loader2 class="mr-1 h-3.5 w-3.5 animate-spin" />{/if}
-        Save entry
+        Salvar registro
       </Button>
     </Dialog.Footer>
   </Dialog.Content>

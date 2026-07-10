@@ -22,42 +22,42 @@
   const goalTypeOptions = [
     {
       value: 'REVENUE',
-      label: 'Revenue',
+      label: 'Receita',
       color: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400'
     },
     {
       value: 'DEALS_CLOSED',
-      label: 'Deals Closed',
+      label: 'Negócios fechados',
       color: 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400'
     }
   ];
 
   const periodTypeOptions = [
-    { value: 'MONTHLY', label: 'Monthly' },
-    { value: 'QUARTERLY', label: 'Quarterly' },
-    { value: 'YEARLY', label: 'Yearly' },
-    { value: 'CUSTOM', label: 'Custom' }
+    { value: 'MONTHLY', label: 'Mensal' },
+    { value: 'QUARTERLY', label: 'Trimestral' },
+    { value: 'YEARLY', label: 'Anual' },
+    { value: 'CUSTOM', label: 'Personalizado' }
   ];
 
   const statusOptions = [
     {
       value: 'on_track',
-      label: 'On Track',
+      label: 'No caminho certo',
       color: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400'
     },
     {
       value: 'at_risk',
-      label: 'At Risk',
+      label: 'Em risco',
       color: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400'
     },
     {
       value: 'behind',
-      label: 'Behind',
+      label: 'Atrasado',
       color: 'bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-400'
     },
     {
       value: 'completed',
-      label: 'Completed',
+      label: 'Concluído',
       color: 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400'
     }
   ];
@@ -290,16 +290,16 @@
       const result = deserialize(await response.text());
 
       if (result.type === 'success') {
-        toast.success(isCreating ? 'Goal created successfully' : 'Goal updated successfully');
+        toast.success(isCreating ? 'Meta criada com sucesso' : 'Meta atualizada com sucesso');
         drawerOpen = false;
         await invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.message) || 'Failed to save goal');
+        toast.error(/** @type {string} */ (result.data?.message) || 'Falha ao salvar meta');
       } else {
-        toast.error('Failed to save goal');
+        toast.error('Falha ao salvar meta');
       }
     } catch (err) {
-      toast.error('Failed to save goal');
+      toast.error('Falha ao salvar meta');
     }
   }
 
@@ -320,18 +320,18 @@
       const result = deserialize(await response.text());
 
       if (result.type === 'success') {
-        toast.success('Goal deleted successfully');
+        toast.success('Meta excluída com sucesso');
         deleteDialogOpen = false;
         goalToDelete = null;
         drawerOpen = false;
         await invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.message) || 'Failed to delete goal');
+        toast.error(/** @type {string} */ (result.data?.message) || 'Falha ao excluir meta');
       } else {
-        toast.error('Failed to delete goal');
+        toast.error('Falha ao excluir meta');
       }
     } catch (err) {
-      toast.error('Failed to delete goal');
+      toast.error('Falha ao excluir meta');
     }
   }
 
@@ -357,12 +357,12 @@
 </script>
 
 <svelte:head>
-  <title>Sales Goals - BottleCRM</title>
+  <title>Metas de vendas - BottleCRM</title>
 </svelte:head>
 
 <PageHeader
-  title="Sales Goals"
-  subtitle="Track targets and measure team performance"
+  title="Metas de vendas"
+  subtitle="Acompanhe metas e meça o desempenho da equipe"
 >
   {#snippet titleIcon()}
     <Trophy class="size-4" />
@@ -371,7 +371,7 @@
     {#if isAdmin}
       <Button onclick={openCreateDrawer} class="gap-2">
         <Plus class="size-4" />
-        New Goal
+        Nova meta
       </Button>
     {/if}
   {/snippet}
@@ -381,10 +381,10 @@
   <!-- Filter Chips -->
   <div class="flex items-center gap-2">
     {#each [
-      { key: 'all', label: 'All' },
-      { key: 'active', label: 'Active' },
-      { key: 'completed', label: 'Completed' },
-      { key: 'behind', label: 'Needs Attention' }
+      { key: 'all', label: 'Todos' },
+      { key: 'active', label: 'Ativo' },
+      { key: 'completed', label: 'Concluído' },
+      { key: 'behind', label: 'Requer atenção' }
     ] as filter}
       <button
         class="rounded-full px-3 py-1.5 text-xs font-medium transition-colors {activeFilter ===
@@ -398,7 +398,7 @@
     {/each}
 
     <div class="ml-auto w-64">
-      <SearchInput bind:value={searchValue} placeholder="Search goals..." />
+      <SearchInput bind:value={searchValue} placeholder="Buscar metas..." />
     </div>
   </div>
 
@@ -412,14 +412,14 @@
       >
         <Target class="size-8 text-amber-500" />
       </div>
-      <h3 class="mb-1 text-lg font-semibold text-[var(--text-primary)]">No goals set yet</h3>
+      <h3 class="mb-1 text-lg font-semibold text-[var(--text-primary)]">Nenhuma meta definida ainda</h3>
       <p class="mb-4 text-sm text-[var(--text-secondary)]">
-        Create your first sales goal to start tracking performance.
+        Crie sua primeira meta de vendas para começar a acompanhar o desempenho.
       </p>
       {#if isAdmin}
         <Button onclick={openCreateDrawer} variant="outline" class="gap-2">
           <Plus class="size-4" />
-          Create Goal
+          Criar meta
         </Button>
       {/if}
     </div>
@@ -536,14 +536,14 @@
           <Trophy class="size-5 text-amber-500" />
         </div>
         <div class="flex-1">
-          <h2 class="text-base font-semibold text-[var(--text-primary)]">Leaderboard</h2>
-          <p class="text-xs text-[var(--text-tertiary)]">Current period top performers</p>
+          <h2 class="text-base font-semibold text-[var(--text-primary)]">Ranking</h2>
+          <p class="text-xs text-[var(--text-tertiary)]">Melhores desempenhos do período atual</p>
         </div>
         <div class="flex rounded-[var(--radius-md)] bg-[var(--surface-sunken)] p-0.5">
           {#each [
-            { value: 'MONTHLY', label: 'Month' },
-            { value: 'QUARTERLY', label: 'Quarter' },
-            { value: 'YEARLY', label: 'Year' }
+            { value: 'MONTHLY', label: 'Mês' },
+            { value: 'QUARTERLY', label: 'Trimestre' },
+            { value: 'YEARLY', label: 'Ano' }
           ] as opt}
             <button
               type="button"
@@ -562,7 +562,7 @@
       <div class="space-y-3">
         {#if data.leaderboard.length === 0}
           <p class="py-6 text-center text-sm text-[var(--text-tertiary)]">
-            No active goals for this period.
+            Nenhuma meta ativa para este período.
           </p>
         {/if}
         {#each data.leaderboard as entry (entry.goalId)}
@@ -618,7 +618,7 @@
             Goal
           </span>
           {#if isCreating}
-            <span class="text-xs text-[var(--text-tertiary)]">New</span>
+            <span class="text-xs text-[var(--text-tertiary)]">Novo</span>
           {/if}
         </div>
         <button
@@ -633,15 +633,15 @@
       <!-- Name -->
       <div>
         <label for="goal-name" class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
-          >Goal Name</label
+          >Nome da meta</label
         >
-        <Input id="goal-name" bind:value={formData.name} placeholder="e.g., Q1 Revenue Target" required />
+        <Input id="goal-name" bind:value={formData.name} placeholder="ex.: Meta de receita do T1" required />
       </div>
 
       <!-- Goal Type -->
       <div>
         <label for="goal-type" class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
-          >Goal Type</label
+          >Tipo de meta</label
         >
         <Select.Root
           type="single"
@@ -649,7 +649,7 @@
           onValueChange={(v) => (formData.goalType = v)}
         >
           <Select.Trigger class="w-full">
-            {goalTypeOptions.find((o) => o.value === formData.goalType)?.label || 'Select type'}
+            {goalTypeOptions.find((o) => o.value === formData.goalType)?.label || 'Selecionar tipo'}
           </Select.Trigger>
           <Select.Content>
             {#each goalTypeOptions as opt}
@@ -665,7 +665,7 @@
           for="target-value"
           class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
         >
-          Target {formData.goalType === 'REVENUE' ? 'Amount' : 'Count'}
+          Target {formData.goalType === 'REVENUE' ? 'Valor' : 'Quantidade'}
         </label>
         <Input
           id="target-value"
@@ -681,7 +681,7 @@
       <!-- Period Type -->
       <div>
         <span class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
-          >Period Type</span
+          >Tipo de período</span
         >
         <Select.Root
           type="single"
@@ -689,7 +689,7 @@
           onValueChange={(v) => handlePeriodTypeChange(v)}
         >
           <Select.Trigger class="w-full">
-            {periodTypeOptions.find((o) => o.value === formData.periodType)?.label || 'Select period'}
+            {periodTypeOptions.find((o) => o.value === formData.periodType)?.label || 'Selecionar período'}
           </Select.Trigger>
           <Select.Content>
             {#each periodTypeOptions as opt}
@@ -704,7 +704,7 @@
         <div>
           <label
             for="period-start"
-            class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">Start Date</label
+            class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">Data de início</label
           >
           <Input
             id="period-start"
@@ -717,7 +717,7 @@
         <div>
           <label
             for="period-end"
-            class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">End Date</label
+            class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">Data final</label
           >
           <Input
             id="period-end"
@@ -732,7 +732,7 @@
       <!-- Assigned To -->
       <div>
         <span class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
-          >Assign to User</span
+          >Atribuir ao usuário</span
         >
         <Select.Root
           type="single"
@@ -743,10 +743,10 @@
           }}
         >
           <Select.Trigger class="w-full">
-            {userOptions.find((u) => u.id === formData.assignedTo)?.name || 'Select user (optional)'}
+            {userOptions.find((u) => u.id === formData.assignedTo)?.name || 'Selecionar usuário (opcional)'}
           </Select.Trigger>
           <Select.Content>
-            <Select.Item value="">None</Select.Item>
+            <Select.Item value="">Nenhum</Select.Item>
             {#each userOptions as user}
               <Select.Item value={user.id}>{user.name}</Select.Item>
             {/each}
@@ -757,7 +757,7 @@
       <!-- Team -->
       <div>
         <span class="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
-          >Assign to Team</span
+          >Atribuir à equipe</span
         >
         <Select.Root
           type="single"
@@ -768,10 +768,10 @@
           }}
         >
           <Select.Trigger class="w-full">
-            {teamOptions.find((t) => t.id === formData.team)?.name || 'Select team (optional)'}
+            {teamOptions.find((t) => t.id === formData.team)?.name || 'Selecionar equipe (opcional)'}
           </Select.Trigger>
           <Select.Content>
-            <Select.Item value="">None</Select.Item>
+            <Select.Item value="">Nenhum</Select.Item>
             {#each teamOptions as team}
               <Select.Item value={team.id}>{team.name}</Select.Item>
             {/each}
@@ -784,10 +784,10 @@
         <div
           class="rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-sunken)] p-4"
         >
-          <h3 class="mb-3 text-sm font-semibold text-[var(--text-primary)]">Current Progress</h3>
+          <h3 class="mb-3 text-sm font-semibold text-[var(--text-primary)]">Progresso atual</h3>
           <div class="space-y-2">
             <div class="flex items-center justify-between text-sm">
-              <span class="text-[var(--text-secondary)]">Progress</span>
+              <span class="text-[var(--text-secondary)]">Progresso</span>
               <span class="font-medium {getStatusColor(selectedGoal.status)}">
                 {selectedGoal.progressPercent}%
               </span>
@@ -827,17 +827,17 @@
             onclick={() => confirmDelete(selectedGoal)}
           >
             <Trash2 class="mr-1.5 size-4" />
-            Delete
+            Excluir
           </Button>
         {/if}
       </div>
       <div class="flex gap-2">
         <Button type="button" variant="outline" onclick={() => (drawerOpen = false)}>
-          Cancel
+          Cancelar
         </Button>
         {#if isAdmin}
           <Button type="submit">
-            {isCreating ? 'Create Goal' : 'Save Changes'}
+            {isCreating ? 'Criar meta' : 'Salvar alterações'}
           </Button>
         {/if}
       </div>
@@ -850,18 +850,18 @@
 <AlertDialog.Root bind:open={deleteDialogOpen}>
   <AlertDialog.Content>
     <AlertDialog.Header>
-      <AlertDialog.Title>Delete Goal</AlertDialog.Title>
+      <AlertDialog.Title>Excluir meta</AlertDialog.Title>
       <AlertDialog.Description>
-        Are you sure you want to delete "{goalToDelete?.name}"? This action cannot be undone.
+        Tem certeza de que deseja excluir "{goalToDelete?.name}"? Esta ação não pode ser desfeita.
       </AlertDialog.Description>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+      <AlertDialog.Cancel>Cancelar</AlertDialog.Cancel>
       <AlertDialog.Action
         class="bg-red-600 text-white hover:bg-red-700"
         onclick={handleDelete}
       >
-        Delete
+        Excluir
       </AlertDialog.Action>
     </AlertDialog.Footer>
   </AlertDialog.Content>

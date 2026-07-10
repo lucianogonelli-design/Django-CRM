@@ -176,15 +176,15 @@
 
   // Five-section IA per spec §4
   const workspaceItems = [
-    { href: '/', label: 'Home', icon: Home, type: 'link', preload: 'off', count: undefined },
-    { href: '/leads', label: 'Pipeline', icon: Activity, type: 'link', preload: 'off', count: undefined }
+    { href: '/', label: 'Início', icon: Home, type: 'link', preload: 'off', count: undefined },
+    { href: '/leads', label: 'Funil', icon: Activity, type: 'link', preload: 'off', count: undefined }
   ];
 
   const recordsItems = [
     { href: '/leads', label: 'Leads', icon: Target, type: 'link', preload: 'off', count: undefined },
-    { href: '/contacts', label: 'Contacts', icon: Users, type: 'link', preload: 'off', count: undefined },
-    { href: '/accounts', label: 'Accounts', icon: Building, type: 'link', preload: 'off', count: undefined },
-    { href: '/opportunities', label: 'Deals', icon: Sparkles, type: 'link', preload: 'off', count: undefined }
+    { href: '/contacts', label: 'Contatos', icon: Users, type: 'link', preload: 'off', count: undefined },
+    { href: '/accounts', label: 'Contas', icon: Building, type: 'link', preload: 'off', count: undefined },
+    { href: '/opportunities', label: 'Negócios', icon: Sparkles, type: 'link', preload: 'off', count: undefined }
   ];
 
   const workItems = [
@@ -195,37 +195,37 @@
       type: 'dropdown',
       count: undefined,
       children: [
-        { href: '/tickets', label: 'All tickets', icon: Briefcase, preload: 'off', count: undefined },
-        { href: '/tickets/approvals', label: 'Approvals', icon: ShieldCheck, preload: 'off', count: undefined },
-        { href: '/tickets/analytics', label: 'Analytics', icon: BarChart3, preload: 'off', count: undefined },
-        { href: '/solutions', label: 'Knowledge base', icon: BookOpen, preload: 'off', count: undefined }
+        { href: '/tickets', label: 'Todos os tickets', icon: Briefcase, preload: 'off', count: undefined },
+        { href: '/tickets/approvals', label: 'Aprovações', icon: ShieldCheck, preload: 'off', count: undefined },
+        { href: '/tickets/analytics', label: 'Análises', icon: BarChart3, preload: 'off', count: undefined },
+        { href: '/solutions', label: 'Base de conhecimento', icon: BookOpen, preload: 'off', count: undefined }
       ]
     },
-    { href: '/tasks', label: 'Tasks', icon: CheckSquare, type: 'link', preload: 'off', count: undefined },
-    { href: '/timesheet', label: 'Timesheet', icon: Clock, type: 'link', preload: 'off', count: undefined },
-    { href: '/goals', label: 'Goals', icon: Trophy, type: 'link', preload: 'off', count: undefined }
+    { href: '/tasks', label: 'Tarefas', icon: CheckSquare, type: 'link', preload: 'off', count: undefined },
+    { href: '/timesheet', label: 'Apontamento de horas', icon: Clock, type: 'link', preload: 'off', count: undefined },
+    { href: '/goals', label: 'Metas', icon: Trophy, type: 'link', preload: 'off', count: undefined }
   ];
 
   const revenueItems = [
     {
       key: 'invoices',
-      label: 'Invoices',
+      label: 'Faturas',
       icon: FileText,
       type: 'dropdown',
       count: undefined,
       children: [
-        { href: '/invoices', label: 'All Invoices', icon: FileText, preload: 'off', count: undefined },
-        { href: '/invoices/estimates', label: 'Estimates', icon: FileEdit, preload: 'off', count: undefined },
-        { href: '/invoices/products', label: 'Products', icon: Package, preload: 'off', count: undefined },
-        { href: '/invoices/recurring', label: 'Recurring', icon: RefreshCw, preload: 'off', count: undefined },
-        { href: '/invoices/templates', label: 'Templates', icon: FileCode, preload: 'off', count: undefined },
-        { href: '/invoices/reports', label: 'Reports', icon: BarChart3, preload: 'off', count: undefined }
+        { href: '/invoices', label: 'Todas as faturas', icon: FileText, preload: 'off', count: undefined },
+        { href: '/invoices/estimates', label: 'Orçamentos', icon: FileEdit, preload: 'off', count: undefined },
+        { href: '/invoices/products', label: 'Produtos', icon: Package, preload: 'off', count: undefined },
+        { href: '/invoices/recurring', label: 'Recorrentes', icon: RefreshCw, preload: 'off', count: undefined },
+        { href: '/invoices/templates', label: 'Modelos', icon: FileCode, preload: 'off', count: undefined },
+        { href: '/invoices/reports', label: 'Relatórios', icon: BarChart3, preload: 'off', count: undefined }
       ]
     }
   ];
 
   const supportItems = [
-    { href: '/support', label: 'Help desk', icon: HelpCircle, type: 'link', preload: 'off', count: undefined }
+    { href: '/support', label: 'Central de ajuda', icon: HelpCircle, type: 'link', preload: 'off', count: undefined }
   ];
 
   // Combine for the auto-open-on-active effect (which scans dropdown items)
@@ -299,7 +299,7 @@
       <Sidebar.GroupLabel
         class="mb-1 h-auto px-3 text-[10px] font-semibold leading-none text-[color:var(--sidebar-subtle)] [font-variant:small-caps] [text-transform:lowercase] group-data-[collapsible=icon]:hidden"
       >
-        Workspace
+        Área de trabalho
       </Sidebar.GroupLabel>
       <Sidebar.GroupContent>
         <Sidebar.Menu class="space-y-px">
@@ -442,7 +442,7 @@
       <Sidebar.GroupLabel
         class="mb-1 h-auto px-3 text-[10px] font-semibold leading-none text-[color:var(--sidebar-subtle)] [font-variant:small-caps] [text-transform:lowercase] group-data-[collapsible=icon]:hidden"
       >
-        Records
+        Registros
       </Sidebar.GroupLabel>
       <Sidebar.GroupContent>
         <Sidebar.Menu class="space-y-px">
@@ -585,7 +585,7 @@
       <Sidebar.GroupLabel
         class="mb-1 h-auto px-3 text-[10px] font-semibold leading-none text-[color:var(--sidebar-subtle)] [font-variant:small-caps] [text-transform:lowercase] group-data-[collapsible=icon]:hidden"
       >
-        Work
+        Trabalho
       </Sidebar.GroupLabel>
       <Sidebar.GroupContent>
         <Sidebar.Menu class="space-y-px">
@@ -728,7 +728,7 @@
       <Sidebar.GroupLabel
         class="mb-1 h-auto px-3 text-[10px] font-semibold leading-none text-[color:var(--sidebar-subtle)] [font-variant:small-caps] [text-transform:lowercase] group-data-[collapsible=icon]:hidden"
       >
-        Revenue
+        Receita
       </Sidebar.GroupLabel>
       <Sidebar.GroupContent>
         <Sidebar.Menu class="space-y-px">
@@ -871,7 +871,7 @@
       <Sidebar.GroupLabel
         class="mb-1 h-auto px-3 text-[10px] font-semibold leading-none text-[color:var(--sidebar-subtle)] [font-variant:small-caps] [text-transform:lowercase] group-data-[collapsible=icon]:hidden"
       >
-        Support
+        Suporte
       </Sidebar.GroupLabel>
       <Sidebar.GroupContent>
         <Sidebar.Menu class="space-y-px">
@@ -1015,7 +1015,7 @@
       <!-- Download mobile app -->
       <Sidebar.MenuItem>
         <Sidebar.MenuButton
-          tooltipContent="Download mobile app"
+          tooltipContent="Baixar aplicativo móvel"
           class="h-[30px] rounded-md pl-[18px] pr-[10px] text-[color:var(--sidebar-muted)] transition-colors duration-150 hover:bg-[color:var(--sidebar-accent)] hover:text-[color:var(--sidebar-foreground)]
             group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:rounded-md group-data-[collapsible=icon]:px-0"
         >
@@ -1038,7 +1038,7 @@
                 </span>
               </span>
               <span class="flex-1 text-[13px] font-medium group-data-[collapsible=icon]:hidden">
-                Download app
+                Baixar aplicativo
               </span>
             </a>
           {/snippet}
@@ -1049,7 +1049,7 @@
       <Sidebar.MenuItem>
         <Sidebar.MenuButton
           onclick={() => sidebar.toggle()}
-          tooltipContent={sidebar.state === 'collapsed' ? 'Expand sidebar' : 'Collapse sidebar'}
+          tooltipContent={sidebar.state === 'collapsed' ? 'Expandir barra lateral' : 'Recolher barra lateral'}
           class="h-[30px] rounded-md pl-[18px] pr-[10px] text-[color:var(--sidebar-muted)] transition-colors duration-150 hover:bg-[color:var(--sidebar-accent)] hover:text-[color:var(--sidebar-foreground)]
             group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:rounded-md group-data-[collapsible=icon]:px-0"
         >
@@ -1061,7 +1061,7 @@
                 <PanelLeftClose class="size-[15px] shrink-0 text-[color:var(--sidebar-subtle)]" strokeWidth={1.6} />
               {/if}
               <span class="flex-1 text-[13px] font-medium group-data-[collapsible=icon]:hidden">
-                Collapse
+                Recolher
               </span>
             </button>
           {/snippet}
@@ -1083,7 +1083,7 @@
                   <img
                     class="size-6 shrink-0 rounded-full object-cover"
                     src={user.profilePhoto}
-                    alt="User avatar"
+                    alt="Avatar do usuário"
                     onerror={() => (profileImageError = true)}
                   />
                 {:else}
@@ -1109,7 +1109,7 @@
             <DropdownMenu.Label
               class="text-muted-foreground text-[10px] font-bold tracking-wider uppercase"
             >
-              My Account
+              Minha conta
             </DropdownMenu.Label>
             <DropdownMenu.Separator />
             <DropdownMenu.Group>
@@ -1119,15 +1119,15 @@
                 class="gap-2.5"
               >
                 <User class="size-4" />
-                <span>Profile</span>
+                <span>Perfil</span>
               </DropdownMenu.Item>
               <DropdownMenu.Item inset={false} onclick={() => navigateTo('/users')} class="gap-2.5">
                 <Users class="size-4" />
-                <span>Users & Teams</span>
+                <span>Usuários e equipes</span>
               </DropdownMenu.Item>
               <DropdownMenu.Item inset={false} onclick={() => navigateTo('/org')} class="gap-2.5">
                 <Building class="size-4" />
-                <span>Organizations</span>
+                <span>Organizações</span>
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 inset={false}
@@ -1135,7 +1135,7 @@
                 class="gap-2.5"
               >
                 <Settings class="size-4" />
-                <span>Settings</span>
+                <span>Configurações</span>
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 inset={false}
@@ -1159,7 +1159,7 @@
                 class="gap-2.5"
               >
                 <RotateCcw class="size-4" />
-                <span>Reopen Policy</span>
+                <span>Política de reabertura</span>
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 inset={false}
@@ -1167,7 +1167,7 @@
                 class="gap-2.5"
               >
                 <Sliders class="size-4" />
-                <span>Custom Fields</span>
+                <span>Campos personalizados</span>
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 inset={false}
@@ -1175,7 +1175,7 @@
                 class="gap-2.5"
               >
                 <Route class="size-4" />
-                <span>Auto-Routing</span>
+                <span>Roteamento automático</span>
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 inset={false}
@@ -1183,7 +1183,7 @@
                 class="gap-2.5"
               >
                 <Megaphone class="size-4" />
-                <span>Escalation</span>
+                <span>Escalonamento</span>
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 inset={false}
@@ -1191,7 +1191,7 @@
                 class="gap-2.5"
               >
                 <ShieldCheck class="size-4" />
-                <span>Approval Rules</span>
+                <span>Regras de aprovação</span>
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 inset={false}
@@ -1199,7 +1199,7 @@
                 class="gap-2.5"
               >
                 <Mail class="size-4" />
-                <span>Inbound Email</span>
+                <span>E-mail de entrada</span>
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 inset={false}
@@ -1207,7 +1207,7 @@
                 class="gap-2.5"
               >
                 <Clock class="size-4" />
-                <span>Business Hours</span>
+                <span>Horário comercial</span>
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 inset={false}
@@ -1223,14 +1223,14 @@
                 class="gap-2.5"
               >
                 <KeyRound class="size-4" />
-                <span>API Tokens</span>
+                <span>Tokens de API</span>
               </DropdownMenu.Item>
             </DropdownMenu.Group>
             <DropdownMenu.Separator />
             <DropdownMenu.Label
               class="text-muted-foreground text-[10px] font-bold tracking-wider uppercase"
             >
-              Theme
+              Tema
             </DropdownMenu.Label>
             <DropdownMenu.Group class="flex gap-1 px-2 py-1.5">
               <button
@@ -1241,7 +1241,7 @@
                   : 'hover:bg-sidebar-accent text-muted-foreground hover:text-foreground'}"
               >
                 <Sun class="size-4" />
-                <span class="text-[10px] font-medium">Light</span>
+                <span class="text-[10px] font-medium">Claro</span>
               </button>
               <button
                 onclick={() => setTheme('dark')}
@@ -1251,7 +1251,7 @@
                   : 'hover:bg-sidebar-accent text-muted-foreground hover:text-foreground'}"
               >
                 <Moon class="size-4" />
-                <span class="text-[10px] font-medium">Dark</span>
+                <span class="text-[10px] font-medium">Escuro</span>
               </button>
               <button
                 onclick={() => setTheme('system')}
@@ -1261,7 +1261,7 @@
                   : 'hover:bg-sidebar-accent text-muted-foreground hover:text-foreground'}"
               >
                 <Monitor class="size-4" />
-                <span class="text-[10px] font-medium">System</span>
+                <span class="text-[10px] font-medium">Sistema</span>
               </button>
             </DropdownMenu.Group>
             <DropdownMenu.Separator />
@@ -1271,7 +1271,7 @@
               onclick={() => navigateTo('/logout')}
             >
               <LogOut class="size-4" />
-              <span>Sign out</span>
+              <span>Sair</span>
             </DropdownMenu.Item>
           </DropdownMenu.Content>
         </DropdownMenu.Root>

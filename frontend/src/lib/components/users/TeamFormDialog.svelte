@@ -55,8 +55,8 @@
   });
 
   const isEditing = $derived(!!team?.id);
-  const dialogTitle = $derived(isEditing ? 'Edit Team' : 'Create Team');
-  const submitLabel = $derived(isEditing ? 'Save Changes' : 'Create Team');
+  const dialogTitle = $derived(isEditing ? 'Editar equipe' : 'Criar equipe');
+  const submitLabel = $derived(isEditing ? 'Salvar alterações' : 'Criar equipe');
 
   // Transform users for multi-select
   const userOptions = $derived(
@@ -101,29 +101,28 @@
       <Dialog.Title class="">{dialogTitle}</Dialog.Title>
       <Dialog.Description class="">
         {isEditing
-          ? 'Update team details and member assignments.'
-          : 'Create a new team to group users for assignments.'}
+          ? 'Atualize os detalhes da equipe e as atribuições de membros.' : 'Crie uma nova equipe para agrupar usuários para atribuições.'}
       </Dialog.Description>
     </Dialog.Header>
 
     <form onsubmit={handleSubmit} class="space-y-4">
       <div class="space-y-2">
-        <Label class="" for="team-name">Team Name *</Label>
+        <Label class="" for="team-name">Nome da equipe *</Label>
         <Input
           id="team-name"
           bind:value={formName}
-          placeholder="e.g., Sales Team"
+          placeholder="ex.: Equipe de vendas"
           required
           disabled={isLoading}
         />
       </div>
 
       <div class="space-y-2">
-        <Label class="" for="team-description">Description</Label>
+        <Label class="" for="team-description">Descrição</Label>
         <textarea
           id="team-description"
           bind:value={formDescription}
-          placeholder="Describe the team's purpose..."
+          placeholder="Descreva o propósito da equipe..."
           rows="3"
           disabled={isLoading}
           class="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring flex min-h-[80px] w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
@@ -131,24 +130,24 @@
       </div>
 
       <div class="space-y-2">
-        <Label class="">Assign Members</Label>
+        <Label class="">Atribuir membros</Label>
         <EditableMultiSelect
           value={formUsers}
           options={userOptions}
-          placeholder="Select team members..."
-          emptyText="No members assigned"
+          placeholder="Selecionar membros da equipe..."
+          emptyText="Nenhum membro atribuído"
           onchange={handleUsersChange}
           disabled={isLoading}
           class="rounded-md border p-1"
         />
         <p class="text-muted-foreground text-xs">
-          Team members will be able to access records assigned to this team.
+          Os membros da equipe poderão acessar os registros atribuídos a esta equipe.
         </p>
       </div>
 
       <Dialog.Footer class="gap-2 sm:gap-0">
         <Button type="button" variant="outline" onclick={handleClose} disabled={isLoading}>
-          Cancel
+          Cancelar
         </Button>
         <Button type="submit" disabled={isLoading || !formName.trim()}>
           {isLoading ? 'Saving...' : submitLabel}

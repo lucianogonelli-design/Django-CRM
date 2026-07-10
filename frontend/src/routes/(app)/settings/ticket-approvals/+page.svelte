@@ -80,7 +80,7 @@
 
   async function save() {
     if (!draft.name.trim()) {
-      toast.error('Name is required.');
+      toast.error('O nome é obrigatório.');
       return;
     }
     pending = true;
@@ -97,10 +97,10 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body?.error || JSON.stringify(body?.errors) || 'Save failed');
+        toast.error(body?.error || JSON.stringify(body?.errors) || 'Falha ao salvar');
         return;
       }
-      toast.success(editingId ? 'Rule updated' : 'Rule created');
+      toast.success(editingId ? 'Regra atualizada' : 'Regra criada');
       cancelEdit();
       await invalidateAll();
     } finally {
@@ -110,7 +110,7 @@
 
   /** @param {string} id */
   async function destroy(id) {
-    if (!window.confirm('Delete this rule? Rules with history will be disabled instead.'))
+    if (!window.confirm('Excluir esta regra? Regras com histórico serão desativadas em vez de excluídas.'))
       return;
     pending = true;
     try {
@@ -119,10 +119,10 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body?.error || 'Delete failed');
+        toast.error(body?.error || 'Falha ao excluir');
         return;
       }
-      toast.success('Rule removed');
+      toast.success('Regra removida');
       await invalidateAll();
     } finally {
       pending = false;
@@ -140,17 +140,17 @@
 </script>
 
 <svelte:head>
-  <title>Approval rules - Settings - BottleCRM</title>
+  <title>Regras de aprovação - Configurações - BottleCRM</title>
 </svelte:head>
 
-<PageHeader title="Approval rules">
+<PageHeader title="Regras de aprovação">
   {#snippet titleIcon()}
     <ShieldCheck class="size-4" />
   {/snippet}
   {#snippet actions()}
     {#if !creating && editingId === null}
       <Button onclick={startCreate} disabled={pending}>
-        <Plus class="mr-1 h-4 w-4" /> New rule
+        <Plus class="mr-1 h-4 w-4" /> Nova regra
       </Button>
     {/if}
   {/snippet}
@@ -158,19 +158,17 @@
 
 <div class="flex flex-col gap-4 p-4">
   <p class="text-sm text-[var(--text-secondary)]">
-    Active rules block the close transition until an approval is recorded.
-    Filters combine — a rule with priority=Urgent + case_type=Incident matches
-    only urgent incidents. The most-specific active rule wins.
+    Regras ativas bloqueiam a transição de fechamento até que uma aprovação seja registrada. Os filtros se combinam — uma regra com prioridade=Urgente + tipo=Incidente corresponde apenas a incidentes urgentes. A regra ativa mais específica vence.
   </p>
 
   {#if creating || editingId !== null}
     <section class="rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] p-4">
       <h2 class="mb-3 text-sm font-medium">
-        {editingId ? 'Edit rule' : 'New rule'}
+        {editingId ? 'Editar regra' : 'Nova regra'}
       </h2>
       <div class="grid gap-3 sm:grid-cols-2">
         <label class="space-y-1 text-sm">
-          <span class="font-medium">Name</span>
+          <span class="font-medium">Nome</span>
           <input
             type="text"
             bind:value={draft.name}
@@ -179,16 +177,16 @@
         </label>
 
         <label class="space-y-1 text-sm">
-          <span class="font-medium">Priority filter</span>
+          <span class="font-medium">Filtro de prioridade</span>
           <select
             bind:value={draft.match_priority}
             class="w-full rounded border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-sm"
           >
-            <option value="">Any priority</option>
-            <option value="Low">Low</option>
+            <option value="">Qualquer prioridade</option>
+            <option value="Low">Baixa</option>
             <option value="Normal">Normal</option>
-            <option value="High">High</option>
-            <option value="Urgent">Urgent</option>
+            <option value="High">Alta</option>
+            <option value="Urgent">Urgente</option>
           </select>
         </label>
 
@@ -198,20 +196,20 @@
             bind:value={draft.match_case_type}
             class="w-full rounded border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-sm"
           >
-            <option value="">Any type</option>
-            <option value="Question">Question</option>
-            <option value="Incident">Incident</option>
-            <option value="Problem">Problem</option>
+            <option value="">Qualquer tipo</option>
+            <option value="Question">Pergunta</option>
+            <option value="Incident">Incidente</option>
+            <option value="Problem">Problema</option>
           </select>
         </label>
 
         <label class="space-y-1 text-sm">
-          <span class="font-medium">Team filter</span>
+          <span class="font-medium">Filtro de equipe</span>
           <select
             bind:value={draft.match_team_id}
             class="w-full rounded border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-sm"
           >
-            <option value="">Any team</option>
+            <option value="">Qualquer equipe</option>
             {#each teams as t (t.id)}
               <option value={t.id}>{t.name}</option>
             {/each}
@@ -219,26 +217,26 @@
         </label>
 
         <label class="space-y-1 text-sm">
-          <span class="font-medium">Fallback approver role</span>
+          <span class="font-medium">Papel de aprovador alternativo</span>
           <select
             bind:value={draft.approver_role}
             class="w-full rounded border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-sm"
           >
-            <option value="ADMIN">Any admin</option>
-            <option value="MANAGER">Any manager (when role exists)</option>
+            <option value="ADMIN">Qualquer administrador</option>
+            <option value="MANAGER">Qualquer gerente (quando o papel existir)</option>
           </select>
         </label>
 
         <label class="flex items-center gap-2 text-sm">
           <input type="checkbox" bind:checked={draft.is_active} />
-          <span>Active</span>
+          <span>Ativo</span>
         </label>
       </div>
 
       <fieldset class="mt-3 rounded-md border border-[var(--border-default)] p-3">
-        <legend class="px-1 text-xs font-medium">Explicit approvers</legend>
+        <legend class="px-1 text-xs font-medium">Aprovadores explícitos</legend>
         {#if profiles.length === 0}
-          <p class="text-xs text-[var(--text-secondary)]">No profiles loaded.</p>
+          <p class="text-xs text-[var(--text-secondary)]">Nenhum perfil carregado.</p>
         {:else}
           <div class="grid gap-1.5 sm:grid-cols-2">
             {#each profiles as p (p.id)}
@@ -258,10 +256,10 @@
       <div class="mt-3 flex gap-2">
         <Button onclick={save} disabled={pending}>
           {#if pending}<Loader2 class="mr-1 h-3.5 w-3.5 animate-spin" />{/if}
-          {editingId ? 'Save changes' : 'Create rule'}
+          {editingId ? 'Salvar alterações' : 'Criar regra'}
         </Button>
         <Button variant="ghost" onclick={cancelEdit} disabled={pending}>
-          Cancel
+          Cancelar
         </Button>
       </div>
     </section>
@@ -269,7 +267,7 @@
 
   {#if rules.length === 0}
     <p class="rounded-md border border-[var(--border-default)] bg-[var(--surface-muted)] p-4 text-center text-sm text-[var(--text-secondary)]">
-      No approval rules yet.
+      Nenhuma regra de aprovação ainda.
     </p>
   {:else}
     <ul class="flex flex-col gap-2">
@@ -307,7 +305,7 @@
               onclick={() => startEdit(r)}
               disabled={pending}
             >
-              <Edit3 class="mr-1 h-3.5 w-3.5" /> Edit
+              <Edit3 class="mr-1 h-3.5 w-3.5" /> Editar
             </Button>
             <Button
               size="sm"
@@ -315,7 +313,7 @@
               onclick={() => destroy(r.id)}
               disabled={pending}
             >
-              <Trash2 class="mr-1 h-3.5 w-3.5" /> Delete
+              <Trash2 class="mr-1 h-3.5 w-3.5" /> Excluir
             </Button>
           </div>
         </li>

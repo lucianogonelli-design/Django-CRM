@@ -69,14 +69,14 @@
 <div
   class="flex w-[360px] max-w-[90vw] flex-col"
   role="dialog"
-  aria-label="Notifications"
+  aria-label="Notificações"
 >
   <header
     class="flex items-center justify-between border-b border-[var(--border-default)] px-3 py-2"
   >
     <div class="flex items-center gap-2">
       <Bell class="h-4 w-4 text-[var(--text-secondary)]" />
-      <span class="text-sm font-semibold">Notifications</span>
+      <span class="text-sm font-semibold">Notificações</span>
       {#if notifications.unread_count > 0}
         <span
           class="rounded-full bg-[var(--color-primary-default)]/10 px-1.5 text-[10px] font-medium text-[var(--color-primary-default)]"
@@ -91,7 +91,7 @@
         class="text-xs text-[var(--color-primary-default)] hover:underline"
         onclick={() => notifications.markAllRead()}
       >
-        Mark all read
+        Marcar tudo como lido
       </button>
     {/if}
   </header>
@@ -104,7 +104,7 @@
     {:else if notifications.notifications.length === 0}
       <div class="flex flex-col items-center justify-center gap-1 py-8 text-sm text-[var(--text-secondary)]">
         <History class="h-5 w-5 opacity-60" />
-        <span>You're all caught up.</span>
+        <span>Você está em dia.</span>
       </div>
     {:else}
       <ul class="divide-y divide-[var(--border-default)]">
@@ -150,7 +150,7 @@
             <button
               type="button"
               class="invisible absolute top-2 right-2 rounded-md p-1 text-[var(--text-secondary)] hover:bg-[var(--surface-default)] group-hover:visible"
-              aria-label="Delete notification"
+              aria-label="Excluir notificação"
               onclick={() => notifications.remove(n.id)}
             >
               <Trash2 class="h-3.5 w-3.5" />

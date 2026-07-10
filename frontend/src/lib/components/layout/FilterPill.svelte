@@ -38,7 +38,7 @@
       class="-mr-1 ml-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-sm hover:bg-[color:var(--violet)]/15"
       onclick={(e) => { e.stopPropagation(); onclear(e); }}
       onkeydown={(e) => { if (e.key === 'Enter') { e.stopPropagation(); onclear(/** @type {any} */ (e)); } }}
-      aria-label="Clear filter"
+      aria-label="Limpar filtro"
     >
       <X class="size-3 stroke-[2]" />
     </span>

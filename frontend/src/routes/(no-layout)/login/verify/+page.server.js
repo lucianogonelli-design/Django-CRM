@@ -20,7 +20,7 @@ export async function load({ url, cookies }) {
   const token = url.searchParams.get('token');
 
   if (!token) {
-    return { error: 'Missing verification token.' };
+    return { error: 'Token de verificação ausente.' };
   }
 
   try {

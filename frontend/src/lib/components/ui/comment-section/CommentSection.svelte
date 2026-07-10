@@ -142,13 +142,13 @@
         comments = comments.map((c) => (c.id === tempId ? { ...result, comment: commentText } : c));
       }
 
-      toast.success('Comment added');
+      toast.success('Comentário adicionado');
     } catch (err) {
       // Revert on error
       comments = comments.filter((c) => c.id !== tempId);
       newComment = commentText; // Restore the text
       console.error('Failed to add comment:', err);
-      toast.error(err?.message || 'Failed to add comment');
+      toast.error(err?.message || 'Falha ao adicionar comentário');
     } finally {
       isSubmitting = false;
     }
@@ -177,12 +177,12 @@
     try {
       const apiModule = getApiModule();
       await apiModule.deleteComment(commentId);
-      toast.success('Comment deleted');
+      toast.success('Comentário excluído');
     } catch (err) {
       // Revert on error
       comments = originalComments;
       console.error('Failed to delete comment:', err);
-      toast.error(err?.message || 'Failed to delete comment');
+      toast.error(err?.message || 'Falha ao excluir comentário');
     } finally {
       deletingCommentId = null;
       commentToDelete = null;
@@ -294,7 +294,7 @@
   <div class="flex items-center justify-between">
     <div class="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400">
       <MessageSquare class="h-4 w-4" />
-      <span>Comments</span>
+      <span>Comentários</span>
       {#if comments.length > 0}
         <span
           class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400"
@@ -313,8 +313,7 @@
           bind:ref={textareaEl}
           bind:value={newComment}
           placeholder={mentionCandidates.length
-            ? 'Write a comment… type @ to mention'
-            : 'Write a comment...'}
+            ? 'Escreva um comentário… digite @ para mencionar' : 'Escreva um comentário...'}
           onkeydown={handleKeyDown}
           oninput={handleInput}
           class="min-h-[80px] resize-none pr-4 pb-8"
@@ -354,7 +353,7 @@
               >+<kbd
                 class="rounded border border-gray-200 bg-gray-50 px-1 py-0.5 text-[10px] font-medium dark:border-gray-700 dark:bg-gray-800"
                 >Enter</kbd
-              > to send
+              > para enviar
             {/if}
           </span>
           <Button
@@ -385,8 +384,8 @@
       >
         <MessageSquare class="h-5 w-5 text-gray-400 dark:text-gray-600" />
       </div>
-      <p class="mt-3 text-sm font-medium text-gray-500 dark:text-gray-400">No comments yet</p>
-      <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">Be the first to comment</p>
+      <p class="mt-3 text-sm font-medium text-gray-500 dark:text-gray-400">Nenhum comentário ainda</p>
+      <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">Seja o primeiro a comentar</p>
     </div>
   {:else}
     <div class="space-y-1">
@@ -427,7 +426,7 @@
                 onclick={() => confirmDelete(comment)}
                 class="absolute top-2 right-2 rounded-md p-1.5 text-gray-400 opacity-0 transition-all group-hover:opacity-100 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/50 dark:hover:text-red-400"
                 disabled={deletingCommentId === comment.id}
-                title="Delete comment"
+                title="Excluir comentário"
               >
                 {#if deletingCommentId === comment.id}
                   <Loader2 class="h-4 w-4 animate-spin" />
@@ -450,7 +449,7 @@
       >
         {#if showAllComments}
           <ChevronUp class="h-4 w-4" />
-          Show less
+          Mostrar menos
         {:else}
           <ChevronDown class="h-4 w-4" />
           View all {comments.length} comments
@@ -464,18 +463,18 @@
 <AlertDialog.Root bind:open={deleteDialogOpen}>
   <AlertDialog.Content>
     <AlertDialog.Header>
-      <AlertDialog.Title>Delete comment</AlertDialog.Title>
+      <AlertDialog.Title>Excluir comentário</AlertDialog.Title>
       <AlertDialog.Description>
-        Are you sure you want to delete this comment? This action cannot be undone.
+        Tem certeza de que deseja excluir este comentário? Esta ação não pode ser desfeita.
       </AlertDialog.Description>
     </AlertDialog.Header>
     <AlertDialog.Footer>
-      <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+      <AlertDialog.Cancel>Cancelar</AlertDialog.Cancel>
       <AlertDialog.Action
         onclick={handleDeleteComment}
         class="bg-red-600 text-white hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-700"
       >
-        Delete
+        Excluir
       </AlertDialog.Action>
     </AlertDialog.Footer>
   </AlertDialog.Content>

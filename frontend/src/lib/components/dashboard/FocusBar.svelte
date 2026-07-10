@@ -19,7 +19,7 @@
       iconClass: 'text-[var(--task-overdue)]',
       bgClass: 'bg-[var(--task-overdue-bg)] dark:bg-[var(--task-overdue)]/15',
       count: overdueCount,
-      label: 'Overdue',
+      label: 'Vencido',
       show: overdueCount > 0
     },
     {
@@ -28,7 +28,7 @@
       iconClass: 'text-[var(--task-due-today)]',
       bgClass: 'bg-[var(--task-due-today-bg)] dark:bg-[var(--task-due-today)]/15',
       count: todayCount,
-      label: 'Due Today',
+      label: 'Vence hoje',
       show: true
     },
     {
@@ -37,7 +37,7 @@
       iconClass: 'text-[var(--activity-call)]',
       bgClass: 'bg-[var(--color-success-light)] dark:bg-[var(--activity-call)]/15',
       count: followupsCount,
-      label: 'Follow-ups',
+      label: 'Acompanhamentos',
       show: true
     },
     {
@@ -46,7 +46,7 @@
       iconClass: 'text-[var(--lead-hot)]',
       bgClass: 'bg-[var(--lead-hot-bg)] dark:bg-[var(--lead-hot)]/15',
       count: hotLeadsCount,
-      label: 'Hot Leads',
+      label: 'Leads quentes',
       show: hotLeadsCount > 0
     }
   ]);
@@ -76,7 +76,7 @@
           <Zap class="size-4 text-[var(--color-primary-default)]" />
         </div>
         <span class="text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
-          Today's Focus
+          Foco de hoje
         </span>
       </div>
 

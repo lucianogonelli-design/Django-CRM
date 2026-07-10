@@ -15,13 +15,13 @@
   const calendarId = $derived(calendar.id || '');
 
   const WEEKDAYS = [
-    { key: 'monday', label: 'Monday' },
-    { key: 'tuesday', label: 'Tuesday' },
-    { key: 'wednesday', label: 'Wednesday' },
-    { key: 'thursday', label: 'Thursday' },
-    { key: 'friday', label: 'Friday' },
-    { key: 'saturday', label: 'Saturday' },
-    { key: 'sunday', label: 'Sunday' }
+    { key: 'monday', label: 'Segunda-feira' },
+    { key: 'tuesday', label: 'Terça-feira' },
+    { key: 'wednesday', label: 'Quarta-feira' },
+    { key: 'thursday', label: 'Quinta-feira' },
+    { key: 'friday', label: 'Sexta-feira' },
+    { key: 'saturday', label: 'Sábado' },
+    { key: 'sunday', label: 'Domingo' }
   ];
 
   // A short whitelist of common IANA zones; the API accepts any valid zone but
@@ -72,12 +72,12 @@
 </script>
 
 <svelte:head>
-  <title>Business Hours - Settings - BottleCRM</title>
+  <title>Horário comercial - Configurações - BottleCRM</title>
 </svelte:head>
 
 <PageHeader
-  title="Business Hours"
-  subtitle="Working hours and holidays SLA timers honor"
+  title="Horário comercial"
+  subtitle="Horário de trabalho e feriados respeitados pelos cronômetros de SLA"
 >
   {#snippet actions()}
     <Button type="submit" form="business-hours-form" disabled={saving} class="gap-2">
@@ -86,7 +86,7 @@
         Saving…
       {:else}
         <Check class="h-4 w-4" />
-        Save changes
+        Salvar alterações
       {/if}
     </Button>
   {/snippet}
@@ -103,10 +103,10 @@
         await update();
         saving = false;
         if (result.type === 'success') {
-          toast.success('Business hours saved');
+          toast.success('Horário comercial salvo');
           await invalidateAll();
         } else if (result.type === 'failure') {
-          toast.error(form?.error || 'Failed to save');
+          toast.error(form?.error || 'Falha ao salvar');
         }
       };
     }}
@@ -129,14 +129,13 @@
             Working hours
           </h2>
           <p class="text-sm text-[var(--text-secondary)]">
-            Tickets opened outside these hours don't burn SLA. Holidays and customer-wait
-            time (status Pending) are excluded automatically.
+            Tickets abertos fora deste horário não consomem SLA. Feriados e tempo de espera do cliente (status Pendente) são excluídos automaticamente.
           </p>
         </div>
       </header>
 
       <div class="space-y-2">
-        <Label for="timezone" class="text-sm">Timezone</Label>
+        <Label for="timezone" class="text-sm">Fuso horário</Label>
         <select
           id="timezone"
           name="timezone"
@@ -153,10 +152,10 @@
         <table class="w-full text-sm">
           <thead class="bg-[var(--surface-muted)] text-xs uppercase tracking-wide text-[var(--text-secondary)]">
             <tr>
-              <th class="px-3 py-2 text-left">Day</th>
-              <th class="px-3 py-2 text-left">Closed</th>
-              <th class="px-3 py-2 text-left">Open</th>
-              <th class="px-3 py-2 text-left">Close</th>
+              <th class="px-3 py-2 text-left">Dia</th>
+              <th class="px-3 py-2 text-left">Fechado</th>
+              <th class="px-3 py-2 text-left">Aberto</th>
+              <th class="px-3 py-2 text-left">Fechar</th>
             </tr>
           </thead>
           <tbody>
@@ -210,9 +209,9 @@
     class="mx-auto mt-6 max-w-3xl rounded-lg border border-[var(--border-default)] bg-[var(--surface-default)] p-6 space-y-4"
   >
     <header>
-      <h2 class="text-base font-medium text-[var(--text-primary)]">Holidays</h2>
+      <h2 class="text-base font-medium text-[var(--text-primary)]">Feriados</h2>
       <p class="text-sm text-[var(--text-secondary)]">
-        Full days off in the calendar's timezone. SLA timers skip them entirely.
+        Dias inteiros de folga no fuso horário do calendário. Os cronômetros de SLA os ignoram completamente.
       </p>
     </header>
 
@@ -224,17 +223,17 @@
         if (result.type === 'success') {
           newHolidayDate = '';
           newHolidayName = '';
-          toast.success('Holiday added');
+          toast.success('Feriado adicionado');
           await invalidateAll();
         } else if (result.type === 'failure') {
-          toast.error('Failed to add holiday');
+          toast.error('Falha ao adicionar feriado');
         }
       }}
       class="flex flex-wrap items-end gap-3"
     >
       <input type="hidden" name="id" value={calendarId} />
       <div class="space-y-1">
-        <Label for="holiday_date" class="text-xs">Date</Label>
+        <Label for="holiday_date" class="text-xs">Data</Label>
         <Input
           id="holiday_date"
           name="date"
@@ -245,25 +244,25 @@
         />
       </div>
       <div class="flex-1 space-y-1">
-        <Label for="holiday_name" class="text-xs">Name</Label>
+        <Label for="holiday_name" class="text-xs">Nome</Label>
         <Input
           id="holiday_name"
           name="name"
           type="text"
           maxlength="100"
-          placeholder="e.g. Christmas Day"
+          placeholder="ex.: Natal"
           bind:value={newHolidayName}
           required
         />
       </div>
       <Button type="submit" variant="outline" class="gap-1">
         <Plus class="h-4 w-4" />
-        Add
+        Adicionar
       </Button>
     </form>
 
     {#if (calendar.holidays || []).length === 0}
-      <p class="text-sm text-[var(--text-secondary)]">No holidays configured.</p>
+      <p class="text-sm text-[var(--text-secondary)]">Nenhum feriado configurado.</p>
     {:else}
       <ul class="divide-y divide-[var(--border-default)] rounded-md border border-[var(--border-default)]">
         {#each calendar.holidays as h (h.id)}
@@ -278,10 +277,10 @@
               use:enhance={() => async ({ result, update }) => {
                 await update();
                 if (result.type === 'success') {
-                  toast.success('Holiday removed');
+                  toast.success('Feriado removido');
                   await invalidateAll();
                 } else if (result.type === 'failure') {
-                  toast.error('Failed to remove holiday');
+                  toast.error('Falha ao remover feriado');
                 }
               }}
             >
@@ -292,8 +291,8 @@
                 variant="ghost"
                 size="sm"
                 class="h-7 w-7 p-0 text-[var(--text-secondary)] hover:text-[var(--color-danger-default)]"
-                aria-label="Remove holiday"
-                title="Remove holiday"
+                aria-label="Remover feriado"
+                title="Remover feriado"
               >
                 <Trash2 class="h-4 w-4" />
               </Button>

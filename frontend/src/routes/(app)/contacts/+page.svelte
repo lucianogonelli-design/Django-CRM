@@ -48,7 +48,7 @@
   const columns = [
     {
       key: 'name',
-      label: 'Contact',
+      label: 'Contato',
       type: 'text',
       width: 'w-48',
       editable: false,
@@ -58,17 +58,17 @@
     },
     {
       key: 'organization',
-      label: 'Company',
+      label: 'Empresa',
       type: 'text',
       width: 'w-40',
       emptyText: ''
     },
-    { key: 'title', label: 'Title', type: 'text', width: 'w-36', emptyText: '' },
-    { key: 'email', label: 'Email', type: 'email', width: 'w-52', emptyText: '' },
-    { key: 'phone', label: 'Phone', type: 'text', width: 'w-36', emptyText: '' },
+    { key: 'title', label: 'Título', type: 'text', width: 'w-36', emptyText: '' },
+    { key: 'email', label: 'E-mail', type: 'email', width: 'w-52', emptyText: '' },
+    { key: 'phone', label: 'Telefone', type: 'text', width: 'w-36', emptyText: '' },
     {
       key: 'createdAt',
-      label: 'Created',
+      label: 'Criado',
       type: 'date',
       width: 'w-32',
       editable: false
@@ -76,7 +76,7 @@
     // Hidden by default
     {
       key: 'owner',
-      label: 'Owner',
+      label: 'Responsável',
       type: 'relation',
       width: 'w-36',
       relationIcon: 'user',
@@ -185,29 +185,29 @@
       ? [
           {
             key: 'accountDisplay',
-            label: 'Account',
+            label: 'Conta',
             type: 'readonly',
             icon: Building2,
-            getValue: () => accountName || 'Loading...'
+            getValue: () => accountName || 'Carregando...'
           }
         ]
       : []),
-    { key: 'firstName', label: 'First Name', type: 'text', icon: User, placeholder: 'First name' },
-    { key: 'lastName', label: 'Last Name', type: 'text', placeholder: 'Last name' },
-    { key: 'email', label: 'Email', type: 'email', icon: Mail, placeholder: 'email@example.com' },
-    { key: 'phone', label: 'Phone', type: 'text', icon: Phone, placeholder: '+1 (555) 000-0000' },
+    { key: 'firstName', label: 'Nome', type: 'text', icon: User, placeholder: 'Nome' },
+    { key: 'lastName', label: 'Sobrenome', type: 'text', placeholder: 'Sobrenome' },
+    { key: 'email', label: 'E-mail', type: 'email', icon: Mail, placeholder: 'email@example.com' },
+    { key: 'phone', label: 'Telefone', type: 'text', icon: Phone, placeholder: '+1 (555) 000-0000' },
     {
       key: 'organization',
-      label: 'Company',
+      label: 'Empresa',
       type: 'text',
       icon: Building2,
-      placeholder: 'Company name'
+      placeholder: 'Nome da empresa'
     },
-    { key: 'title', label: 'Job Title', type: 'text', icon: Briefcase, placeholder: 'Job title' },
-    { key: 'department', label: 'Department', type: 'text', placeholder: 'Department' },
+    { key: 'title', label: 'Cargo', type: 'text', icon: Briefcase, placeholder: 'Cargo' },
+    { key: 'department', label: 'Departamento', type: 'text', placeholder: 'Departamento' },
     {
       key: 'doNotCall',
-      label: 'Do Not Call',
+      label: 'Não ligar',
       type: 'checkbox',
       icon: PhoneOff
     },
@@ -220,20 +220,20 @@
     },
     {
       key: 'addressLine',
-      label: 'Address',
+      label: 'Endereço',
       type: 'text',
       icon: MapPin,
-      placeholder: 'Street address'
+      placeholder: 'Endereço'
     },
-    { key: 'city', label: 'City', type: 'text', placeholder: 'City' },
-    { key: 'state', label: 'State', type: 'text', placeholder: 'State/Province' },
-    { key: 'postcode', label: 'Postal Code', type: 'text', placeholder: 'Postal code' },
+    { key: 'city', label: 'Cidade', type: 'text', placeholder: 'Cidade' },
+    { key: 'state', label: 'Estado', type: 'text', placeholder: 'Estado/Província' },
+    { key: 'postcode', label: 'CEP', type: 'text', placeholder: 'CEP' },
     {
       key: 'country',
-      label: 'Country',
+      label: 'País',
       type: 'select',
       options: countryOptions,
-      placeholder: 'Select country'
+      placeholder: 'Selecionar país'
     },
     {
       key: 'tags',
@@ -245,10 +245,10 @@
     },
     {
       key: 'description',
-      label: 'Notes',
+      label: 'Notas',
       type: 'textarea',
       icon: FileText,
-      placeholder: 'Add notes about this contact...'
+      placeholder: 'Adicione notas sobre este contato...'
     }
   ]);
 
@@ -725,7 +725,7 @@
    */
   async function handleDelete() {
     if (!selectedContact) return;
-    if (!confirm(`Are you sure you want to delete ${getFullName(selectedContact)}?`)) return;
+    if (!confirm(`Tem certeza de que deseja excluir ${getFullName(selectedContact)}?`)) return;
 
     formState.contactId = selectedContact.id;
     await tick();
@@ -748,9 +748,9 @@
           }
           await invalidateAll();
         } else if (result.type === 'failure') {
-          toast.error(result.data?.error || 'Operation failed');
+          toast.error(result.data?.error || 'A operação falhou');
         } else if (result.type === 'error') {
-          toast.error('An unexpected error occurred');
+          toast.error('Ocorreu um erro inesperado');
         }
       };
     };
@@ -758,12 +758,12 @@
 </script>
 
 <svelte:head>
-  <title>Contacts - BottleCRM</title>
+  <title>Contatos - BottleCRM</title>
 </svelte:head>
 
 <div class="flex flex-col">
 <PageHeader
-  title="Contacts"
+  title="Contatos"
   subtitle="{filteredContacts.length} of {contacts.length} contacts"
 >
   {#snippet actions()}
@@ -784,7 +784,7 @@
         {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Content align="end" class="w-48">
-        <DropdownMenu.Label>Toggle columns</DropdownMenu.Label>
+        <DropdownMenu.Label>Alternar colunas</DropdownMenu.Label>
         <DropdownMenu.Separator />
         {#each columns as column (column.key)}
           <DropdownMenu.CheckboxItem
@@ -804,11 +804,11 @@
     </Button>
     <Button onclick={openCreate}>
       <Plus class="mr-2 h-4 w-4" />
-      New Contact
+      Novo contato
     </Button>
   {/snippet}
   {#snippet tabs()}
-    <ViewTabs views={[{ id: 'all', label: 'All', count: pagination.total }]} active="all" />
+    <ViewTabs views={[{ id: 'all', label: 'Todos', count: pagination.total }]} active="all" />
   {/snippet}
 </PageHeader>
 
@@ -816,12 +816,12 @@
   <FilterStrip>
     <SearchInput
       value={filters.search}
-      placeholder="Search contacts..."
+      placeholder="Buscar contatos..."
       onchange={(value) => updateFilters({ ...filters, search: value })}
       class="w-56"
     />
     <DateRangeFilter
-      label="Created"
+      label="Criado"
       startDate={filters.created_at_gte}
       endDate={filters.created_at_lte}
       onchange={(start, end) =>
@@ -833,7 +833,7 @@
       onchange={(ids) => updateFilters({ ...filters, tags: ids })}
     />
     {#if activeFiltersCount > 0}
-      <FilterPill label="Clear all" dashed onclick={clearFilters} />
+      <FilterPill label="Limpar tudo" dashed onclick={clearFilters} />
     {/if}
     {#snippet meta()}
       <span>{filteredContacts.length} of {contacts.length} contacts</span>
@@ -848,8 +848,8 @@
       >
         <User class="size-8 text-[var(--text-tertiary)]" />
       </div>
-      <h3 class="text-lg font-medium text-[var(--text-primary)]">No contacts found</h3>
-      <p class="mt-1 text-sm text-[var(--text-secondary)]">Create a new contact to get started</p>
+      <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhum contato encontrado</h3>
+      <p class="mt-1 text-sm text-[var(--text-secondary)]">Crie um novo contato para começar</p>
     </div>
   {:else}
     <CrmTable
@@ -867,7 +867,7 @@
           >
             <User class="size-6 text-[var(--text-tertiary)]" />
           </div>
-          <h3 class="text-lg font-medium text-[var(--text-primary)]">No contacts found</h3>
+          <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhum contato encontrado</h3>
         </div>
       {/snippet}
     </CrmTable>
@@ -906,17 +906,17 @@
     {#if drawerMode !== 'create' && selectedContact}
       <div>
         <p class="mb-2 text-xs font-medium tracking-wider text-[var(--text-tertiary)] uppercase">
-          Details
+          Detalhes
         </p>
         <div class="grid grid-cols-2 gap-3 text-sm">
           <div>
-            <p class="text-xs text-[var(--text-tertiary)]">Owner</p>
+            <p class="text-xs text-[var(--text-tertiary)]">Responsável</p>
             <p class="font-medium text-[var(--text-primary)]">
-              {selectedContact.owner?.name || 'Unassigned'}
+              {selectedContact.owner?.name || 'Não atribuído'}
             </p>
           </div>
           <div>
-            <p class="text-xs text-[var(--text-tertiary)]">Created</p>
+            <p class="text-xs text-[var(--text-tertiary)]">Criado</p>
             <p class="font-medium text-[var(--text-primary)]">
               {formatRelativeDate(selectedContact.createdAt)}
             </p>
@@ -932,7 +932,7 @@
             definitions={data.customFieldDefinitions || []}
             values={selectedContact.customFields || {}}
             formAction={`?/updateCustomFields&id=${selectedContact.id}`}
-            title="Custom Fields"
+            title="Campos personalizados"
           />
         </div>
       {/if}
@@ -952,20 +952,20 @@
 
   {#snippet footerActions()}
     {#if drawerMode === 'create'}
-      <Button variant="outline" onclick={closeDrawer} disabled={isSubmitting}>Cancel</Button>
+      <Button variant="outline" onclick={closeDrawer} disabled={isSubmitting}>Cancelar</Button>
       <Button
         onclick={handleDrawerSave}
         disabled={isSubmitting || !drawerFormData.firstName?.trim()}
       >
-        {isSubmitting ? 'Creating...' : 'Create Contact'}
+        {isSubmitting ? 'Criando...' : 'Criar contato'}
       </Button>
     {:else}
-      <Button variant="outline" onclick={closeDrawer} disabled={isSubmitting}>Cancel</Button>
+      <Button variant="outline" onclick={closeDrawer} disabled={isSubmitting}>Cancelar</Button>
       <Button
         onclick={handleDrawerUpdate}
         disabled={isSubmitting || !drawerFormData.firstName?.trim()}
       >
-        {isSubmitting ? 'Saving...' : 'Save'}
+        {isSubmitting ? 'Salvando...' : 'Salvar'}
       </Button>
     {/if}
   {/snippet}

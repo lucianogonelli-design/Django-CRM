@@ -88,10 +88,10 @@
       });
       if (!res.ok) {
         const e = await res.json().catch(() => ({}));
-        toast.error(e?.error || 'Could not start timer');
+        toast.error(e?.error || 'Não foi possível iniciar o cronômetro');
         return;
       }
-      toast.success('Timer started.');
+      toast.success('Cronômetro iniciado.');
       await load();
       await invalidateAll();
     } finally {
@@ -107,10 +107,10 @@
       });
       if (!res.ok) {
         const e = await res.json().catch(() => ({}));
-        toast.error(e?.error || 'Could not stop timer');
+        toast.error(e?.error || 'Não foi possível parar o cronômetro');
         return;
       }
-      toast.success('Timer stopped.');
+      toast.success('Cronômetro parado.');
       await load();
       await invalidateAll();
     } finally {
@@ -129,7 +129,7 @@
       });
       if (!res.ok) {
         const e = await res.json().catch(() => ({}));
-        toast.error(e?.error || 'Could not update entry');
+        toast.error(e?.error || 'Não foi possível atualizar o registro');
         return;
       }
       await load();
@@ -140,7 +140,7 @@
   }
 
   async function deleteEntry(/** @type {string} */ entryId) {
-    if (!confirm('Delete this time entry?')) return;
+    if (!confirm('Excluir este registro de horas?')) return;
     actionPending = true;
     try {
       const res = await fetch(`/api/time-entries/${entryId}/`, {
@@ -148,7 +148,7 @@
       });
       if (!res.ok) {
         const e = await res.json().catch(() => ({}));
-        toast.error(e?.error || 'Could not delete entry');
+        toast.error(e?.error || 'Não foi possível excluir o registro');
         return;
       }
       await load();
@@ -180,7 +180,7 @@
       entry.profile?.user_details?.email ||
       entry.profile?.email ||
       entry.profile?.id?.slice?.(0, 8) ||
-      'someone'
+      'alguém'
     );
   }
 </script>
@@ -229,7 +229,7 @@
         onclick={() => (manualOpen = true)}
       >
         <Plus class="h-3.5 w-3.5" />
-        Log time
+        Registrar horas
       </Button>
     </div>
   </div>
@@ -240,7 +240,7 @@
     </div>
   {:else if entries.length === 0}
     <p class="py-3 text-sm text-[var(--text-secondary)]">
-      No time logged on this ticket yet.
+      Nenhuma hora registrada neste ticket ainda.
     </p>
   {:else}
     <ul class="divide-y divide-[var(--border-muted)]">
@@ -281,7 +281,7 @@
                 <span
                   class="rounded bg-blue-100 px-1.5 py-0.5 text-[10px] uppercase text-blue-900 dark:bg-blue-900/40 dark:text-blue-100"
                 >
-                  Invoiced
+                  Faturado
                 </span>
               {/if}
             </div>
@@ -310,7 +310,7 @@
                 type="button"
                 onclick={() => deleteEntry(e.id)}
                 disabled={actionPending}
-                title="Delete"
+                title="Excluir"
                 class="inline-flex h-7 w-7 items-center justify-center rounded text-[var(--text-secondary)] hover:text-red-600"
               >
                 <Trash2 class="h-3.5 w-3.5" />

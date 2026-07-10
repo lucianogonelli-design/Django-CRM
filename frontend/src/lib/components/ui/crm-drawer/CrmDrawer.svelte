@@ -173,15 +173,15 @@
                 {headerLabel}
               </span>
               {#if mode === 'create'}
-                <span class="text-muted-foreground text-xs">New</span>
+                <span class="text-muted-foreground text-xs">Novo</span>
               {/if}
             </div>
             <div class="flex items-center gap-1">
               {#if fullPageHref && mode !== 'create'}
                 <a
                   href={fullPageHref}
-                  aria-label="Open full page"
-                  title="Open full page"
+                  aria-label="Abrir página inteira"
+                  title="Abrir página inteira"
                   class="text-muted-foreground hover:bg-muted/60 hover:text-foreground flex h-8 w-8 items-center justify-center rounded-lg transition-all duration-150"
                 >
                   <Maximize2 class="h-3.5 w-3.5" aria-hidden="true" />
@@ -190,7 +190,7 @@
               <button
                 type="button"
                 onclick={closeDrawer}
-                aria-label="Close"
+                aria-label="Fechar"
                 class="text-muted-foreground hover:bg-muted/60 hover:text-foreground flex h-8 w-8 items-center justify-center rounded-lg transition-all duration-150"
               >
                 <X class="h-4 w-4" aria-hidden="true" />
@@ -281,7 +281,7 @@
                 class="group text-destructive hover:bg-destructive/10 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150"
               >
                 <Trash2 class="h-4 w-4 transition-transform group-hover:scale-110" />
-                Delete
+                Excluir
               </button>
             {:else}
               <div></div>

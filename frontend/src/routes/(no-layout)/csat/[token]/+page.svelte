@@ -22,24 +22,21 @@
 <main class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
   {#if data.gone}
     <section class="rounded-lg border border-[var(--border-default)] bg-[var(--surface-default)] p-6 text-center">
-      <h1 class="text-lg font-semibold">This survey link has expired</h1>
+      <h1 class="text-lg font-semibold">Este link de pesquisa expirou</h1>
       <p class="mt-2 text-sm text-[var(--text-secondary)]">
-        Survey links are valid for a limited time after a ticket is closed. If
-        you'd still like to share feedback, please reply to the agent's email
-        directly.
+        Os links de pesquisa são válidos por tempo limitado após o fechamento do ticket. Se ainda quiser enviar feedback, responda diretamente ao e-mail do agente.
       </p>
     </section>
   {:else if data.invalid}
     <section class="rounded-lg border border-[var(--border-default)] bg-[var(--surface-default)] p-6 text-center">
-      <h1 class="text-lg font-semibold">Invalid survey link</h1>
+      <h1 class="text-lg font-semibold">Link de pesquisa inválido</h1>
       <p class="mt-2 text-sm text-[var(--text-secondary)]">
-        We couldn't verify this link. Please use the most recent link from
-        your email.
+        Não foi possível verificar este link. Use o link mais recente do seu e-mail.
       </p>
     </section>
   {:else if data.error}
     <section class="rounded-lg border border-red-200 bg-red-50 p-6 text-center">
-      <h1 class="text-lg font-semibold text-red-700">Something went wrong</h1>
+      <h1 class="text-lg font-semibold text-red-700">Algo deu errado</h1>
       <p class="mt-2 text-sm text-red-700/80">{data.error}</p>
     </section>
   {:else if form?.success}
@@ -47,15 +44,14 @@
       class="flex flex-col items-center gap-3 rounded-lg border border-[var(--border-default)] bg-[var(--surface-default)] p-8 text-center"
     >
       <CheckCircle2 class="size-10 text-green-600" />
-      <h1 class="text-lg font-semibold">Thanks for your feedback</h1>
+      <h1 class="text-lg font-semibold">Obrigado pelo seu feedback</h1>
       <p class="text-sm text-[var(--text-secondary)]">
-        Your rating of <strong>{form.rating}/5</strong> has been recorded.
-        You can update it for the next 24 hours by re-opening this link.
+        Sua avaliação de <strong>{form.rating}/5</strong> foi registrada. Você pode atualizá-la nas próximas 24 horas reabrindo este link.
       </p>
     </section>
   {:else if data.survey}
     <header class="mb-4 text-center">
-      <h1 class="text-lg font-semibold">How did we do?</h1>
+      <h1 class="text-lg font-semibold">Como foi nosso atendimento?</h1>
       <p class="mt-1 text-sm text-[var(--text-secondary)]">
         {data.survey.orgName} · ticket "{data.survey.ticketSubject}"
       </p>
@@ -78,12 +74,12 @@
     >
       <input type="hidden" name="rating" value={rating} />
 
-      <div class="flex justify-center gap-1" aria-label="Rate 1 to 5 stars">
+      <div class="flex justify-center gap-1" aria-label="Avalie de 1 a 5 estrelas">
         {#each [1, 2, 3, 4, 5] as n (n)}
           <button
             type="button"
             class="rounded p-1 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-default)]"
-            aria-label="Rate {n} star{n === 1 ? '' : 's'}"
+            aria-label="Avaliar com {n} estrela{n === 1 ? '' : 's'}"
             onclick={() => (rating = n)}
             onmouseenter={() => (hover = n)}
             onmouseleave={() => (hover = 0)}
@@ -106,7 +102,7 @@
           name="comment"
           rows="3"
           bind:value={comment}
-          placeholder="What worked well, or what could we improve?"
+          placeholder="O que funcionou bem, ou o que poderíamos melhorar?"
           class="mt-1 w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-sm focus:border-[var(--color-primary-default)] focus:outline-none"
         ></textarea>
       </div>
@@ -122,11 +118,11 @@
         disabled={!rating || submitting}
         class="w-full rounded-md bg-[var(--color-primary-default)] px-3 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {submitting ? 'Submitting…' : 'Submit feedback'}
+        {submitting ? 'Enviando…' : 'Enviar feedback'}
       </button>
 
       <p class="text-center text-[10px] text-[var(--text-secondary)]">
-        Powered by BottleCRM. Your response is shared only with the support team.
+        Desenvolvido com BottleCRM. Sua resposta é compartilhada apenas com a equipe de suporte.
       </p>
     </form>
   {/if}

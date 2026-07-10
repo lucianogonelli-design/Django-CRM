@@ -57,7 +57,7 @@
       tree = await res.json();
     } catch (err) {
       console.error(err);
-      toast.error('Failed to load ticket tree');
+      toast.error('Falha ao carregar a árvore de tickets');
     } finally {
       loading = false;
     }
@@ -65,7 +65,7 @@
 
   async function unlinkParent() {
     if (!parentSummary) return;
-    if (!window.confirm('Unlink this ticket from its parent?')) return;
+    if (!window.confirm('Desvincular este ticket do seu pai?')) return;
     unlinking = true;
     try {
       const res = await fetch(`/api/cases/${ticketId}/link/`, {
@@ -75,10 +75,10 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body?.error || 'Failed to unlink');
+        toast.error(body?.error || 'Falha ao desvincular');
         return;
       }
-      toast.success('Parent unlinked');
+      toast.success('Pai desvinculado');
       onLinkChange?.();
     } finally {
       unlinking = false;
@@ -141,8 +141,7 @@
 
   {#if !hasGraph}
     <p class="text-xs text-[var(--text-secondary)]">
-      This ticket is standalone. Link it under a parent to coordinate related
-      tickets together.
+      Este ticket é independente. Vincule-o sob um pai para coordenar tickets relacionados.
     </p>
   {:else if loading}
     <div class="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
@@ -186,7 +185,7 @@
         class="text-[11px] italic text-[var(--text-secondary)]"
         style="padding-left: {(depth + 1) * 16 + 8}px"
       >
-        Tree truncated at this depth.
+        Árvore truncada nesta profundidade.
       </p>
     {/if}
   </li>

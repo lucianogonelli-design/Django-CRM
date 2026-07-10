@@ -34,7 +34,7 @@
 
 <div
   role="list"
-  aria-label="Stage progress"
+  aria-label="Progresso da etapa"
   class={cn(
     'grid w-full gap-1.5',
     className

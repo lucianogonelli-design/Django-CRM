@@ -101,7 +101,7 @@ BCRM_TOKEN = "${token}"`;
       // the real token, which the user can only copy from this one response.
       helpOpen = true;
     } else if (form?.revoked) {
-      toast.success('Token revoked');
+      toast.success('Token revogado');
       confirmingId = '';
     } else if (form?.error) {
       const message = typeof form.error === 'string' ? form.error : JSON.stringify(form.error);
@@ -114,10 +114,10 @@ BCRM_TOKEN = "${token}"`;
     try {
       await navigator.clipboard.writeText(value);
       copied = true;
-      toast.success('Token copied to clipboard');
+      toast.success('Token copiado para a área de transferência');
       setTimeout(() => (copied = false), 2000);
     } catch {
-      toast.error('Could not copy — select and copy manually');
+      toast.error('Não foi possível copiar — selecione e copie manualmente');
     }
   }
 
@@ -126,10 +126,10 @@ BCRM_TOKEN = "${token}"`;
     try {
       await navigator.clipboard.writeText(value);
       configCopied = true;
-      toast.success('Config copied to clipboard');
+      toast.success('Configuração copiada para a área de transferência');
       setTimeout(() => (configCopied = false), 2000);
     } catch {
-      toast.error('Could not copy — select and copy manually');
+      toast.error('Não foi possível copiar — selecione e copie manualmente');
     }
   }
 
@@ -152,12 +152,12 @@ BCRM_TOKEN = "${token}"`;
 </script>
 
 <svelte:head>
-  <title>API Tokens - Settings - BottleCRM</title>
+  <title>Tokens de API - Configurações - BottleCRM</title>
 </svelte:head>
 
 <PageHeader
-  title="API Tokens"
-  subtitle="Connect your AI agent to BottleCRM. Tokens act as you and inherit your role."
+  title="Tokens de API"
+  subtitle="Conecte seu agente de IA ao BottleCRM. Os tokens agem como você e herdam seu papel."
 />
 
 <div class="flex-1 p-4 md:p-6 lg:p-8">
@@ -182,7 +182,7 @@ BCRM_TOKEN = "${token}"`;
               Token “{form.created.name}” created
             </h2>
             <p class="text-sm text-amber-800 dark:text-amber-300">
-              Copy this token now — you won't be able to see it again.
+              Copie este token agora — você não poderá vê-lo novamente.
             </p>
             <div class="flex items-center gap-2">
               <code
@@ -198,10 +198,10 @@ BCRM_TOKEN = "${token}"`;
               >
                 {#if copied}
                   <Check class="h-4 w-4" />
-                  Copied
+                  Copiado
                 {:else}
                   <Copy class="h-4 w-4" />
-                  Copy
+                  Copiar
                 {/if}
               </Button>
             </div>
@@ -213,10 +213,9 @@ BCRM_TOKEN = "${token}"`;
     <!-- Create token -->
     <section class="rounded-lg border border-[var(--border-default)] bg-[var(--surface-default)]">
       <header class="border-b border-[var(--border-default)] p-4">
-        <h2 class="text-base font-medium text-[var(--text-primary)]">Create token</h2>
+        <h2 class="text-base font-medium text-[var(--text-primary)]">Criar token</h2>
         <p class="text-sm text-[var(--text-secondary)]">
-          Give the token a recognisable name. Set an optional expiry, or leave it blank for a token
-          that never expires.
+          Dê ao token um nome reconhecível. Defina uma expiração opcional ou deixe em branco para um token que nunca expira.
         </p>
       </header>
       <form
@@ -233,16 +232,16 @@ BCRM_TOKEN = "${token}"`;
         class="flex flex-col gap-4 p-4 sm:flex-row sm:items-end"
       >
         <div class="flex-1 space-y-1.5">
-          <Label for="name">Name *</Label>
-          <Input id="name" name="name" required bind:value={formName} placeholder="My AI agent" />
+          <Label for="name">Nome *</Label>
+          <Input id="name" name="name" required bind:value={formName} placeholder="Meu agente de IA" />
         </div>
         <div class="space-y-1.5">
-          <Label for="expires_at">Expires (optional)</Label>
+          <Label for="expires_at">Expira (opcional)</Label>
           <Input id="expires_at" name="expires_at" type="date" bind:value={formExpiresAt} />
         </div>
         <Button type="submit" class="gap-2" disabled={creating}>
           <Plus class="h-4 w-4" />
-          {creating ? 'Creating…' : 'Create token'}
+          {creating ? 'Criando…' : 'Criar token'}
         </Button>
       </form>
     </section>
@@ -250,27 +249,27 @@ BCRM_TOKEN = "${token}"`;
     <!-- Existing tokens -->
     <section class="rounded-lg border border-[var(--border-default)] bg-[var(--surface-default)]">
       <header class="border-b border-[var(--border-default)] p-4">
-        <h2 class="text-base font-medium text-[var(--text-primary)]">Your tokens</h2>
+        <h2 class="text-base font-medium text-[var(--text-primary)]">Seus tokens</h2>
         <p class="text-sm text-[var(--text-secondary)]">
-          Tokens you have created. Revoke any token you no longer use.
+          Tokens que você criou. Revogue qualquer token que não use mais.
         </p>
       </header>
 
       {#if tokens.length === 0}
         <div class="p-6 text-center text-sm text-[var(--text-secondary)]">
-          No tokens yet. Create one above to connect your AI agent.
+          Nenhum token ainda. Crie um acima para conectar seu agente de IA.
         </div>
       {:else}
         <Table.Root>
           <Table.Header>
             <Table.Row>
-              <Table.Head>Name</Table.Head>
-              <Table.Head>Prefix</Table.Head>
-              <Table.Head>Last used</Table.Head>
-              <Table.Head>Expires</Table.Head>
-              <Table.Head>Created</Table.Head>
+              <Table.Head>Nome</Table.Head>
+              <Table.Head>Prefixo</Table.Head>
+              <Table.Head>Último uso</Table.Head>
+              <Table.Head>Expira</Table.Head>
+              <Table.Head>Criado</Table.Head>
               <Table.Head>Status</Table.Head>
-              <Table.Head class="text-right">Actions</Table.Head>
+              <Table.Head class="text-right">Ações</Table.Head>
             </Table.Row>
           </Table.Header>
           <Table.Body>
@@ -295,9 +294,9 @@ BCRM_TOKEN = "${token}"`;
                 </Table.Cell>
                 <Table.Cell>
                   {#if isRevoked(token)}
-                    <Badge variant="secondary">Revoked</Badge>
+                    <Badge variant="secondary">Revogado</Badge>
                   {:else}
-                    <Badge variant="outline">Active</Badge>
+                    <Badge variant="outline">Ativo</Badge>
                   {/if}
                 </Table.Cell>
                 <Table.Cell class="text-right">
@@ -325,7 +324,7 @@ BCRM_TOKEN = "${token}"`;
                           size="sm"
                           onclick={() => (confirmingId = '')}
                         >
-                          Cancel
+                          Cancelar
                         </Button>
                       </form>
                     {:else}
@@ -364,7 +363,7 @@ BCRM_TOKEN = "${token}"`;
           <ChevronRight class="h-4 w-4 text-[var(--text-secondary)]" />
         {/if}
         <KeyRound class="h-4 w-4 text-[var(--text-secondary)]" />
-        <span class="text-base font-medium text-[var(--text-primary)]"> Connect your AI </span>
+        <span class="text-base font-medium text-[var(--text-primary)]"> Conecte sua IA </span>
       </button>
       {#if helpOpen}
         <div class="space-y-3 border-t border-[var(--border-default)] p-4">
@@ -383,13 +382,13 @@ BCRM_TOKEN = "${token}"`;
           </div>
 
           <p class="text-sm text-[var(--text-secondary)]">
-            Add this to
+            Adicione isto a
             <code class="font-mono text-xs text-[var(--text-primary)]">{selectedClientMeta.file}</code
-            >, then restart {selectedClientMeta.label}.
+            >, depois reinicie o {selectedClientMeta.label}.
             {#if form?.created?.token}
-              The token below is yours — it's shown only this once.
+              O token abaixo é seu — ele é mostrado apenas esta vez.
             {:else}
-              Replace <code class="font-mono text-xs">BCRM_TOKEN</code> with a token you created above.
+              Substitua <code class="font-mono text-xs">BCRM_TOKEN</code> por um token que você criou acima.
             {/if}
           </p>
 
@@ -403,10 +402,10 @@ BCRM_TOKEN = "${token}"`;
             >
               {#if configCopied}
                 <Check class="h-3.5 w-3.5" />
-                Copied
+                Copiado
               {:else}
                 <Copy class="h-3.5 w-3.5" />
-                Copy
+                Copiar
               {/if}
             </Button>
             <pre
@@ -414,14 +413,14 @@ BCRM_TOKEN = "${token}"`;
           </div>
 
           <p class="text-xs text-[var(--text-secondary)]">
-            Requires <a
+            Requer o <a
               href="https://docs.astral.sh/uv/"
               target="_blank"
               rel="noopener noreferrer"
               class="underline">uv</a
             >
-            (provides <code class="font-mono">uvx</code>) on your machine. The agent acts as you and
-            inherits your role — it can't see or do anything you can't.
+            (fornece o <code class="font-mono">uvx</code>) na sua máquina. O agente age como você e
+            herda seu papel — ele não pode ver nem fazer nada que você não possa.
           </p>
         </div>
       {/if}

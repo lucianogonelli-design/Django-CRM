@@ -89,7 +89,7 @@
       type="button"
       onclick={handleClear}
       class="absolute right-1.5 flex size-4 items-center justify-center rounded-sm text-[color:var(--text-subtle)] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--text-muted)]"
-      aria-label="Clear search"
+      aria-label="Limpar busca"
     >
       <X class="size-3" />
     </button>

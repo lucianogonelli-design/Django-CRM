@@ -12,7 +12,7 @@ export async function load({ params, fetch }) {
   const { token } = params;
 
   if (!token) {
-    throw error(400, 'Estimate token is required');
+    throw error(400, 'O token do orçamento é obrigatório');
   }
 
   try {
@@ -21,7 +21,7 @@ export async function load({ params, fetch }) {
 
     if (!response.ok) {
       if (response.status === 404) {
-        throw error(404, 'Estimate not found or link has expired');
+        throw error(404, 'Orçamento não encontrado ou link expirado');
       }
       throw error(response.status, 'Failed to load estimate');
     }
@@ -65,7 +65,7 @@ export async function load({ params, fetch }) {
   } catch (err) {
     if (err.status) throw err;
     console.error('Error loading public estimate:', err);
-    throw error(500, 'Failed to load estimate');
+    throw error(500, 'Falha ao carregar orçamento');
   }
 }
 
@@ -90,7 +90,7 @@ export const actions = {
       return { success: true, action: 'accepted' };
     } catch (err) {
       console.error('Error accepting estimate:', err);
-      return fail(500, { error: 'Failed to accept estimate' });
+      return fail(500, { error: 'Falha ao aceitar orçamento' });
     }
   },
 
@@ -113,7 +113,7 @@ export const actions = {
       return { success: true, action: 'declined' };
     } catch (err) {
       console.error('Error declining estimate:', err);
-      return fail(500, { error: 'Failed to decline estimate' });
+      return fail(500, { error: 'Falha ao recusar orçamento' });
     }
   }
 };

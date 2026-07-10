@@ -145,7 +145,7 @@
                 {#if !disabled}
                   <button
                     type="button"
-                    aria-label="Remove {opt.name}"
+                    aria-label="Remover {opt.name}"
                     class="hover:bg-muted rounded-sm p-0.5"
                     onclick={(e) => removeOption(e, opt.id)}
                   >
@@ -179,8 +179,8 @@
             <input
               type="search"
               bind:value={query}
-              placeholder="Search…"
-              aria-label="Search options"
+              placeholder="Buscar…"
+              aria-label="Opções de busca"
               class="focus:ring-primary/30 placeholder:text-muted-foreground/50 w-full rounded-md border-0 bg-transparent py-1.5 pr-2 pl-7 text-xs outline-none focus:ring-1"
             />
           </div>
@@ -219,11 +219,11 @@
           </div>
         {:else if normalizedOptions.length === 0}
           <div class="text-muted-foreground px-2 py-4 text-center text-sm">
-            No options available
+            Nenhuma opção disponível
           </div>
         {:else if filteredOptions.length === 0}
           <div class="text-muted-foreground px-2 py-4 text-center text-xs">
-            No matches for "{query}"
+            Nenhuma correspondência para "{query}"
           </div>
         {:else}
           <DropdownMenu.CheckboxGroup value={value}>

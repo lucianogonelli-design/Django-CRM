@@ -14,7 +14,7 @@
   import { formatCurrency } from '$lib/utils/formatting.js';
   import { orgSettings } from '$lib/stores/org.js';
 
-  const today = new Date().toLocaleDateString('en-US', {
+  const today = new Date().toLocaleDateString('pt-BR', {
     weekday: 'long',
     month: 'long',
     day: 'numeric'
@@ -43,7 +43,7 @@
 </script>
 
 <svelte:head>
-  <title>Dashboard - BottleCRM</title>
+  <title>Painel - BottleCRM</title>
 </svelte:head>
 
 <div class="min-h-screen">
@@ -63,7 +63,7 @@
         </div>
         <div>
           <p class="text-sm font-medium text-[var(--color-negative-default)]">
-            Error loading dashboard
+            Erro ao carregar o painel
           </p>
           <p class="text-xs text-[var(--color-negative-default)]/80">{data.error}</p>
         </div>
@@ -104,7 +104,7 @@
       <!-- Revenue Metrics Grid - 4 columns with hover effects -->
       <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <KPICard
-          label="Pipeline Value"
+          label="Valor do funil"
           value={formatCurrency(revenueMetrics.pipeline_value || 0, orgCurrency, true)}
           subtitle={currencyNote}
           accentColor="orange"
@@ -114,7 +114,7 @@
           {/snippet}
         </KPICard>
         <KPICard
-          label="Weighted Pipeline"
+          label="Funil ponderado"
           value={formatCurrency(revenueMetrics.weighted_pipeline || 0, orgCurrency, true)}
           subtitle={currencyNote}
           accentColor="violet"
@@ -124,7 +124,7 @@
           {/snippet}
         </KPICard>
         <KPICard
-          label="Won This Month"
+          label="Ganhos este mês"
           value={formatCurrency(revenueMetrics.won_this_month || 0, orgCurrency, true)}
           subtitle={currencyNote}
           accentColor="emerald"
@@ -134,7 +134,7 @@
           {/snippet}
         </KPICard>
         <KPICard
-          label="Conversion Rate"
+          label="Taxa de conversão"
           value="{revenueMetrics.conversion_rate || 0}%"
           accentColor="amber"
         >

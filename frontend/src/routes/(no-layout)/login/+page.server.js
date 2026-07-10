@@ -194,7 +194,7 @@ export const actions = {
     const email = formData.get('email');
 
     if (!email) {
-      return { success: false, error: 'Email is required' };
+      return { success: false, error: 'O e-mail é obrigatório' };
     }
 
     try {

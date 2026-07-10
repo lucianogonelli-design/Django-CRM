@@ -13,7 +13,7 @@ export async function load({ url, locals, cookies }) {
   const org = locals.org;
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   // Parse filter params from URL
@@ -241,7 +241,7 @@ export const actions = {
       const recurringId = form.get('recurringId')?.toString();
 
       if (!recurringId) {
-        return fail(400, { error: 'Recurring invoice ID is required' });
+        return fail(400, { error: 'O ID da fatura recorrente é obrigatório' });
       }
 
       // Build recurring invoice data
@@ -307,7 +307,7 @@ export const actions = {
       const recurringId = form.get('recurringId')?.toString();
 
       if (!recurringId) {
-        return fail(400, { error: 'Recurring invoice ID is required' });
+        return fail(400, { error: 'O ID da fatura recorrente é obrigatório' });
       }
 
       await apiRequest(
@@ -329,7 +329,7 @@ export const actions = {
       const recurringId = form.get('recurringId')?.toString();
 
       if (!recurringId) {
-        return fail(400, { error: 'Recurring invoice ID is required' });
+        return fail(400, { error: 'O ID da fatura recorrente é obrigatório' });
       }
 
       await apiRequest(
@@ -338,7 +338,7 @@ export const actions = {
         { cookies, org: locals.org }
       );
 
-      return { success: true, message: 'Status toggled successfully' };
+      return { success: true, message: 'Status alternado com sucesso' };
     } catch (err) {
       console.error('Error toggling recurring invoice:', err);
       return fail(400, { error: err.message || 'Failed to toggle status' });
@@ -350,7 +350,7 @@ export const actions = {
       const form = await request.formData();
       const recurringId = form.get('recurringId')?.toString();
       if (!recurringId) {
-        return fail(400, { error: 'Recurring invoice ID is required' });
+        return fail(400, { error: 'O ID da fatura recorrente é obrigatório' });
       }
 
       const raw = form.get('custom_fields')?.toString() || '{}';
@@ -362,7 +362,7 @@ export const actions = {
           parsed = /** @type {Record<string, unknown>} */ (candidate);
         }
       } catch {
-        return fail(400, { error: 'Invalid custom fields payload' });
+        return fail(400, { error: 'Payload de campos personalizados inválido' });
       }
 
       await apiRequest(

@@ -28,7 +28,7 @@
   };
 
   // Computed values
-  const name = $derived(item.name || 'Untitled Ticket');
+  const name = $derived(item.name || 'Ticket sem título');
   const priority = $derived(item.priority);
   const ticketType = $derived(item.case_type);
   const accountName = $derived(item.account_name);
@@ -49,7 +49,7 @@
 
   /** @param {any} assignee */
   function getAssigneeName(assignee) {
-    return assignee?.user_details?.email || assignee?.email || 'Unknown';
+    return assignee?.user_details?.email || assignee?.email || 'Desconhecido';
   }
 
   function getAvatarColor(email) {
@@ -121,7 +121,7 @@
         {#if isSlaBreached}
           <span
             class="inline-flex items-center gap-1 rounded bg-rose-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-rose-700 dark:bg-rose-500/15 dark:text-rose-300"
-            title="SLA breached"
+            title="SLA violado"
           >
             <Timer class="h-3 w-3" />
             SLA

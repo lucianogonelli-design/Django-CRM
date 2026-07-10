@@ -84,7 +84,7 @@
   function getOptionLabel(val) {
     if (type !== 'select') return val;
     const opt = options.find((/** @type {any} */ o) => o.value === val);
-    return opt?.label || val || emptyText || 'Select...';
+    return opt?.label || val || emptyText || 'Selecionar...';
   }
 
   /**
@@ -121,13 +121,13 @@
    * @param {string} dateStr
    */
   function formatDateDisplay(dateStr) {
-    if (!dateStr) return placeholder || 'Pick a date';
+    if (!dateStr) return placeholder || 'Escolher uma data';
     try {
       // If we got just YYYY-MM-DD, pin it to local midnight; otherwise let Date parse the ISO string.
       const isoLike = /T|\s/.test(dateStr) ? dateStr : `${dateStr}T00:00:00`;
       const date = new Date(isoLike);
       if (Number.isNaN(date.getTime())) return dateStr;
-      return date.toLocaleDateString('en-US', {
+      return date.toLocaleDateString('pt-BR', {
         month: 'short',
         day: 'numeric',
         year: 'numeric'
@@ -444,7 +444,7 @@
           value={Array.isArray(value) ? value : []}
           {options}
           {placeholder}
-          emptyText={emptyText || 'None selected'}
+          emptyText={emptyText || 'Nenhum selecionado'}
           disabled={!editable}
           {loading}
           error={loadingError}

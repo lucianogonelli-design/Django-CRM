@@ -105,13 +105,13 @@ export const actions = {
 
       return {
         success: true,
-        message: 'Profile updated successfully'
+        message: 'Perfil atualizado com sucesso'
       };
     } catch (err) {
       console.error('Error updating profile:', err);
       return fail(500, {
         error:
-          'Failed to update profile: ' + (err instanceof Error ? err.message : 'Unknown error'),
+          'Falha ao atualizar perfil: ' + (err instanceof Error ? err.message : 'Erro desconhecido'),
         data: { name, phone }
       });
     }

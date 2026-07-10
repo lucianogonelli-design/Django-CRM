@@ -100,7 +100,7 @@
   async function submit() {
     if (selectedIds.size === 0) return;
     if (selectionMixed) {
-      toast.error('Pick a single currency to invoice.');
+      toast.error('Escolha uma única moeda para faturar.');
       return;
     }
     submitting = true;
@@ -115,7 +115,7 @@
       });
       if (!res.ok) {
         const e = await res.json().catch(() => ({}));
-        toast.error(e?.error || 'Failed to create invoice');
+        toast.error(e?.error || 'Falha ao criar fatura');
         return;
       }
       const body = await res.json();
@@ -139,21 +139,20 @@
 <Dialog.Root bind:open onOpenChange={(v) => onOpenChange?.(v)}>
   <Dialog.Content class="sm:max-w-2xl">
     <Dialog.Header>
-      <Dialog.Title>Create invoice from time entries</Dialog.Title>
+      <Dialog.Title>Criar fatura a partir dos registros de horas</Dialog.Title>
       <Dialog.Description>
-        Pick an account, then select billable, unbilled time entries. We'll
-        create a new draft invoice with one line per entry.
+        Escolha uma conta e selecione registros de horas faturáveis e não faturados. Criaremos uma nova fatura em rascunho com uma linha por registro.
       </Dialog.Description>
     </Dialog.Header>
 
     <div class="space-y-3">
       <label class="space-y-1 text-sm">
-        <span class="font-medium">Account</span>
+        <span class="font-medium">Conta</span>
         <select
           bind:value={accountId}
           class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-sm"
         >
-          <option value="" disabled>Select an account…</option>
+          <option value="" disabled>Selecionar uma conta…</option>
           {#each accounts as a (a.id)}
             <option value={a.id}>{a.name}</option>
           {/each}
@@ -167,7 +166,7 @@
           </div>
         {:else if entries.length === 0}
           <p class="rounded-md border border-amber-200 bg-amber-50 p-3 text-sm dark:border-amber-900/40 dark:bg-amber-900/20">
-            No unbilled, billable time entries on cases under this account.
+            Nenhum registro de horas faturável e não faturado em casos desta conta.
           </p>
         {:else}
           {@const grouped = entries.reduce(
@@ -184,7 +183,7 @@
                     onclick={() => selectAllInCurrency(currency)}
                     class="text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
                   >
-                    Select all in {currency}
+                    Selecionar tudo em {currency}
                   </button>
                 </header>
                 <ul class="space-y-1.5 text-xs">
@@ -198,7 +197,7 @@
                       />
                       <div class="min-w-0 flex-1">
                         <p class="truncate">
-                          {e.description || 'Untitled session'}
+                          {e.description || 'Sessão sem título'}
                         </p>
                         <p class="text-[10px] text-[var(--text-secondary)]">
                           {new Date(e.started_at).toLocaleString()} ·
@@ -216,7 +215,7 @@
 
         {#if selectionMixed}
           <p class="rounded-md border border-red-200 bg-red-50 p-2 text-xs text-red-800 dark:border-red-900/40 dark:bg-red-900/20 dark:text-red-200">
-            Selection contains multiple currencies. Pick entries from a single currency.
+            A seleção contém várias moedas. Escolha registros de uma única moeda.
           </p>
         {/if}
       {/if}
@@ -227,7 +226,7 @@
         type="button"
         variant="outline"
         onclick={() => (open = false)}
-        disabled={submitting}>Cancel</Button
+        disabled={submitting}>Cancelar</Button
       >
       <Button
         type="button"
@@ -238,7 +237,7 @@
         onclick={submit}
       >
         {#if submitting}<Loader2 class="mr-1 h-3.5 w-3.5 animate-spin" />{/if}
-        Create draft ({selectedIds.size})
+        Criar rascunho ({selectedIds.size})
       </Button>
     </Dialog.Footer>
   </Dialog.Content>

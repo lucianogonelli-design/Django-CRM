@@ -18,7 +18,7 @@ export async function load({ locals, cookies }) {
 
   if (!userId || !org) {
     return {
-      error: 'User not authenticated'
+      error: 'Usuário não autenticado'
     };
   }
 
@@ -148,7 +148,7 @@ export async function load({ locals, cookies }) {
   } catch (error) {
     console.error('Dashboard load error:', error);
     return {
-      error: 'Failed to load dashboard data'
+      error: 'Falha ao carregar dados do painel'
     };
   }
 }

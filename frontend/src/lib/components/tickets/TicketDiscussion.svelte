@@ -62,9 +62,9 @@
           else replyText = '';
           await invalidateAll();
         } else if (result.type === 'failure') {
-          toast.error(result.data?.error || 'Failed to add comment');
+          toast.error(result.data?.error || 'Falha ao adicionar comentário');
         } else if (result.type === 'error') {
-          toast.error('An unexpected error occurred');
+          toast.error('Ocorreu um erro inesperado');
         }
       };
     };
@@ -124,7 +124,7 @@
         <MentionTextarea
           bind:value={replyText}
           candidates={mentionCandidates}
-          placeholder="Write a public reply… type @ to mention"
+          placeholder="Escreva uma resposta pública… digite @ para mencionar"
           class="min-h-[80px] resize-none"
           disabled={submittingReplies}
         />
@@ -167,7 +167,7 @@
 
       <ul class="mt-4 space-y-3">
         {#if replies.length === 0}
-          <li class="text-sm text-[var(--text-secondary)]">No replies yet.</li>
+          <li class="text-sm text-[var(--text-secondary)]">Nenhuma resposta ainda.</li>
         {:else}
           {#each replies as c (c.id)}
             <li class="flex gap-3 rounded-md px-2 py-2">
@@ -209,12 +209,12 @@
           class="flex items-center gap-2 text-xs font-medium text-amber-900 dark:text-amber-200"
         >
           <Lock class="h-3 w-3" />
-          Visible to agents only — never shown to customers.
+          Visível somente para agentes — nunca mostrado aos clientes.
         </div>
         <MentionTextarea
           bind:value={internalText}
           candidates={mentionCandidates}
-          placeholder="Coordinate with your team privately… type @ to mention"
+          placeholder="Coordene com sua equipe em privado… digite @ para mencionar"
           class="min-h-[80px] resize-none border-amber-200 bg-white dark:border-amber-900/40 dark:bg-[var(--surface-default)]"
           disabled={submittingInternal}
         />
@@ -258,7 +258,7 @@
       <ul class="mt-4 space-y-3">
         {#if internalNotes.length === 0}
           <li class="text-sm text-[var(--text-secondary)]">
-            No internal notes yet.
+            Nenhuma nota interna ainda.
           </li>
         {:else}
           {#each internalNotes as c (c.id)}
@@ -277,7 +277,7 @@
                   </span>
                   <span
                     class="rounded bg-amber-200 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-amber-900 uppercase dark:bg-amber-800/60 dark:text-amber-100"
-                    aria-label="Internal note"
+                    aria-label="Nota interna"
                   >
                     Internal
                   </span>
@@ -297,13 +297,12 @@
 
     <Tabs.Content value="emails" class="">
       <p class="mb-3 text-xs text-[var(--text-secondary)]">
-        Inbound emails routed to this ticket via configured mailboxes. Outbound
-        replies live on the Replies tab.
+        E-mails de entrada roteados para este ticket pelas caixas configuradas. Respostas de saída ficam na aba Respostas.
       </p>
       <ul class="space-y-3">
         {#if inboundEmails.length === 0}
           <li class="text-sm text-[var(--text-secondary)]">
-            No inbound emails on this ticket yet.
+            Nenhum e-mail de entrada neste ticket ainda.
           </li>
         {:else}
           {#each inboundEmails as msg (msg.id)}
@@ -313,10 +312,10 @@
               <div class="flex flex-wrap items-baseline gap-2">
                 <span
                   class="rounded bg-blue-200 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-blue-900 uppercase dark:bg-blue-800/60 dark:text-blue-100"
-                  aria-label="Inbound email"
+                  aria-label="E-mail de entrada"
                 >
                   <Mail class="mr-0.5 inline h-3 w-3" />
-                  Email
+                  E-mail
                 </span>
                 <span class="text-sm font-medium text-[var(--text-primary)]">
                   {msg.from_address}

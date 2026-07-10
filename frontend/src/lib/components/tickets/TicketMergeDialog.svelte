@@ -85,12 +85,12 @@
     <Dialog.Header>
       <Dialog.Title class="flex items-center gap-2">
         <GitMerge class="h-4 w-4" />
-        Merge this ticket into another
+        Mesclar este ticket em outro
       </Dialog.Title>
       <Dialog.Description>
-        All comments, attachments, and inbound emails on
-        <strong>{ticketSubject}</strong> will be moved to the primary. This ticket is
-        kept as a "Duplicate" pointing to the primary. <strong>Undo is not available.</strong>
+        Todos os comentários, anexos e e-mails de entrada de
+        <strong>{ticketSubject}</strong> serão movidos para o principal. Este ticket é
+        mantido como "Duplicado" apontando para o principal. <strong>Não é possível desfazer.</strong>
       </Dialog.Description>
     </Dialog.Header>
 
@@ -115,7 +115,7 @@
             else await update();
           } else if (result.type === 'failure') {
             const data = /** @type {any} */ (result.data);
-            toast.error(data?.error || 'Merge failed');
+            toast.error(data?.error || 'Falha ao mesclar');
           } else {
             await update();
           }
@@ -127,12 +127,12 @@
 
       <div class="space-y-1">
         <label for="merge-target-search" class="text-sm font-medium">
-          Search target ticket
+          Buscar ticket de destino
         </label>
         <input
           id="merge-target-search"
           type="text"
-          placeholder="Type a ticket name…"
+          placeholder="Digite um nome de ticket…"
           class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-3 py-2 text-sm"
           bind:value={query}
           autocomplete="off"
@@ -145,7 +145,7 @@
           Searching…
         </div>
       {:else if query && candidates.length === 0}
-        <p class="text-xs text-[var(--text-secondary)]">No matching cases.</p>
+        <p class="text-xs text-[var(--text-secondary)]">Nenhum caso correspondente.</p>
       {:else if candidates.length > 0 && !selected}
         <ul
           class="max-h-48 divide-y divide-[var(--border-default)] overflow-auto rounded-md border border-[var(--border-default)]"
@@ -197,7 +197,7 @@
           </div>
           <div class="mt-3 space-y-1">
             <label for="merge-confirm" class="text-xs font-medium">
-              Type <code class="font-mono">{expectedConfirm}</code> to confirm:
+              Tipo <code class="font-mono">{expectedConfirm}</code> para confirmar:
             </label>
             <input
               id="merge-confirm"
@@ -212,7 +212,7 @@
 
       <Dialog.Footer>
         <Button type="button" variant="outline" onclick={() => (open = false)}>
-          Cancel
+          Cancelar
         </Button>
         <Button
           type="submit"

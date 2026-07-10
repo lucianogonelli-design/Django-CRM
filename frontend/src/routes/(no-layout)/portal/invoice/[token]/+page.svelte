@@ -84,7 +84,7 @@
       <div class="border-b bg-gray-50 p-6 sm:p-8">
         <div class="flex flex-col justify-between gap-6 sm:flex-row">
           <div>
-            <h2 class="text-lg font-semibold text-gray-900">Bill To:</h2>
+            <h2 class="text-lg font-semibold text-gray-900">Faturar para:</h2>
             <p class="mt-1 text-gray-700">{invoice.clientName}</p>
             {#if invoice.clientEmail}
               <p class="text-sm text-gray-500">{invoice.clientEmail}</p>
@@ -111,11 +111,11 @@
                 {invoice.status.replace('_', ' ')}
               </span>
               <div class="text-sm text-gray-600">
-                <span class="font-medium">Issue Date:</span>
+                <span class="font-medium">Data de emissão:</span>
                 {formatDate(invoice.issueDate)}
               </div>
               <div class="text-sm text-gray-600">
-                <span class="font-medium">Due Date:</span>
+                <span class="font-medium">Data de vencimento:</span>
                 <span class={invoice.status === 'Overdue' ? 'font-medium text-red-600' : ''}>
                   {formatDate(invoice.dueDate)}
                 </span>
@@ -135,9 +135,9 @@
           <table class="w-full">
             <thead>
               <tr class="border-b text-left text-sm text-gray-500">
-                <th class="pb-3 font-medium">Description</th>
-                <th class="pb-3 text-right font-medium">Qty</th>
-                <th class="pb-3 text-right font-medium">Unit Price</th>
+                <th class="pb-3 font-medium">Descrição</th>
+                <th class="pb-3 text-right font-medium">Qtd.</th>
+                <th class="pb-3 text-right font-medium">Preço unitário</th>
                 <th class="pb-3 text-right font-medium">Total</th>
               </tr>
             </thead>
@@ -169,7 +169,7 @@
             </div>
             {#if Number(invoice.discountAmount) > 0}
               <div class="flex w-full justify-between text-sm sm:w-64">
-                <span class="text-gray-500">Discount:</span>
+                <span class="text-gray-500">Desconto:</span>
                 <span class="text-green-600"
                   >-{formatCurrency(Number(invoice.discountAmount), invoice.currency)}</span
                 >
@@ -177,7 +177,7 @@
             {/if}
             {#if Number(invoice.taxAmount) > 0}
               <div class="flex w-full justify-between text-sm sm:w-64">
-                <span class="text-gray-500">Tax:</span>
+                <span class="text-gray-500">Imposto:</span>
                 <span class="text-gray-900"
                   >{formatCurrency(Number(invoice.taxAmount), invoice.currency)}</span
                 >
@@ -192,7 +192,7 @@
             </div>
             {#if Number(invoice.amountPaid) > 0}
               <div class="flex w-full justify-between text-sm sm:w-64">
-                <span class="text-gray-500">Amount Paid:</span>
+                <span class="text-gray-500">Valor pago:</span>
                 <span class="text-green-600"
                   >{formatCurrency(Number(invoice.amountPaid), invoice.currency)}</span
                 >
@@ -203,7 +203,7 @@
                 class="mt-2 flex w-full justify-between border-t pt-2 text-lg font-bold sm:w-64"
                 style="color: {secondaryColor};"
               >
-                <span>Amount Due:</span>
+                <span>Valor devido:</span>
                 <span>{formatCurrency(Number(invoice.amountDue), invoice.currency)}</span>
               </div>
             {/if}
@@ -214,7 +214,7 @@
       <!-- Payment History -->
       {#if invoice.payments && invoice.payments.length > 0}
         <div class="border-t bg-green-50 p-6 sm:p-8">
-          <h3 class="mb-4 text-lg font-medium text-gray-900">Payment History</h3>
+          <h3 class="mb-4 text-lg font-medium text-gray-900">Histórico de pagamentos</h3>
           <div class="space-y-3">
             {#each invoice.payments as payment}
               <div class="flex items-center justify-between text-sm">
@@ -236,13 +236,13 @@
         <div class="border-t bg-gray-50 p-6 sm:p-8">
           {#if invoice.notes}
             <div class="mb-4">
-              <h4 class="mb-2 text-sm font-medium text-gray-700">Notes</h4>
+              <h4 class="mb-2 text-sm font-medium text-gray-700">Notas</h4>
               <p class="text-sm whitespace-pre-wrap text-gray-600">{invoice.notes}</p>
             </div>
           {/if}
           {#if invoice.terms}
             <div>
-              <h4 class="mb-2 text-sm font-medium text-gray-700">Terms & Conditions</h4>
+              <h4 class="mb-2 text-sm font-medium text-gray-700">Termos e condições</h4>
               <p class="text-sm whitespace-pre-wrap text-gray-600">{invoice.terms}</p>
             </div>
           {/if}
@@ -255,8 +255,8 @@
       {#if footerText}
         <p class="mb-2 italic" style="color: {primaryColor};">{footerText}</p>
       {/if}
-      <p>Thank you for your business!</p>
-      <p class="mt-2">If you have any questions about this invoice, please contact us.</p>
+      <p>Obrigado pela preferência!</p>
+      <p class="mt-2">Se tiver alguma dúvida sobre esta fatura, entre em contato conosco.</p>
     </div>
   </div>
 </div>

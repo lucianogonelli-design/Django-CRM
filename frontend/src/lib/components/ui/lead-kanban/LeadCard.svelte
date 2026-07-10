@@ -33,7 +33,7 @@
   };
 
   // Computed values
-  const title = $derived(item.title || item.full_name || item.fullName || 'Untitled Lead');
+  const title = $derived(item.title || item.full_name || item.fullName || 'Lead sem título');
   const company = $derived(item.company_name || item.company || '');
   const amount = $derived(item.opportunity_amount || item.opportunityAmount);
   const currency = $derived(item.currency || 'AED');
@@ -49,7 +49,7 @@
   function formatAmount(value, curr) {
     const num = typeof value === 'string' ? parseFloat(value) : value;
     if (isNaN(num)) return '';
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('pt-BR', {
       style: 'currency',
       currency: curr,
       minimumFractionDigits: 0,
@@ -67,7 +67,7 @@
 
   /** @param {any} assignee */
   function getAssigneeName(assignee) {
-    return assignee?.user_details?.email || assignee?.email || 'Unknown';
+    return assignee?.user_details?.email || assignee?.email || 'Desconhecido';
   }
 
   function getAvatarColor(email) {
@@ -137,10 +137,10 @@
         {#if isOverdue}
           <span
             class="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-rose-700 dark:text-rose-300"
-            title="Follow-up overdue"
+            title="Acompanhamento atrasado"
           >
             <AlertCircle class="h-3 w-3" />
-            Overdue
+            Vencido
           </span>
         {/if}
       </div>

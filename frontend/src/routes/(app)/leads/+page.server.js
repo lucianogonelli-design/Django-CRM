@@ -20,7 +20,7 @@ export async function load({ url, cookies, locals }) {
   const org = locals.org;
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   // Parse view mode from URL
@@ -334,7 +334,7 @@ export const actions = {
       }
 
       if (!title) {
-        return fail(400, { error: 'Lead title is required.' });
+        return fail(400, { error: 'O título do lead é obrigatório.' });
       }
 
       // Use assignedTo array if provided, otherwise fall back to ownerId
@@ -392,7 +392,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error creating lead:', err);
-      return fail(500, { error: 'Failed to create lead' });
+      return fail(500, { error: 'Falha ao criar lead' });
     }
   },
 
@@ -479,7 +479,7 @@ export const actions = {
       }
 
       if (!leadId || !title) {
-        return fail(400, { error: 'Lead ID and title are required.' });
+        return fail(400, { error: 'ID e título do lead são obrigatórios.' });
       }
 
       // Use assignedTo array if provided, otherwise fall back to ownerId
@@ -534,7 +534,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error updating lead:', err);
-      return fail(500, { error: 'Failed to update lead' });
+      return fail(500, { error: 'Falha ao atualizar lead' });
     }
   },
 
@@ -544,7 +544,7 @@ export const actions = {
       const leadId = form.get('leadId')?.toString();
 
       if (!leadId) {
-        return fail(400, { error: 'Lead ID is required.' });
+        return fail(400, { error: 'O ID do lead é obrigatório.' });
       }
 
       await apiRequest(`/leads/${leadId}/`, { method: 'DELETE' }, { cookies, org: locals.org });
@@ -552,7 +552,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error deleting lead:', err);
-      return fail(500, { error: 'Failed to delete lead' });
+      return fail(500, { error: 'Falha ao excluir lead' });
     }
   },
 
@@ -562,7 +562,7 @@ export const actions = {
       const leadId = form.get('leadId')?.toString();
 
       if (!leadId) {
-        return fail(400, { error: 'Lead ID is required.' });
+        return fail(400, { error: 'O ID do lead é obrigatório.' });
       }
 
       await apiRequest(
@@ -577,7 +577,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error converting lead:', err);
-      return fail(500, { error: 'Failed to convert lead' });
+      return fail(500, { error: 'Falha ao converter lead' });
     }
   },
 
@@ -587,7 +587,7 @@ export const actions = {
       const leadId = form.get('leadId')?.toString();
 
       if (!leadId) {
-        return fail(400, { error: 'Lead ID is required.' });
+        return fail(400, { error: 'O ID do lead é obrigatório.' });
       }
 
       // Fetch the original lead
@@ -639,7 +639,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error duplicating lead:', err);
-      return fail(500, { error: 'Failed to duplicate lead' });
+      return fail(500, { error: 'Falha ao duplicar lead' });
     }
   },
 
@@ -660,11 +660,11 @@ export const actions = {
       const belowLeadId = form.get('belowLeadId')?.toString() || null;
 
       if (!leadId) {
-        return fail(400, { error: 'Lead ID is required.' });
+        return fail(400, { error: 'O ID do lead é obrigatório.' });
       }
 
       if (!status) {
-        return fail(400, { error: 'Valid status is required.' });
+        return fail(400, { error: 'Um status válido é obrigatório.' });
       }
 
       /** @type {Record<string, string>} */
@@ -684,7 +684,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error updating lead status:', err);
-      return fail(500, { error: 'Failed to update lead status' });
+      return fail(500, { error: 'Falha ao atualizar status do lead' });
     }
   },
 
@@ -697,7 +697,7 @@ export const actions = {
       const leadId = form.get('leadId')?.toString();
 
       if (!leadId) {
-        return fail(400, { error: 'Lead ID is required.' });
+        return fail(400, { error: 'O ID do lead é obrigatório.' });
       }
 
       const response = await apiRequest(
@@ -777,7 +777,7 @@ export const actions = {
       return { success: true, lead: transformedLead };
     } catch (err) {
       console.error('Error fetching lead:', err);
-      return fail(500, { error: 'Failed to fetch lead' });
+      return fail(500, { error: 'Falha ao buscar lead' });
     }
   }
 };

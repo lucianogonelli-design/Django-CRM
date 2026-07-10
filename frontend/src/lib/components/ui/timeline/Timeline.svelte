@@ -17,7 +17,7 @@
     {#if empty}
       {@render empty()}
     {:else}
-      No activity yet.
+      Nenhuma atividade ainda.
     {/if}
   </div>
 {:else}

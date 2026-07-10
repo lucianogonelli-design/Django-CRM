@@ -42,7 +42,7 @@
       results = data?.results || [];
     } catch (err) {
       console.error(err);
-      toast.error('Failed to load solutions');
+      toast.error('Falha ao carregar soluções');
     } finally {
       loading = false;
     }
@@ -76,7 +76,7 @@
       query = '';
     } catch (err) {
       console.error(err);
-      toast.error('Failed to insert solution');
+      toast.error('Falha ao inserir solução');
     } finally {
       insertingId = null;
     }
@@ -93,7 +93,7 @@
         size="sm"
         {disabled}
         class="gap-1.5 text-xs"
-        title="Suggest a knowledge-base article"
+        title="Sugerir um artigo da base de conhecimento"
       >
         <BookOpen class="h-3.5 w-3.5" />
         Solutions
@@ -108,7 +108,7 @@
         />
         <Input
           type="text"
-          placeholder="Search solutions…"
+          placeholder="Buscar soluções…"
           bind:value={query}
           class="h-8 pl-7 text-sm"
         />
@@ -123,7 +123,7 @@
         </div>
       {:else if results.length === 0}
         <div class="p-4 text-center text-xs text-[var(--text-secondary)]">
-          No published solutions matched.
+          Nenhuma solução publicada correspondeu.
         </div>
       {:else}
         <ul>
@@ -147,7 +147,7 @@
                   class="shrink-0 gap-1 text-xs"
                   disabled={insertingId !== null}
                   onclick={() => insert(s)}
-                  title="Insert this solution into the reply"
+                  title="Inserir esta solução na resposta"
                 >
                   {#if insertingId === s.id}
                     <Loader2 class="h-3.5 w-3.5 animate-spin" />

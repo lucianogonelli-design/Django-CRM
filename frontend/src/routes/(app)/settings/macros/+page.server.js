@@ -12,7 +12,7 @@ export async function load({ cookies, locals }) {
   // can land here too — they just can't create/edit org-scope rows. Block
   // entirely-anonymous access via the standard auth gate above this layer.
   if (!profile) {
-    throw error(401, 'Login required');
+    throw error(401, 'Login necessário');
   }
   try {
     const data = await apiRequest('/macros/', {}, { cookies, org: locals?.org });
@@ -23,7 +23,7 @@ export async function load({ cookies, locals }) {
     };
   } catch (err) {
     console.error('Failed to load macros:', err);
-    throw error(500, 'Failed to load macros');
+    throw error(500, 'Falha ao carregar macros');
   }
 }
 
@@ -35,7 +35,7 @@ export const actions = {
     const body = formData.get('body')?.toString();
     const scope = formData.get('scope')?.toString() || 'personal';
     if (!title || !body) {
-      return fail(400, { error: 'Title and body are required' });
+      return fail(400, { error: 'Título e corpo são obrigatórios' });
     }
     try {
       await apiRequest(
@@ -53,7 +53,7 @@ export const actions = {
   update: async ({ request, cookies, locals }) => {
     const formData = await request.formData();
     const id = formData.get('id')?.toString();
-    if (!id) return fail(400, { error: 'Missing macro id' });
+    if (!id) return fail(400, { error: 'ID da macro ausente' });
     /** @type {Record<string, unknown>} */
     const body = {};
     const title = formData.get('title')?.toString().trim();
@@ -78,7 +78,7 @@ export const actions = {
   remove: async ({ request, cookies, locals }) => {
     const formData = await request.formData();
     const id = formData.get('id')?.toString();
-    if (!id) return fail(400, { error: 'Missing macro id' });
+    if (!id) return fail(400, { error: 'ID da macro ausente' });
     try {
       await apiRequest(
         `/macros/${id}/`,

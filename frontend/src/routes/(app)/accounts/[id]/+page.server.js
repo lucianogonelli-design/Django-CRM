@@ -16,7 +16,7 @@ import { apiRequest } from '$lib/api-helpers.js';
 export async function load({ params, locals, cookies }) {
   const org = locals.org;
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   try {
@@ -48,7 +48,7 @@ export async function load({ params, locals, cookies }) {
   } catch (err) {
     if (/** @type {any} */ (err)?.status) throw err;
     console.error('Failed to load account detail:', err);
-    throw error(500, 'Failed to load account');
+    throw error(500, 'Falha ao carregar conta');
   }
 }
 
@@ -61,7 +61,7 @@ export const actions = {
     try {
       parsed = JSON.parse(raw);
     } catch {
-      return fail(400, { error: 'Malformed custom_fields payload' });
+      return fail(400, { error: 'Payload de custom_fields malformado' });
     }
     try {
       await apiRequest(

@@ -113,7 +113,7 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body?.error || 'Link failed');
+        toast.error(body?.error || 'Falha ao vincular');
         return;
       }
       onLinked?.({ id: selected.id, name: selected.name });
@@ -133,23 +133,22 @@
     <Dialog.Header>
       <Dialog.Title class="flex items-center gap-2">
         <LinkIcon class="h-4 w-4" />
-        Link this ticket under a parent
+        Vincular este ticket sob um pai
       </Dialog.Title>
       <Dialog.Description>
-        Pick the umbrella problem ticket. Tree depth is limited to three levels;
-        descendants of the current ticket are not selectable.
+        Escolha o ticket-problema principal. A profundidade da árvore é limitada a três níveis; descendentes do ticket atual não são selecionáveis.
       </Dialog.Description>
     </Dialog.Header>
 
     <div class="space-y-3">
       <div class="space-y-1">
         <label for="parent-search" class="text-sm font-medium">
-          Search candidate parents
+          Buscar possíveis pais
         </label>
         <input
           id="parent-search"
           type="text"
-          placeholder="Type a ticket name…"
+          placeholder="Digite um nome de ticket…"
           class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-3 py-2 text-sm"
           bind:value={query}
           autocomplete="off"
@@ -161,7 +160,7 @@
           <Loader2 class="h-3.5 w-3.5 animate-spin" /> Searching…
         </div>
       {:else if candidates.length === 0 && query.length >= 2}
-        <p class="text-xs text-[var(--text-secondary)]">No matches.</p>
+        <p class="text-xs text-[var(--text-secondary)]">Nenhuma correspondência.</p>
       {:else if candidates.length > 0}
         <ul class="max-h-64 overflow-y-auto rounded border border-[var(--border-default)]">
           {#each candidates as c (c.id)}
@@ -189,7 +188,7 @@
         onclick={() => (open = false)}
         disabled={submitting}
       >
-        Cancel
+        Cancelar
       </Button>
       <Button
         type="button"

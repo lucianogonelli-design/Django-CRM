@@ -73,7 +73,7 @@
     },
     {
       key: 'account',
-      label: 'Account',
+      label: 'Conta',
       type: 'relation',
       relationIcon: 'building',
       width: 'w-40',
@@ -82,23 +82,23 @@
     },
     {
       key: 'priority',
-      label: 'Priority',
+      label: 'Prioridade',
       type: 'select',
       options: ticketPriorityOptions,
       width: 'w-28'
     },
     { key: 'status', label: 'Status', type: 'select', options: ticketStatusOptions, width: 'w-28' },
-    { key: 'ticketType', label: 'Type', type: 'select', options: ticketTypeOptions, width: 'w-28' },
+    { key: 'ticketType', label: 'Tipo', type: 'select', options: ticketTypeOptions, width: 'w-28' },
     {
       key: 'owner',
-      label: 'Assigned To',
+      label: 'Atribuído a',
       type: 'relation',
       relationIcon: 'user',
       width: 'w-36',
       editable: false,
       getValue: (/** @type {any} */ row) => row.owner
     },
-    { key: 'createdAt', label: 'Created', type: 'date', width: 'w-32', editable: false }
+    { key: 'createdAt', label: 'Criado', type: 'date', width: 'w-32', editable: false }
   ];
 
   // Column visibility state
@@ -260,7 +260,7 @@
 
   // Account options for drawer select
   const accountOptions = $derived([
-    { value: '', label: 'None', color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]' },
+    { value: '', label: 'Nenhum', color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]' },
     ...accounts.map((/** @type {any} */ a) => ({
       value: a.id,
       label: a.name,
@@ -271,11 +271,11 @@
   // Drawer columns configuration (with icons and multiselect).
   // The drawer is create-only; account is editable except when pre-filled from URL.
   const drawerColumns = $derived([
-    { key: 'subject', label: 'Ticket Title', type: 'text' },
+    { key: 'subject', label: 'Título do ticket', type: 'text' },
     !accountFromUrl
       ? {
           key: 'accountId',
-          label: 'Account',
+          label: 'Conta',
           type: 'select',
           icon: Building2,
           options: accountOptions,
@@ -284,21 +284,21 @@
       : accountFromUrl
         ? {
             key: 'accountDisplay',
-            label: 'Account',
+            label: 'Conta',
             type: 'readonly',
             icon: Building2,
-            getValue: () => accountName || 'Loading...'
+            getValue: () => accountName || 'Carregando...'
           }
         : {
             key: 'accountName',
-            label: 'Account',
+            label: 'Conta',
             type: 'readonly',
             icon: Building2,
             emptyText: 'No account'
           },
     {
       key: 'ticketType',
-      label: 'Type',
+      label: 'Tipo',
       type: 'select',
       icon: Tag,
       options: ticketTypeOptions,
@@ -313,22 +313,22 @@
     },
     {
       key: 'priority',
-      label: 'Priority',
+      label: 'Prioridade',
       type: 'select',
       icon: Flag,
       options: ticketPriorityOptions
     },
     {
       key: 'description',
-      label: 'Description',
+      label: 'Descrição',
       type: 'textarea',
       icon: FileText,
-      placeholder: 'Describe the ticket...',
+      placeholder: 'Descreva o ticket...',
       emptyText: 'No description'
     },
     {
       key: 'assignedTo',
-      label: 'Assigned To',
+      label: 'Atribuído a',
       type: 'multiselect',
       icon: User,
       options: users.map((/** @type {any} */ u) => ({ id: u.id, name: u.name })),
@@ -336,7 +336,7 @@
     },
     {
       key: 'teams',
-      label: 'Teams',
+      label: 'Equipes',
       type: 'multiselect',
       icon: Users,
       options: teams.map((/** @type {any} */ t) => ({ id: t.id, name: t.name })),
@@ -344,7 +344,7 @@
     },
     {
       key: 'contacts',
-      label: 'Contacts',
+      label: 'Contatos',
       type: 'multiselect',
       icon: User,
       options: contacts.map((/** @type {any} */ c) => ({ id: c.id, name: c.name, email: c.email })),
@@ -360,7 +360,7 @@
     },
     {
       key: 'closedOn',
-      label: 'Close Date',
+      label: 'Data de fechamento',
       type: 'date',
       icon: Calendar,
       emptyText: 'Not set'
@@ -404,18 +404,18 @@
 
   // Status options for filter dropdown
   const statusFilterOptions = $derived([
-    { value: '', label: 'All Statuses' },
+    { value: '', label: 'Todos os status' },
     ...ticketStatusOptions
   ]);
 
   // Priority options for filter dropdown
   const priorityFilterOptions = $derived([
-    { value: '', label: 'All Priorities' },
+    { value: '', label: 'Todas as prioridades' },
     ...ticketPriorityOptions
   ]);
 
   // Type options for filter dropdown
-  const typeFilterOptions = $derived([{ value: '', label: 'All Types' }, ...ticketTypeOptions]);
+  const typeFilterOptions = $derived([{ value: '', label: 'Todos os tipos' }, ...ticketTypeOptions]);
 
   // Count active filters (excluding status since it's handled via chips in header)
   const activeFiltersCount = $derived.by(() => {
@@ -554,7 +554,7 @@
    */
   async function handleSave() {
     if (!drawerFormData.subject?.trim()) {
-      toast.error('Ticket title is required');
+      toast.error('O título do ticket é obrigatório');
       return;
     }
 
@@ -595,9 +595,9 @@
           }
           await invalidateAll();
         } else if (result.type === 'failure') {
-          toast.error(result.data?.error || 'Operation failed');
+          toast.error(result.data?.error || 'A operação falhou');
         } else if (result.type === 'error') {
-          toast.error('An unexpected error occurred');
+          toast.error('Ocorreu um erro inesperado');
         }
       };
     };
@@ -748,7 +748,7 @@
             url.searchParams.delete('page');
             goto(url.pathname + (url.search ? url.search : ''));
           }}
-          title={data.watchingOnly ? 'Show all tickets' : 'Show only tickets you are watching'}
+          title={data.watchingOnly ? 'Mostrar todos os tickets' : 'Mostrar somente os tickets que você acompanha'}
         >
           <Eye class="h-3.5 w-3.5" />
           Watching
@@ -758,7 +758,7 @@
           size="sm"
           class="gap-1.5"
           onclick={() => goto('/tickets/analytics')}
-          title="Open the analytics dashboard"
+          title="Abrir o painel de análises"
         >
           <BarChart3 class="h-3.5 w-3.5" />
           Analytics
@@ -781,7 +781,7 @@
       </div>
     {/snippet}
     {#snippet tabs()}
-      <ViewTabs views={[{ id: 'all', label: 'All', count: pagination.total }]} active="all" />
+      <ViewTabs views={[{ id: 'all', label: 'Todos', count: pagination.total }]} active="all" />
     {/snippet}
   </PageHeader>
 
@@ -790,22 +790,22 @@
       <SearchInput
         value={filters.search}
         onchange={(value) => updateFilters({ ...filters, search: value })}
-        placeholder="Search tickets..."
+        placeholder="Buscar tickets..."
       />
       <SelectFilter
-        label="Priority"
+        label="Prioridade"
         options={priorityFilterOptions}
         value={filters.priority}
         onchange={(value) => updateFilters({ ...filters, priority: value })}
       />
       <SelectFilter
-        label="Type"
+        label="Tipo"
         options={typeFilterOptions}
         value={filters.case_type}
         onchange={(value) => updateFilters({ ...filters, case_type: value })}
       />
       <DateRangeFilter
-        label="Created"
+        label="Criado"
         startDate={filters.created_at_gte}
         endDate={filters.created_at_lte}
         onchange={(start, end) =>
@@ -817,7 +817,7 @@
         onchange={(ids) => updateFilters({ ...filters, tags: ids })}
       />
       {#if activeFiltersCount > 0}
-        <FilterPill label="Clear all" dashed onclick={clearFilters} />
+        <FilterPill label="Limpar tudo" dashed onclick={clearFilters} />
       {/if}
       {#snippet meta()}
         <span>{filteredTickets.length} of {pagination.total} tickets</span>
@@ -866,9 +866,9 @@
             >
               <Briefcase class="size-8 text-[var(--text-tertiary)]" />
             </div>
-            <h3 class="text-lg font-medium text-[var(--text-primary)]">No tickets found</h3>
+            <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhum ticket encontrado</h3>
             <p class="mt-1 text-sm text-[var(--text-secondary)]">
-              Try adjusting your filters or create a new ticket
+              Tente ajustar os filtros ou crie um novo ticket
             </p>
           </div>
         {/snippet}
@@ -898,7 +898,7 @@
   onClear={() => (selectedIds = [])}
   actions={[
     {
-      label: 'Mark Closed',
+      label: 'Marcar como fechado',
       onClick: async () => {
         const today = new Date().toISOString().split('T')[0];
         await fetch('?/bulkUpdate', {
@@ -911,14 +911,14 @@
         });
         selectedIds = [];
         await invalidateAll();
-        toast.success('Tickets marked closed');
+        toast.success('Tickets marcados como fechados');
       }
     },
     {
-      label: 'Delete',
+      label: 'Excluir',
       variant: 'destructive',
       onClick: async () => {
-        if (!confirm(`Delete ${selectedIds.length} ticket(s)?`)) return;
+        if (!confirm(`Excluir ${selectedIds.length} ticket(s)?`)) return;
         await fetch('?/bulkDelete', {
           method: 'POST',
           headers: { 'x-sveltekit-action': 'true' },
@@ -926,7 +926,7 @@
         });
         selectedIds = [];
         await invalidateAll();
-        toast.success('Tickets deleted');
+        toast.success('Tickets excluídos');
       }
     }
   ]}
@@ -955,14 +955,14 @@
 >
   {#snippet footerActions()}
     <Button variant="outline" onclick={() => drawer.closeAll()} disabled={isSubmitting}>
-      Cancel
+      Cancelar
     </Button>
     <Button onclick={handleSave} disabled={isSubmitting}>
       {#if isSubmitting}
         <Loader2 class="mr-2 h-4 w-4 animate-spin" />
-        Creating...
+        Criando...
       {:else}
-        Create Ticket
+        Criar ticket
       {/if}
     </Button>
   {/snippet}

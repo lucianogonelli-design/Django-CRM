@@ -41,7 +41,7 @@
 >
   {#if breadcrumb.length > 0}
     <nav
-      aria-label="Breadcrumb"
+      aria-label="Trilha de navegação"
       class="flex items-center gap-1 text-[13px] leading-none text-[color:var(--text-subtle)]"
     >
       {#each breadcrumb as crumb, i (i)}

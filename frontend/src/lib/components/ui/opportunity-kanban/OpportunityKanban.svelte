@@ -27,7 +27,7 @@
    * @type {{
    *   data: KanbanData | null,
    *   loading?: boolean,
-   *   onStageChange: (opportunityId: string, newStage: string, columnId: string, aboveId: string | null, belowId: string | null) => Promise<void>,
+   *   onStageChange: (opportunityId: string, newStage: string, columnId: string, aboveId: string | null, belowId: string | null) => Promessa<void>,
    *   onCardClick: (opportunity: any) => void,
    *   onAddItem?: (columnId: string) => void
    * }}
@@ -44,5 +44,5 @@
   {onCardClick}
   {onAddItem}
   CardComponent={OpportunityCard}
-  emptyMessage="No opportunities in your pipeline"
+  emptyMessage="Nenhuma oportunidade no seu funil"
 />

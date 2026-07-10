@@ -211,7 +211,7 @@
 <PageHeader
   title={accountName}
   subtitle={industryLabel}
-  breadcrumb={[{ label: 'Accounts', href: '/accounts' }, { label: accountName }]}
+  breadcrumb={[{ label: 'Contas', href: '/accounts' }, { label: accountName }]}
 >
   {#snippet meta()}
     <div
@@ -226,7 +226,7 @@
           variant="secondary"
           class="bg-[var(--color-negative-light)] text-[var(--color-negative-default)]"
         >
-          <Lock class="mr-1 size-3" /> Closed
+          <Lock class="mr-1 size-3" /> Fechado
         </Badge>
       {/if}
       {#if assignedUsers.length > 0}
@@ -248,16 +248,16 @@
   {#snippet actions()}
     <div class="flex items-center gap-1.5">
       {#if account?.email}
-        <Button variant="ghost" size="icon" aria-label="Email" href="mailto:{account.email}">
+        <Button variant="ghost" size="icon" aria-label="E-mail" href="mailto:{account.email}">
           <Mail class="size-4" />
         </Button>
       {/if}
       {#if account?.phone}
-        <Button variant="ghost" size="icon" aria-label="Call" href="tel:{account.phone}">
+        <Button variant="ghost" size="icon" aria-label="Ligação" href="tel:{account.phone}">
           <Phone class="size-4" />
         </Button>
       {/if}
-      <Button variant="ghost" size="icon" aria-label="More">
+      <Button variant="ghost" size="icon" aria-label="Mais">
         <MoreHorizontal class="size-4" />
       </Button>
       <Button
@@ -265,7 +265,7 @@
         size="sm"
         onclick={() => account?.id && goto(`/accounts?view=${account.id}`)}
       >
-        <Pencil class="mr-1.5 size-3.5" /> Edit
+        <Pencil class="mr-1.5 size-3.5" /> Editar
       </Button>
     </div>
   {/snippet}
@@ -275,7 +275,7 @@
 <div class="grid grid-cols-2 gap-3 px-7 pb-3 md:grid-cols-4 md:px-8">
   <SectionCard class="px-4 py-3" padded={false}>
     <div class="flex items-center gap-2 text-[11px] text-[color:var(--text-subtle)]">
-      <Target class="size-3" /> Open Opportunities
+      <Target class="size-3" /> Oportunidades abertas
     </div>
     <div class="mt-1 text-[18px] font-medium tabular-nums">{openOpportunities}</div>
     <div class="text-[11px] text-[color:var(--text-subtle)]">
@@ -284,20 +284,20 @@
   </SectionCard>
   <SectionCard class="px-4 py-3" padded={false}>
     <div class="flex items-center gap-2 text-[11px] text-[color:var(--text-subtle)]">
-      <ContactIcon class="size-3" /> Contacts
+      <ContactIcon class="size-3" /> Contatos
     </div>
     <div class="mt-1 text-[18px] font-medium tabular-nums">{contacts.length}</div>
   </SectionCard>
   <SectionCard class="px-4 py-3" padded={false}>
     <div class="flex items-center gap-2 text-[11px] text-[color:var(--text-subtle)]">
-      <Ticket class="size-3" /> Open Cases
+      <Ticket class="size-3" /> Casos abertos
     </div>
     <div class="mt-1 text-[18px] font-medium tabular-nums">{openCases}</div>
     <div class="text-[11px] text-[color:var(--text-subtle)]">{cases.length} total</div>
   </SectionCard>
   <SectionCard class="px-4 py-3" padded={false}>
     <div class="flex items-center gap-2 text-[11px] text-[color:var(--text-subtle)]">
-      <Receipt class="size-3" /> Outstanding
+      <Receipt class="size-3" /> Em aberto
     </div>
     <div class="mt-1 text-[18px] font-medium tabular-nums">
       {formatCurrency(outstandingInvoiceAmount, accountCurrency)}
@@ -309,9 +309,9 @@
 <!-- Tabs -->
 <Tabs.Root bind:value={tab} class="px-7 md:px-8">
   <Tabs.List class="">
-    <Tabs.Trigger class="" value="overview">Overview</Tabs.Trigger>
+    <Tabs.Trigger class="" value="overview">Visão geral</Tabs.Trigger>
     <Tabs.Trigger class="" value="contacts">
-      Contacts
+      Contatos
       <span
         class="ml-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[color:var(--bg-elevated)] px-1 text-[10px] tabular-nums text-[color:var(--text-subtle)]"
       >
@@ -319,7 +319,7 @@
       </span>
     </Tabs.Trigger>
     <Tabs.Trigger class="" value="opportunities">
-      Opportunities
+      Oportunidades
       <span
         class="ml-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[color:var(--bg-elevated)] px-1 text-[10px] tabular-nums text-[color:var(--text-subtle)]"
       >
@@ -327,7 +327,7 @@
       </span>
     </Tabs.Trigger>
     <Tabs.Trigger class="" value="cases">
-      Cases
+      Casos
       <span
         class="ml-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[color:var(--bg-elevated)] px-1 text-[10px] tabular-nums text-[color:var(--text-subtle)]"
       >
@@ -335,7 +335,7 @@
       </span>
     </Tabs.Trigger>
     <Tabs.Trigger class="" value="tasks">
-      Tasks
+      Tarefas
       <span
         class="ml-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[color:var(--bg-elevated)] px-1 text-[10px] tabular-nums text-[color:var(--text-subtle)]"
       >
@@ -343,7 +343,7 @@
       </span>
     </Tabs.Trigger>
     <Tabs.Trigger class="" value="invoices">
-      Invoices
+      Faturas
       <span
         class="ml-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[color:var(--bg-elevated)] px-1 text-[10px] tabular-nums text-[color:var(--text-subtle)]"
       >
@@ -351,7 +351,7 @@
       </span>
     </Tabs.Trigger>
     <Tabs.Trigger class="" value="activity">
-      Activity
+      Atividade
       <span
         class="ml-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[color:var(--bg-elevated)] px-1 text-[10px] tabular-nums text-[color:var(--text-subtle)]"
       >
@@ -359,7 +359,7 @@
       </span>
     </Tabs.Trigger>
     <Tabs.Trigger class="" value="files">
-      Files
+      Arquivos
       <span
         class="ml-1.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[color:var(--bg-elevated)] px-1 text-[10px] tabular-nums text-[color:var(--text-subtle)]"
       >
@@ -374,13 +374,13 @@
       <!-- Main column -->
       <div class="flex flex-col gap-6">
         <!-- About card -->
-        <SectionCard title="About">
+        <SectionCard title="Sobre">
           {#if account?.description}
             <p class="text-[13px] leading-[1.6] whitespace-pre-wrap text-[color:var(--text-muted)]">
               {account.description}
             </p>
           {:else}
-            <p class="text-[12px] italic text-[color:var(--text-subtle)]">No description.</p>
+            <p class="text-[12px] italic text-[color:var(--text-subtle)]">Sem descrição.</p>
           {/if}
         </SectionCard>
 
@@ -390,18 +390,18 @@
             target="Account"
             definitions={customFieldDefinitions}
             values={customFieldValues}
-            title="Custom Fields"
+            title="Campos personalizados"
           />
         {/if}
 
         <!-- Business info card -->
         {#if hasBusinessInfo}
-          <SectionCard title="Business">
+          <SectionCard title="Negócios">
             <dl class="grid grid-cols-2 gap-x-6 gap-y-3 text-[12px] sm:grid-cols-3">
                 {#if account?.industry}
                   <div class="flex flex-col gap-1">
                     <dt class="flex items-center gap-1 text-[11px] text-[color:var(--text-subtle)]">
-                      <Briefcase class="size-3" /> Industry
+                      <Briefcase class="size-3" /> Setor
                     </dt>
                     <dd class="text-[13px] text-[color:var(--text)]">{industryLabel}</dd>
                   </div>
@@ -409,7 +409,7 @@
                 {#if account?.number_of_employees != null}
                   <div class="flex flex-col gap-1">
                     <dt class="flex items-center gap-1 text-[11px] text-[color:var(--text-subtle)]">
-                      <Users class="size-3" /> Employees
+                      <Users class="size-3" /> Funcionários
                     </dt>
                     <dd class="text-[13px] tabular-nums text-[color:var(--text)]">
                       {account.number_of_employees}
@@ -432,7 +432,7 @@
 
         <!-- Contact info card -->
         {#if hasContactInfo}
-          <SectionCard title="Contact">
+          <SectionCard title="Contato">
             <dl class="grid grid-cols-1 gap-y-3 text-[12px] sm:grid-cols-2">
                 {#if account?.email}
                   <div class="flex items-start gap-2">
@@ -441,7 +441,7 @@
                       aria-hidden="true"
                     />
                     <div class="flex min-w-0 flex-col">
-                      <dt class="text-[11px] text-[color:var(--text-subtle)]">Email</dt>
+                      <dt class="text-[11px] text-[color:var(--text-subtle)]">E-mail</dt>
                       <dd>
                         <a
                           href="mailto:{account.email}"
@@ -460,7 +460,7 @@
                       aria-hidden="true"
                     />
                     <div class="flex min-w-0 flex-col">
-                      <dt class="text-[11px] text-[color:var(--text-subtle)]">Phone</dt>
+                      <dt class="text-[11px] text-[color:var(--text-subtle)]">Telefone</dt>
                       <dd>
                         <a
                           href="tel:{account.phone}"
@@ -479,7 +479,7 @@
                       aria-hidden="true"
                     />
                     <div class="flex min-w-0 flex-col">
-                      <dt class="text-[11px] text-[color:var(--text-subtle)]">Website</dt>
+                      <dt class="text-[11px] text-[color:var(--text-subtle)]">Site</dt>
                       <dd>
                         <a
                           href={normalizeUrl(account.website)}
@@ -500,7 +500,7 @@
 
         <!-- Address card -->
         {#if hasAddress}
-          <SectionCard title="Address">
+          <SectionCard title="Endereço">
             <div class="flex items-start gap-2 text-[12px]">
               <MapPin
                 class="mt-0.5 size-3.5 shrink-0 text-[color:var(--text-subtle)]"
@@ -516,7 +516,7 @@
         {/if}
 
         <!-- Activity preview card -->
-        <SectionCard title="Activity">
+        <SectionCard title="Atividade">
             <Timeline isEmpty={timelineItems.length === 0}>
               {#each timelineItems.slice(0, 5) as item (item.id)}
                 {#if item.kind === 'comment'}
@@ -527,15 +527,15 @@
                   >
                     {#snippet icon()}<MessageSquare class="size-3.5" />{/snippet}
                     {#snippet text()}
-                      <strong>{item.payload.commented_by_user || 'Someone'}</strong> commented
+                      <strong>{item.payload.commented_by_user || 'Alguém'}</strong> commented
                     {/snippet}
                   </TimelineItem>
                 {:else if item.kind === 'attachment'}
                   <TimelineItem time={item.ts ? formatRelativeDate(item.ts) : ''}>
                     {#snippet icon()}<Paperclip class="size-3.5" />{/snippet}
                     {#snippet text()}
-                      <strong>{item.payload.created_by_user || 'Someone'}</strong> uploaded
-                      <strong>{item.payload.file_name || 'a file'}</strong>
+                      <strong>{item.payload.created_by_user || 'Alguém'}</strong> uploaded
+                      <strong>{item.payload.file_name || 'um arquivo'}</strong>
                     {/snippet}
                   </TimelineItem>
                 {:else}
@@ -554,7 +554,7 @@
 
       <!-- Right rail -->
       <div class="flex flex-col gap-6">
-        <SectionCard title="Details">
+        <SectionCard title="Detalhes">
           <dl class="grid grid-cols-1 gap-y-3 text-[12px]">
               <div class="flex items-baseline justify-between gap-3">
                 <dt class="text-[color:var(--text-subtle)]">Status</dt>
@@ -570,25 +570,25 @@
                 </dd>
               </div>
               <div class="flex items-baseline justify-between gap-3">
-                <dt class="text-[color:var(--text-subtle)]">Industry</dt>
+                <dt class="text-[color:var(--text-subtle)]">Setor</dt>
                 <dd class="truncate text-right text-[color:var(--text-muted)]">
                   {industryLabel || '—'}
                 </dd>
               </div>
               <div class="flex items-baseline justify-between gap-3">
-                <dt class="text-[color:var(--text-subtle)]">Currency</dt>
+                <dt class="text-[color:var(--text-subtle)]">Moeda</dt>
                 <dd class="truncate text-right text-[color:var(--text-muted)]">
                   {account?.currency || '—'}
                 </dd>
               </div>
               <div class="flex items-baseline justify-between gap-3">
-                <dt class="text-[color:var(--text-subtle)]">Created by</dt>
+                <dt class="text-[color:var(--text-subtle)]">Criado por</dt>
                 <dd class="truncate text-right text-[color:var(--text-muted)]">
                   {account?.created_by?.email || '—'}
                 </dd>
               </div>
               <div class="flex items-baseline justify-between gap-3">
-                <dt class="text-[color:var(--text-subtle)]">Created</dt>
+                <dt class="text-[color:var(--text-subtle)]">Criado</dt>
                 <dd class="truncate text-right text-[color:var(--text-muted)]">
                   {account?.created_at ? formatRelativeDate(account.created_at) : '—'}
                 </dd>
@@ -597,16 +597,16 @@
         </SectionCard>
 
         <!-- People -->
-        <SectionCard title="People">
+        <SectionCard title="Pessoas">
           <div class="flex flex-col gap-3 text-[12px]">
               <div>
                 <div
                   class="mb-1.5 flex items-center gap-1 text-[11px] text-[color:var(--text-subtle)]"
                 >
-                  <UserCheck class="size-3" /> Assigned to
+                  <UserCheck class="size-3" /> Atribuído a
                 </div>
                 {#if assignedUsers.length === 0}
-                  <p class="italic text-[color:var(--text-subtle)]">Unassigned</p>
+                  <p class="italic text-[color:var(--text-subtle)]">Não atribuído</p>
                 {:else}
                   <ul class="flex flex-col gap-1.5">
                     {#each assignedUsers as user (user.id)}
@@ -627,7 +627,7 @@
                   <div
                     class="mb-1.5 flex items-center gap-1 text-[11px] text-[color:var(--text-subtle)]"
                   >
-                    <Users class="size-3" /> Teams
+                    <Users class="size-3" /> Equipes
                   </div>
                   <div class="flex flex-wrap gap-1.5">
                     {#each teamItems as team (team.id)}
@@ -646,7 +646,7 @@
 
         <SectionCard title="Tags">
           {#if tags.length === 0}
-            <p class="text-[12px] italic text-[color:var(--text-subtle)]">No tags.</p>
+            <p class="text-[12px] italic text-[color:var(--text-subtle)]">Nenhuma tag.</p>
           {:else}
             <div class="flex flex-wrap gap-1.5">
               {#each tags as tag, i (tag.id ?? tag.slug ?? tag.name ?? i)}
@@ -667,10 +667,10 @@
   <!-- CONTACTS -->
   <Tabs.Content class="" value="contacts">
     <div class="pt-4 pb-8">
-      <SectionCard title="Contacts">
+      <SectionCard title="Contatos">
           {#if contacts.length === 0}
             <p class="text-[12px] italic text-[color:var(--text-subtle)]">
-              No contacts linked to this account.
+              Nenhum contato vinculado a esta conta.
             </p>
           {:else}
             <ul class="flex flex-col divide-y divide-[color:var(--border-faint)]">
@@ -713,10 +713,10 @@
   <!-- OPPORTUNITIES -->
   <Tabs.Content class="" value="opportunities">
     <div class="pt-4 pb-8">
-      <SectionCard title="Opportunities">
+      <SectionCard title="Oportunidades">
           {#if opportunities.length === 0}
             <p class="text-[12px] italic text-[color:var(--text-subtle)]">
-              No opportunities linked.
+              Nenhuma oportunidade vinculada.
             </p>
           {:else}
             <ul class="flex flex-col divide-y divide-[color:var(--border-faint)]">
@@ -751,9 +751,9 @@
   <!-- CASES -->
   <Tabs.Content class="" value="cases">
     <div class="pt-4 pb-8">
-      <SectionCard title="Cases">
+      <SectionCard title="Casos">
           {#if cases.length === 0}
-            <p class="text-[12px] italic text-[color:var(--text-subtle)]">No cases.</p>
+            <p class="text-[12px] italic text-[color:var(--text-subtle)]">Nenhum caso.</p>
           {:else}
             <ul class="flex flex-col divide-y divide-[color:var(--border-faint)]">
               {#each cases as c (c.id)}
@@ -792,9 +792,9 @@
   <!-- TASKS -->
   <Tabs.Content class="" value="tasks">
     <div class="pt-4 pb-8">
-      <SectionCard title="Tasks">
+      <SectionCard title="Tarefas">
           {#if tasksList.length === 0}
-            <p class="text-[12px] italic text-[color:var(--text-subtle)]">No tasks.</p>
+            <p class="text-[12px] italic text-[color:var(--text-subtle)]">Nenhuma tarefa.</p>
           {:else}
             <ul class="flex flex-col divide-y divide-[color:var(--border-faint)]">
               {#each tasksList as t (t.id)}
@@ -835,9 +835,9 @@
   <!-- INVOICES -->
   <Tabs.Content class="" value="invoices">
     <div class="pt-4 pb-8">
-      <SectionCard title="Invoices">
+      <SectionCard title="Faturas">
           {#if invoices.length === 0}
-            <p class="text-[12px] italic text-[color:var(--text-subtle)]">No invoices.</p>
+            <p class="text-[12px] italic text-[color:var(--text-subtle)]">Nenhuma fatura.</p>
           {:else}
             <ul class="flex flex-col divide-y divide-[color:var(--border-faint)]">
               {#each invoices as inv (inv.id)}
@@ -881,7 +881,7 @@
   <!-- ACTIVITY -->
   <Tabs.Content class="" value="activity">
     <div class="pt-4 pb-8">
-      <SectionCard title="All activity">
+      <SectionCard title="Toda a atividade">
           <Timeline isEmpty={timelineItems.length === 0}>
             {#each timelineItems as item (item.id)}
               {#if item.kind === 'comment'}
@@ -892,14 +892,14 @@
                 >
                   {#snippet icon()}<MessageSquare class="size-3.5" />{/snippet}
                   {#snippet text()}<strong
-                      >{item.payload.commented_by_user || 'Someone'}</strong
+                      >{item.payload.commented_by_user || 'Alguém'}</strong
                     > commented{/snippet}
                 </TimelineItem>
               {:else if item.kind === 'attachment'}
                 <TimelineItem time={item.ts ? formatRelativeDate(item.ts) : ''}>
                   {#snippet icon()}<Paperclip class="size-3.5" />{/snippet}
-                  {#snippet text()}<strong>{item.payload.created_by_user || 'Someone'}</strong>
-                    uploaded <strong>{item.payload.file_name || 'a file'}</strong>{/snippet}
+                  {#snippet text()}<strong>{item.payload.created_by_user || 'Alguém'}</strong>
+                    uploaded <strong>{item.payload.file_name || 'um arquivo'}</strong>{/snippet}
                 </TimelineItem>
               {:else}
                 <TimelineItem variant="success" time={item.ts ? formatRelativeDate(item.ts) : ''}>
@@ -916,9 +916,9 @@
   <!-- FILES -->
   <Tabs.Content class="" value="files">
     <div class="pt-4 pb-8">
-      <SectionCard title="Files">
+      <SectionCard title="Arquivos">
           {#if attachments.length === 0}
-            <p class="text-[12px] italic text-[color:var(--text-subtle)]">No files uploaded.</p>
+            <p class="text-[12px] italic text-[color:var(--text-subtle)]">Nenhum arquivo enviado.</p>
           {:else}
             <ul class="flex flex-col divide-y divide-[color:var(--border-faint)]">
               {#each attachments as a (a.id)}

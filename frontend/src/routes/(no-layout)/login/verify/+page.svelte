@@ -6,7 +6,7 @@
 </script>
 
 <svelte:head>
-  <title>Verify Sign-in | BottleCRM</title>
+  <title>Verificar login | BottleCRM</title>
   <meta name="referrer" content="no-referrer" />
 </svelte:head>
 
@@ -19,11 +19,11 @@
 
     <div class="verify-card">
       {#if data.error}
-        <h1 class="verify-title">Link expired or invalid</h1>
+        <h1 class="verify-title">Link expirado ou inválido</h1>
         <p class="verify-message">{data.error}</p>
-        <a href="/login" class="back-link">Back to login</a>
+        <a href="/login" class="back-link">Voltar ao login</a>
       {:else}
-        <h1 class="verify-title">Signing you in...</h1>
+        <h1 class="verify-title">Fazendo login...</h1>
         <div class="spinner-large"></div>
       {/if}
     </div>

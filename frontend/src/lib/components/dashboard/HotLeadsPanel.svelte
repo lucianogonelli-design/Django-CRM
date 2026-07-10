@@ -60,13 +60,13 @@
     const dateOnly = new Date(date);
     dateOnly.setHours(0, 0, 0, 0);
 
-    if (dateOnly.getTime() === today.getTime()) return 'Today';
-    if (dateOnly.getTime() === tomorrow.getTime()) return 'Tomorrow';
+    if (dateOnly.getTime() === today.getTime()) return 'Hoje';
+    if (dateOnly.getTime() === tomorrow.getTime()) return 'Amanhã';
     if (dateOnly.getTime() < today.getTime()) {
       const days = Math.floor((today.getTime() - dateOnly.getTime()) / (1000 * 60 * 60 * 24));
       return `${days}d overdue`;
     }
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return date.toLocaleDateString('pt-BR', { month: 'short', day: 'numeric' });
   }
 
   /**
@@ -104,10 +104,10 @@
       >
         <Flame class="size-4 text-[var(--lead-hot)]" />
       </div>
-      <h3 class="text-sm font-semibold tracking-tight text-[var(--text-primary)]">Hot Leads</h3>
+      <h3 class="text-sm font-semibold tracking-tight text-[var(--text-primary)]">Leads quentes</h3>
     </div>
     <Button variant="ghost" size="sm" href="/leads?rating=HOT" class="gap-1 text-xs font-medium">
-      View all
+      Ver tudo
       <ChevronRight class="size-3.5" />
     </Button>
   </div>
@@ -121,8 +121,8 @@
         >
           <Sparkles class="size-6 text-[var(--text-tertiary)]" />
         </div>
-        <p class="text-sm font-medium text-[var(--text-secondary)]">No hot leads</p>
-        <p class="text-xs text-[var(--text-tertiary)]">Mark leads as "Hot" to see them here</p>
+        <p class="text-sm font-medium text-[var(--text-secondary)]">Nenhum lead quente</p>
+        <p class="text-xs text-[var(--text-tertiary)]">Marque leads como "Quente" para vê-los aqui</p>
       </div>
     {:else}
       <div class="divide-y divide-[var(--border-default)]/30">
@@ -140,7 +140,7 @@
                 {getLeadName(lead)}
               </p>
               <p class="mt-0.5 truncate text-xs text-[var(--text-secondary)]">
-                {lead.company || 'No company'}
+                {lead.company || 'Sem empresa'}
               </p>
             </div>
 
@@ -175,7 +175,7 @@
                 variant="ghost"
                 size="icon"
                 class="size-7 rounded-[var(--radius-md)] hover:bg-[var(--activity-call)]/10 hover:text-[var(--activity-call)]"
-                title="Call"
+                title="Ligação"
               >
                 <Phone class="size-3.5" />
               </Button>
@@ -183,7 +183,7 @@
                 variant="ghost"
                 size="icon"
                 class="size-7 rounded-[var(--radius-md)] hover:bg-[var(--activity-email)]/10 hover:text-[var(--activity-email)]"
-                title="Email"
+                title="E-mail"
               >
                 <Mail class="size-3.5" />
               </Button>

@@ -28,7 +28,7 @@ const OPS = [
 export async function load({ cookies, locals }) {
   const profile = locals.profile;
   if (profile?.role !== 'ADMIN' && !profile?.is_organization_admin) {
-    throw error(403, 'Only admins can manage routing rules');
+    throw error(403, 'Somente administradores podem gerenciar regras de roteamento');
   }
 
   try {
@@ -64,7 +64,7 @@ export async function load({ cookies, locals }) {
     };
   } catch (err) {
     console.error('Failed to load routing rules:', err);
-    throw error(500, 'Failed to load routing rules');
+    throw error(500, 'Falha ao carregar regras de roteamento');
   }
 }
 
@@ -115,7 +115,7 @@ export const actions = {
   update: async ({ request, cookies, locals }) => {
     const formData = await request.formData();
     const id = String(formData.get('id') || '');
-    if (!id) return fail(400, { error: 'Missing rule id' });
+    if (!id) return fail(400, { error: 'ID da regra ausente' });
     const body = buildBody(formData);
     try {
       const updated = await apiRequest(
@@ -133,7 +133,7 @@ export const actions = {
   delete: async ({ request, cookies, locals }) => {
     const formData = await request.formData();
     const id = String(formData.get('id') || '');
-    if (!id) return fail(400, { error: 'Missing rule id' });
+    if (!id) return fail(400, { error: 'ID da regra ausente' });
     try {
       await apiRequest(
         `/cases/routing-rules/${id}/`,

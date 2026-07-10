@@ -18,12 +18,12 @@
   const definitions = $derived(data.definitions || []);
 
   const FIELD_TYPES = [
-    { value: 'text', label: 'Text' },
-    { value: 'textarea', label: 'Textarea' },
-    { value: 'number', label: 'Number' },
-    { value: 'dropdown', label: 'Dropdown' },
-    { value: 'date', label: 'Date' },
-    { value: 'checkbox', label: 'Checkbox' }
+    { value: 'text', label: 'Texto' },
+    { value: 'textarea', label: 'Área de texto' },
+    { value: 'number', label: 'Número' },
+    { value: 'dropdown', label: 'Lista suspensa' },
+    { value: 'date', label: 'Data' },
+    { value: 'checkbox', label: 'Caixa de seleção' }
   ];
 
   let dialogOpen = $state(false);
@@ -91,7 +91,7 @@
 
   $effect(() => {
     if (form?.success) {
-      toast.success(editing ? 'Custom field updated' : 'Custom field saved');
+      toast.success(editing ? 'Campo personalizado atualizado' : 'Campo personalizado salvo');
       closeDialog();
       invalidateAll();
     } else if (form?.error) {
@@ -108,17 +108,17 @@
 </script>
 
 <svelte:head>
-  <title>Custom Fields - Settings - BottleCRM</title>
+  <title>Campos personalizados - Configurações - BottleCRM</title>
 </svelte:head>
 
 <PageHeader
-  title="Custom Fields"
-  subtitle="Per-org schema extensions for tickets, leads, contacts, accounts, opportunities, tasks, invoices, estimates, and recurring invoices"
+  title="Campos personalizados"
+  subtitle="Extensões de esquema por organização para tickets, leads, contatos, contas, oportunidades, tarefas, faturas, orçamentos e faturas recorrentes"
 >
   {#snippet actions()}
     <Button onclick={openCreate} class="gap-2">
       <Plus class="h-4 w-4" />
-      New field
+      Novo campo
     </Button>
   {/snippet}
 </PageHeader>
@@ -130,7 +130,7 @@
     >
       <div class="flex flex-wrap items-center gap-2">
         <Sliders class="h-4 w-4 text-[var(--text-secondary)]" />
-        <span class="text-sm text-[var(--text-secondary)]">Entity:</span>
+        <span class="text-sm text-[var(--text-secondary)]">Entidade:</span>
         {#each targets as t (t.value)}
           {@const isCurrent = t.value === target}
           <button
@@ -160,14 +160,14 @@
           {target} fields
         </h2>
         <p class="text-sm text-[var(--text-secondary)]">
-          Active fields render on the {target.toLowerCase()} detail form. Inactive
-          fields stay archived but their values remain readable on existing records.
+          Campos ativos aparecem no formulário de detalhes de {target.toLowerCase()}. Campos inativos
+          ficam arquivados, mas seus valores continuam legíveis nos registros existentes.
         </p>
       </header>
 
       {#if definitions.length === 0}
         <div class="p-6 text-center text-sm text-[var(--text-secondary)]">
-          No custom fields yet. Click <strong>New field</strong> to define one.
+          Nenhum campo personalizado ainda. Clique em <strong>Novo campo</strong> para definir um.
         </div>
       {:else}
         <ul class="divide-y divide-[var(--border-default)]">
@@ -191,7 +191,7 @@
                   {/if}
                   {#if !defn.is_active}
                     <span class="rounded-full bg-slate-200 px-2 py-0.5 text-xs text-slate-700 dark:bg-slate-700 dark:text-slate-200">
-                      Inactive
+                      Inativo
                     </span>
                   {/if}
                 </div>
@@ -253,7 +253,7 @@
 <Dialog.Root bind:open={dialogOpen}>
   <Dialog.Content class="sm:max-w-lg">
     <Dialog.Header>
-      <Dialog.Title>{editing ? 'Edit field' : 'New field'}</Dialog.Title>
+      <Dialog.Title>{editing ? 'Editar campo' : 'Novo campo'}</Dialog.Title>
       <Dialog.Description>
         {editing
           ? 'Key, target entity, and type are immutable; create a new field if you need to change shape.'
@@ -277,7 +277,7 @@
       <input type="hidden" name="target_model" value={target} />
 
       <div class="space-y-1.5">
-        <Label for="label">Label *</Label>
+        <Label for="label">Rótulo *</Label>
         <Input
           id="label"
           name="label"
@@ -290,7 +290,7 @@
       </div>
 
       <div class="space-y-1.5">
-        <Label for="key">Key *</Label>
+        <Label for="key">Chave *</Label>
         <Input
           id="key"
           name="key"
@@ -300,13 +300,12 @@
           placeholder="severity"
         />
         <p class="text-xs text-[var(--text-secondary)]">
-          Lowercase slug (a-z, 0-9, _). Stored as the JSON key on the entity.
-          Immutable once saved.
+          Slug em minúsculas (a-z, 0-9, _). Armazenado como a chave JSON na entidade. Imutável depois de salvo.
         </p>
       </div>
 
       <div class="space-y-1.5">
-        <Label for="field_type">Type *</Label>
+        <Label for="field_type">Tipo *</Label>
         <select
           id="field_type"
           name="field_type"
@@ -322,7 +321,7 @@
 
       {#if formFieldType === 'dropdown'}
         <div class="space-y-1.5">
-          <Label for="options">Dropdown options (JSON)</Label>
+          <Label for="options">Opções da lista suspensa (JSON)</Label>
           <textarea
             id="options"
             name="options"
@@ -362,7 +361,7 @@
         />
 
         <div class="space-y-1.5">
-          <Label for="display_order" class="text-xs">Display order</Label>
+          <Label for="display_order" class="text-xs">Ordem de exibição</Label>
           <Input
             id="display_order"
             name="display_order"
@@ -374,7 +373,7 @@
 
         <label class="flex items-center gap-2 text-sm">
           <input type="checkbox" bind:checked={formIsActive} />
-          Active
+          Ativo
         </label>
         <input
           type="hidden"
@@ -386,11 +385,11 @@
       <Dialog.Footer>
         <Button type="button" variant="outline" onclick={closeDialog} class="gap-1">
           <X class="h-4 w-4" />
-          Cancel
+          Cancelar
         </Button>
         <Button type="submit" class="gap-1">
           <Check class="h-4 w-4" />
-          {editing ? 'Save changes' : 'Create field'}
+          {editing ? 'Salvar alterações' : 'Criar campo'}
         </Button>
       </Dialog.Footer>
     </form>

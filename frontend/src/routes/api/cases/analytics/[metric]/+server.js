@@ -15,7 +15,7 @@ const ALLOWED = new Set([
 /** @type {import('./$types').RequestHandler} */
 export async function GET({ params, url, cookies, locals }) {
   if (!ALLOWED.has(params.metric)) {
-    return json({ error: 'Unknown metric' }, { status: 404 });
+    return json({ error: 'Métrica desconhecida' }, { status: 404 });
   }
   const qs = url.searchParams.toString();
   const data = await apiRequest(

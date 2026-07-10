@@ -115,12 +115,12 @@
       });
       const json = await resp.json();
       if (!resp.ok) {
-        toast.error(json?.errors || 'Test failed');
+        toast.error(json?.errors || 'Falha no teste');
       } else {
         testResult = json;
       }
     } catch (e) {
-      toast.error('Test failed');
+      toast.error('Falha no teste');
     } finally {
       testRunning = false;
     }
@@ -128,7 +128,7 @@
 
   $effect(() => {
     if (form?.success) {
-      toast.success('Routing rule saved');
+      toast.success('Regra de roteamento salva');
       dialogOpen = false;
       resetDialog();
       invalidateAll();
@@ -140,17 +140,17 @@
 </script>
 
 <svelte:head>
-  <title>Routing Rules - Settings - BottleCRM</title>
+  <title>Regras de roteamento - Configurações - BottleCRM</title>
 </svelte:head>
 
 <PageHeader
-  title="Auto-Routing"
-  subtitle="Rules evaluated on each new ticket (lower priority order runs first)"
+  title="Roteamento automático"
+  subtitle="Regras avaliadas a cada novo ticket (ordem de prioridade menor executa primeiro)"
 >
   {#snippet actions()}
     <Button onclick={openCreate} class="gap-2">
       <Plus class="h-4 w-4" />
-      New rule
+      Nova regra
     </Button>
   {/snippet}
 </PageHeader>
@@ -162,13 +162,12 @@
     >
       <div class="mb-3 flex items-center gap-2 text-sm text-[var(--text-secondary)]">
         <ArrowDownAZ class="h-4 w-4" />
-        Rules run from top to bottom; the first matching rule with
+        As regras rodam de cima para baixo; a primeira regra correspondente com
         <code class="text-xs">stop_processing</code> ends evaluation.
       </div>
       {#if rules.length === 0}
         <p class="text-sm text-[var(--text-secondary)]">
-          No routing rules yet. New tickets stay unassigned until an admin picks
-          someone, or until you add a rule here.
+          Nenhuma regra de roteamento ainda. Novos tickets ficam sem responsável até que um administrador escolha alguém ou você adicione uma regra aqui.
         </p>
       {:else}
         <ul class="divide-y divide-[var(--border-default)]">
@@ -187,7 +186,7 @@
                       ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-200'
                       : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400'}"
                   >
-                    {rule.is_active ? 'Active' : 'Disabled'}
+                    {rule.is_active ? 'Ativa' : 'Desativada'}
                   </span>
                   <span
                     class="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-blue-700 dark:bg-blue-900/40 dark:text-blue-200"
@@ -203,7 +202,7 @@
                   </ul>
                 {:else}
                   <p class="text-xs italic text-[var(--text-secondary)]">
-                    No conditions — matches every new ticket
+                    Sem condições — corresponde a todo novo ticket
                   </p>
                 {/if}
                 {#if rule.strategy === 'by_team' && rule.target_team}
@@ -233,7 +232,7 @@
                   Test
                 </Button>
                 <Button type="button" size="sm" variant="outline" onclick={() => openEdit(rule)}>
-                  Edit
+                  Editar
                 </Button>
                 <form method="POST" action="?/delete" use:enhance>
                   <input type="hidden" name="id" value={rule.id} />
@@ -253,16 +252,14 @@
         class="rounded-lg border border-[var(--border-default)] bg-[var(--surface-default)] p-4"
       >
         <h3 class="mb-2 text-sm font-semibold text-[var(--text-primary)]">
-          Test rule against a ticket
+          Testar regra em um ticket
         </h3>
         <p class="mb-3 text-xs text-[var(--text-secondary)]">
-          Paste a ticket UUID and click Run. The engine evaluates ALL active rules
-          in order; the result tells you which rule (if any) would have
-          assigned this ticket.
+          Cole o UUID de um ticket e clique em Executar. O mecanismo avalia TODAS as regras ativas em ordem; o resultado indica qual regra (se alguma) teria atribuído este ticket.
         </p>
         <div class="flex flex-wrap items-end gap-2">
           <div class="min-w-[280px] flex-1">
-            <Label for="test-case-id">Ticket ID</Label>
+            <Label for="test-case-id">ID do ticket</Label>
             <Input id="test-case-id" bind:value={testTicketId} placeholder="UUID" />
           </div>
           <Button type="button" onclick={runTest} disabled={testRunning} class="gap-1.5">
@@ -270,7 +267,7 @@
             Run
           </Button>
           <Button type="button" variant="ghost" onclick={() => (testRuleId = null)}>
-            Close
+            Fechar
           </Button>
         </div>
         {#if testResult}
@@ -301,7 +298,7 @@
               {/if}
             {:else}
               <p class="text-[var(--text-secondary)]">
-                No rule matched this ticket.
+                Nenhuma regra correspondeu a este ticket.
               </p>
             {/if}
           </div>
@@ -314,10 +311,9 @@
 <Dialog.Root bind:open={dialogOpen}>
   <Dialog.Content class="max-w-2xl">
     <Dialog.Header>
-      <Dialog.Title>{editId ? 'Edit routing rule' : 'New routing rule'}</Dialog.Title>
+      <Dialog.Title>{editId ? 'Editar regra de roteamento' : 'Nova regra de roteamento'}</Dialog.Title>
       <Dialog.Description>
-        Conditions are AND-ed; create multiple rules for OR. Lower priority
-        order runs first.
+        As condições são combinadas com E; crie várias regras para OU. Ordem de prioridade menor executa primeiro.
       </Dialog.Description>
     </Dialog.Header>
 
@@ -334,11 +330,11 @@
 
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <Label for="rule-name">Name</Label>
+          <Label for="rule-name">Nome</Label>
           <Input id="rule-name" name="name" bind:value={dName} required />
         </div>
         <div>
-          <Label for="rule-order">Priority order</Label>
+          <Label for="rule-order">Ordem de prioridade</Label>
           <Input
             id="rule-order"
             type="number"
@@ -350,9 +346,9 @@
       </div>
 
       <div>
-        <Label>Conditions</Label>
+        <Label>Condições</Label>
         <p class="mb-2 text-xs text-[var(--text-secondary)]">
-          All conditions must match (AND). Leave empty to match every new ticket.
+          Todas as condições devem corresponder (E). Deixe vazio para corresponder a todo novo ticket.
         </p>
         <ul class="space-y-2">
           {#each dConditions as cond, idx (idx)}
@@ -392,12 +388,12 @@
         </ul>
         <Button type="button" size="sm" variant="outline" onclick={addCondition} class="mt-2 gap-1">
           <Plus class="h-3 w-3" />
-          Add condition
+          Adicionar condição
         </Button>
       </div>
 
       <div>
-        <Label for="rule-strategy">Strategy</Label>
+        <Label for="rule-strategy">Estratégia</Label>
         <select
           id="rule-strategy"
           bind:value={dStrategy}
@@ -411,14 +407,14 @@
 
       {#if dStrategy === 'by_team'}
         <div>
-          <Label for="rule-team">Target team</Label>
+          <Label for="rule-team">Equipe alvo</Label>
           <select
             id="rule-team"
             bind:value={dTeam}
             class="w-full rounded border border-[var(--border-default)] bg-[var(--surface-default)] px-2 py-2 text-sm"
             required
           >
-            <option value="">Choose team…</option>
+            <option value="">Escolher equipe…</option>
             {#each teams as t (t.id)}
               <option value={t.id}>{t.name}</option>
             {/each}
@@ -426,13 +422,12 @@
         </div>
       {:else}
         <div>
-          <Label>Target assignees</Label>
+          <Label>Responsáveis alvo</Label>
           <p class="mb-2 text-xs text-[var(--text-secondary)]">
             {dStrategy === 'direct'
               ? 'First selected agent is assigned.'
               : dStrategy === 'round_robin'
-                ? 'Agents take turns in order of selection.'
-                : 'Agent with the fewest open tickets is picked.'}
+                ? 'Os agentes se revezam na ordem de seleção.' : 'O agente com menos tickets abertos é escolhido.'}
           </p>
           <ul class="grid grid-cols-1 gap-1 sm:grid-cols-2">
             {#each profiles as p (p.id)}
@@ -459,7 +454,7 @@
             bind:checked={dActive}
             class="h-4 w-4 rounded border-[var(--border-default)]"
           />
-          Active
+          Ativo
         </label>
         <label class="flex items-center gap-2 text-sm">
           <input
@@ -467,7 +462,7 @@
             bind:checked={dStopProcessing}
             class="h-4 w-4 rounded border-[var(--border-default)]"
           />
-          Stop processing if this rule matches
+          Parar o processamento se esta regra corresponder
         </label>
       </div>
 
@@ -481,11 +476,11 @@
 
       <Dialog.Footer>
         <Button type="button" variant="ghost" onclick={() => (dialogOpen = false)}>
-          Cancel
+          Cancelar
         </Button>
         <Button type="submit" class="gap-1.5">
           <Save class="h-4 w-4" />
-          Save
+          Salvar
         </Button>
       </Dialog.Footer>
     </form>

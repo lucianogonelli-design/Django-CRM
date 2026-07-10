@@ -89,10 +89,10 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body?.error || body?.errors || 'Approval request failed');
+        toast.error(body?.error || body?.errors || 'Falha na solicitação de aprovação');
         return;
       }
-      toast.success('Approval requested');
+      toast.success('Aprovação solicitada');
       note = '';
       await load();
       await invalidateAll();
@@ -112,10 +112,10 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body?.error || 'Approve failed');
+        toast.error(body?.error || 'Falha ao aprovar');
         return;
       }
-      toast.success('Approved');
+      toast.success('Aprovado');
       await load();
       await invalidateAll();
     } finally {
@@ -126,7 +126,7 @@
   /** @param {string} id */
   async function reject(id) {
     if (!rejectReason.trim()) {
-      toast.error('Reason is required.');
+      toast.error('O motivo é obrigatório.');
       return;
     }
     pending = true;
@@ -138,10 +138,10 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body?.error || 'Reject failed');
+        toast.error(body?.error || 'Falha ao rejeitar');
         return;
       }
-      toast.success('Rejected');
+      toast.success('Rejeitado');
       rejectReason = '';
       rejectingId = null;
       await load();
@@ -152,7 +152,7 @@
 
   /** @param {string} id */
   async function cancel(id) {
-    if (!window.confirm('Cancel this approval request?')) return;
+    if (!window.confirm('Cancelar esta solicitação de aprovação?')) return;
     pending = true;
     try {
       const res = await fetch(`/api/cases/approvals/${id}/cancel/`, {
@@ -160,10 +160,10 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body?.error || 'Cancel failed');
+        toast.error(body?.error || 'Falha ao cancelar');
         return;
       }
-      toast.success('Cancelled');
+      toast.success('Cancelado');
       await load();
     } finally {
       pending = false;
@@ -192,23 +192,23 @@
 >
   <header class="mb-2 flex items-center gap-2">
     <ShieldCheck class="h-4 w-4 text-[var(--text-secondary)]" />
-    <h3 class="font-medium">Approvals</h3>
+    <h3 class="font-medium">Aprovações</h3>
     {#if loading}
       <Loader2 class="ml-auto h-3.5 w-3.5 animate-spin text-[var(--text-secondary)]" />
     {/if}
   </header>
 
   {#if loading}
-    <p class="text-xs text-[var(--text-secondary)]">Checking…</p>
+    <p class="text-xs text-[var(--text-secondary)]">Verificando…</p>
   {:else if !latest}
     <div class="space-y-2">
       <p class="text-xs text-[var(--text-secondary)]">
-        No approval has been requested for this ticket yet.
+        Nenhuma aprovação foi solicitada para este ticket ainda.
       </p>
       <textarea
         bind:value={note}
         rows="2"
-        placeholder="Optional note for the approver"
+        placeholder="Nota opcional para o aprovador"
         class="w-full rounded border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-xs"
       ></textarea>
       <Button
@@ -218,7 +218,7 @@
         onclick={requestApproval}
       >
         {#if pending}<Loader2 class="mr-1 h-3.5 w-3.5 animate-spin" />{/if}
-        Request approval to close
+        Solicitar aprovação para fechar
       </Button>
     </div>
   {:else}
@@ -235,7 +235,7 @@
       </div>
 
       <p class="text-xs text-[var(--text-secondary)]">
-        Requested by {latest.requested_by?.email || 'unknown'}
+        Solicitado por {latest.requested_by?.email || 'desconhecido'}
         {#if latest.note}
           — <span class="italic">"{latest.note}"</span>
         {/if}
@@ -243,7 +243,7 @@
 
       {#if latest.state === 'rejected' && latest.reason}
         <p class="rounded bg-red-50 p-2 text-xs text-red-900 dark:bg-red-900/30 dark:text-red-200">
-          <strong>Rejected:</strong> {latest.reason}
+          <strong>Rejeitado:</strong> {latest.reason}
         </p>
       {/if}
 
@@ -274,7 +274,7 @@
               onclick={() => cancel(latest.id)}
             >
               <Ban class="mr-1 h-3.5 w-3.5" />
-              Cancel my request
+              Cancelar minha solicitação
             </Button>
           {:else if isAdmin}
             <Button
@@ -284,7 +284,7 @@
               onclick={() => cancel(latest.id)}
             >
               <Ban class="mr-1 h-3.5 w-3.5" />
-              Cancel (admin)
+              Cancelar (admin)
             </Button>
           {/if}
         </div>
@@ -293,7 +293,7 @@
           <textarea
             bind:value={rejectReason}
             rows="2"
-            placeholder="Reason for rejection (required)"
+            placeholder="Motivo da rejeição (obrigatório)"
             class="w-full rounded border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-xs"
           ></textarea>
           <Button
@@ -310,12 +310,12 @@
       {#if canRerequest}
         <div class="mt-2 space-y-2 border-t border-[var(--border-default)] pt-2">
           <p class="text-xs text-[var(--text-secondary)]">
-            Send a new approval request for this ticket.
+            Enviar uma nova solicitação de aprovação para este ticket.
           </p>
           <textarea
             bind:value={note}
             rows="2"
-            placeholder="Optional note for the approver"
+            placeholder="Nota opcional para o aprovador"
             class="w-full rounded border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-xs"
           ></textarea>
           <Button
