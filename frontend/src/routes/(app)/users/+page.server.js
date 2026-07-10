@@ -175,7 +175,7 @@ export const actions = {
       const role = formData.get('role')?.toString();
 
       if (!email || !role) {
-        return fail(400, { error: 'Email and role are required' });
+        return fail(400, { error: 'E-mail e papel são obrigatórios' });
       }
 
       // Create user via Django API
@@ -199,10 +199,10 @@ export const actions = {
         err.message.includes('already exists') ||
         err.message.includes('already in organization')
       ) {
-        return fail(400, { error: 'User already in organization' });
+        return fail(400, { error: 'O usuário já está na organização' });
       }
       if (err.message.includes('not found')) {
-        return fail(404, { error: 'No user found with that email' });
+        return fail(404, { error: 'Nenhum usuário encontrado com esse e-mail' });
       }
       return fail(500, { error: err.message || 'Failed to add user' });
     }
@@ -221,12 +221,12 @@ export const actions = {
       const role = formData.get('role')?.toString();
 
       if (!user_id || !role) {
-        return fail(400, { error: 'User and role are required' });
+        return fail(400, { error: 'Usuário e papel são obrigatórios' });
       }
 
       // Don't allow editing own role
       if (user_id === user.id) {
-        return fail(400, { error: 'You cannot change your own role' });
+        return fail(400, { error: 'Você não pode alterar seu próprio papel' });
       }
 
       // Update user role via Django API
@@ -244,7 +244,7 @@ export const actions = {
     } catch (err) {
       console.error('Error editing role:', err);
       if (err.message.includes('at least one admin')) {
-        return fail(400, { error: 'Organization must have at least one admin' });
+        return fail(400, { error: 'A organização deve ter pelo menos um administrador' });
       }
       return fail(500, { error: err.message || 'Failed to edit role' });
     }
@@ -262,12 +262,12 @@ export const actions = {
       const user_id = formData.get('user_id')?.toString();
 
       if (!user_id) {
-        return fail(400, { error: 'User is required' });
+        return fail(400, { error: 'O usuário é obrigatório' });
       }
 
       // Don't allow removing self
       if (user_id === user.id) {
-        return fail(400, { error: 'You cannot remove yourself' });
+        return fail(400, { error: 'Você não pode remover a si mesmo' });
       }
 
       // Remove user via Django API (soft delete - set is_active=False)
@@ -285,7 +285,7 @@ export const actions = {
     } catch (err) {
       console.error('Error removing user:', err);
       if (err.message.includes('at least one admin')) {
-        return fail(400, { error: 'Organization must have at least one admin' });
+        return fail(400, { error: 'A organização deve ter pelo menos um administrador' });
       }
       return fail(500, { error: err.message || 'Failed to remove user' });
     }
@@ -302,7 +302,7 @@ export const actions = {
       const user_id = formData.get('user_id')?.toString();
 
       if (!user_id) {
-        return fail(400, { error: 'User is required' });
+        return fail(400, { error: 'O usuário é obrigatório' });
       }
 
       // Activate user via Django API (set is_active=True)
@@ -335,7 +335,7 @@ export const actions = {
       const users = formData.getAll('users').map((u) => u.toString());
 
       if (!name) {
-        return fail(400, { error: 'Team name is required' });
+        return fail(400, { error: 'O nome da equipe é obrigatório' });
       }
 
       // Create team via Django API
@@ -357,7 +357,7 @@ export const actions = {
     } catch (err) {
       console.error('Error creating team:', err);
       if (err.message.includes('already exists')) {
-        return fail(400, { error: 'A team with this name already exists' });
+        return fail(400, { error: 'Já existe uma equipe com este nome' });
       }
       return fail(500, { error: err.message || 'Failed to create team' });
     }
@@ -377,11 +377,11 @@ export const actions = {
       const users = formData.getAll('users').map((u) => u.toString());
 
       if (!teamId) {
-        return fail(400, { error: 'Team ID is required' });
+        return fail(400, { error: 'O ID da equipe é obrigatório' });
       }
 
       if (!name) {
-        return fail(400, { error: 'Team name is required' });
+        return fail(400, { error: 'O nome da equipe é obrigatório' });
       }
 
       // Update team via Django API
@@ -402,7 +402,7 @@ export const actions = {
     } catch (err) {
       console.error('Error updating team:', err);
       if (err.message.includes('already exists')) {
-        return fail(400, { error: 'A team with this name already exists' });
+        return fail(400, { error: 'Já existe uma equipe com este nome' });
       }
       return fail(500, { error: err.message || 'Failed to update team' });
     }
@@ -419,7 +419,7 @@ export const actions = {
       const teamId = formData.get('team_id')?.toString();
 
       if (!teamId) {
-        return fail(400, { error: 'Team ID is required' });
+        return fail(400, { error: 'O ID da equipe é obrigatório' });
       }
 
       // Delete team via Django API

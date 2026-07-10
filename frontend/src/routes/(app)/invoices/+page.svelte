@@ -21,42 +21,42 @@
   const INVOICE_STATUSES = [
     {
       value: 'Draft',
-      label: 'Draft',
+      label: 'Rascunho',
       color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]'
     },
     {
       value: 'Sent',
-      label: 'Sent',
+      label: 'Enviado',
       color:
         'bg-[var(--stage-contacted-bg)] text-[var(--stage-contacted)] dark:bg-[var(--stage-contacted)]/15'
     },
     {
       value: 'Viewed',
-      label: 'Viewed',
+      label: 'Visualizado',
       color:
         'bg-[var(--stage-qualified-bg)] text-[var(--stage-qualified)] dark:bg-[var(--stage-qualified)]/15'
     },
     {
       value: 'Partially_Paid',
-      label: 'Partially Paid',
+      label: 'Parcialmente pago',
       color:
         'bg-[var(--stage-negotiation-bg)] text-[var(--stage-negotiation)] dark:bg-[var(--stage-negotiation)]/15'
     },
     {
       value: 'Paid',
-      label: 'Paid',
+      label: 'Pago',
       color:
         'bg-[var(--color-success-light)] text-[var(--color-success-default)] dark:bg-[var(--color-success-default)]/15'
     },
     {
       value: 'Overdue',
-      label: 'Overdue',
+      label: 'Vencido',
       color:
         'bg-[var(--color-negative-light)] text-[var(--color-negative-default)] dark:bg-[var(--color-negative-default)]/15'
     },
     {
       value: 'Cancelled',
-      label: 'Cancelled',
+      label: 'Cancelado',
       color: 'bg-[var(--surface-sunken)] text-[var(--text-tertiary)]'
     }
   ];
@@ -70,7 +70,7 @@
   const columns = [
     {
       key: 'invoiceNumber',
-      label: 'Invoice #',
+      label: 'Fatura nº',
       type: 'text',
       width: 'w-28',
       editable: false,
@@ -78,7 +78,7 @@
     },
     {
       key: 'clientName',
-      label: 'Client',
+      label: 'Cliente',
       type: 'text',
       width: 'w-40',
       editable: false,
@@ -86,7 +86,7 @@
     },
     {
       key: 'account',
-      label: 'Account',
+      label: 'Conta',
       type: 'relation',
       width: 'w-36',
       relationIcon: 'building',
@@ -104,7 +104,7 @@
     },
     {
       key: 'issueDate',
-      label: 'Issue Date',
+      label: 'Data de emissão',
       type: 'date',
       width: 'w-28',
       canHide: true,
@@ -112,7 +112,7 @@
     },
     {
       key: 'dueDate',
-      label: 'Due Date',
+      label: 'Data de vencimento',
       type: 'date',
       width: 'w-28',
       canHide: true,
@@ -127,7 +127,7 @@
     },
     {
       key: 'amountDue',
-      label: 'Amount Due',
+      label: 'Valor devido',
       type: 'number',
       width: 'w-28',
       canHide: true
@@ -146,11 +146,11 @@
 
   // Status chip filter definitions
   const STATUS_CHIPS = [
-    { key: 'ALL', label: 'All' },
-    { key: 'OPEN', label: 'Open', statuses: ['Draft', 'Sent', 'Viewed'] },
-    { key: 'PAID', label: 'Paid', statuses: ['Paid', 'Partially_Paid'] },
-    { key: 'OVERDUE', label: 'Overdue', statuses: ['Overdue'] },
-    { key: 'CANCELLED', label: 'Cancelled', statuses: ['Cancelled'] }
+    { key: 'ALL', label: 'Todos' },
+    { key: 'OPEN', label: 'Aberto', statuses: ['Draft', 'Sent', 'Viewed'] },
+    { key: 'PAID', label: 'Pago', statuses: ['Paid', 'Partially_Paid'] },
+    { key: 'OVERDUE', label: 'Vencido', statuses: ['Overdue'] },
+    { key: 'CANCELLED', label: 'Cancelado', statuses: ['Cancelled'] }
   ];
 
   // State
@@ -299,13 +299,13 @@
 </script>
 
 <svelte:head>
-  <title>Invoices | BottleCRM</title>
+  <title>Faturas | BottleCRM</title>
 </svelte:head>
 
 <!-- Page Content -->
 <div class="flex flex-col">
   <!-- Header -->
-  <PageHeader title="Invoices" subtitle="{invoices.length} of {pagination.total} invoices">
+  <PageHeader title="Faturas" subtitle="{invoices.length} of {pagination.total} invoices">
     {#snippet actions()}
       <div class="flex items-center gap-2">
         <!-- Status Filter Chips -->
@@ -363,18 +363,18 @@
           class="gap-2"
         >
           <Clock class="size-4" />
-          From time entries
+          A partir de registros de horas
         </Button>
 
         <!-- New Invoice -->
         <Button onclick={createNewInvoice} class="gap-2">
           <Plus class="size-4" />
-          New Invoice
+          Nova fatura
         </Button>
       </div>
     {/snippet}
     {#snippet tabs()}
-      <ViewTabs views={[{ id: 'all', label: 'All', count: pagination.total }]} active="all" />
+      <ViewTabs views={[{ id: 'all', label: 'Todos', count: pagination.total }]} active="all" />
     {/snippet}
   </PageHeader>
 
@@ -384,7 +384,7 @@
   <FilterStrip>
     <SearchInput
       value={filters.search}
-      placeholder="Search invoices..."
+      placeholder="Buscar faturas..."
       onchange={(value) => updateFilters({ ...filters, search: value })}
     />
 
@@ -396,7 +396,7 @@
     />
 
     <DateRangeFilter
-      label="Issue Date"
+      label="Data de emissão"
       startDate={filters.issue_date_gte}
       endDate={filters.issue_date_lte}
       onchange={(start, end) =>
@@ -404,14 +404,14 @@
     />
 
     <DateRangeFilter
-      label="Due Date"
+      label="Data de vencimento"
       startDate={filters.due_date_gte}
       endDate={filters.due_date_lte}
       onchange={(start, end) =>
         updateFilters({ ...filters, due_date_gte: start, due_date_lte: end })}
     />
     {#if activeFiltersCount > 0}
-      <FilterPill label="Clear all" dashed onclick={clearFilters} />
+      <FilterPill label="Limpar tudo" dashed onclick={clearFilters} />
     {/if}
     {#snippet meta()}
       <span>{invoices.length} of {pagination.total} invoices</span>
@@ -427,13 +427,13 @@
         >
           <span class="text-4xl">📄</span>
         </div>
-        <h3 class="text-lg font-medium text-[var(--text-primary)]">No invoices yet</h3>
+        <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhuma fatura ainda</h3>
         <p class="mb-4 text-sm text-[var(--text-secondary)]">
-          Create your first invoice to get started
+          Crie sua primeira fatura para começar
         </p>
         <Button onclick={createNewInvoice} class="gap-2">
           <Plus class="size-4" />
-          Create Invoice
+          Criar fatura
         </Button>
       </div>
     {/snippet}

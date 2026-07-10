@@ -18,7 +18,7 @@
       ? 'bg-[var(--color-primary-default)] text-white'
       : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
   >
-    All
+    Todos
     <span
       class="rounded-full px-1.5 py-0.5 text-xs {value === 'ALL'
         ? 'bg-[var(--color-primary-dark)] text-white/90'
@@ -35,7 +35,7 @@
       ? 'bg-[var(--stage-qualified)] text-white'
       : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
   >
-    Open
+    Aberto
     <span
       class="rounded-full px-1.5 py-0.5 text-xs {value === 'open'
         ? 'bg-black/20 text-white/90'
@@ -52,7 +52,7 @@
       ? 'bg-[var(--text-secondary)] text-white'
       : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
   >
-    Closed
+    Fechado
     <span
       class="rounded-full px-1.5 py-0.5 text-xs {value === 'closed'
         ? 'bg-[var(--text-tertiary)] text-white/90'

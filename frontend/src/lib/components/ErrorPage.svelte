@@ -17,30 +17,30 @@
   let showLinks = $derived(showQuickLinks ?? isNotFound);
 
   let title = $derived.by(() => {
-    if (isNotFound) return 'Page not found';
+    if (isNotFound) return 'Página não encontrada';
     if (status === 403) return "You don't have access to this page";
-    if (status === 401) return 'Please sign in to continue';
-    if (status >= 500) return 'Something went wrong';
-    return 'Unable to open this page';
+    if (status === 401) return 'Faça login para continuar';
+    if (status >= 500) return 'Algo deu errado';
+    return 'Não foi possível abrir esta página';
   });
 
   let description = $derived.by(() => {
     if (message) return message;
     if (isNotFound)
-      return "The page you're looking for doesn't exist or may have been moved.";
-    if (status === 403) return 'Your account does not have permission to view this resource.';
-    if (status === 401) return 'Your session may have expired. Sign in again to continue.';
+      return "A página que você procura não existe ou pode ter sido movida.";
+    if (status === 403) return 'Sua conta não tem permissão para ver este recurso.';
+    if (status === 401) return 'Sua sessão pode ter expirado. Entre novamente para continuar.';
     if (status >= 500)
-      return "An unexpected error occurred on our end. We've been notified — please try again in a moment.";
-    return 'Please check the URL or try going back to where you came from.';
+      return "Ocorreu um erro inesperado do nosso lado. Já fomos notificados — tente novamente em instantes.";
+    return 'Verifique a URL ou tente voltar para a página anterior.';
   });
 
   const quickLinks = [
-    { href: '/', label: 'Dashboard', icon: BarChart3 },
+    { href: '/', label: 'Painel', icon: BarChart3 },
     { href: '/leads', label: 'Leads', icon: Users },
-    { href: '/contacts', label: 'Contacts', icon: Users },
+    { href: '/contacts', label: 'Contatos', icon: Users },
     { href: '/tickets', label: 'Tickets', icon: Ticket },
-    { href: '/tasks', label: 'Tasks', icon: FileText }
+    { href: '/tasks', label: 'Tarefas', icon: FileText }
   ];
 
   function goBack() {
@@ -79,11 +79,11 @@
     <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
       <Button onclick={() => goto('/')} class="gap-2">
         <Home class="h-4 w-4" />
-        Go to dashboard
+        Ir para o painel
       </Button>
       <Button variant="outline" onclick={goBack} class="gap-2">
         <ArrowLeft class="h-4 w-4" />
-        Go back
+        Voltar
       </Button>
     </div>
 
@@ -93,7 +93,7 @@
         <div class="mb-4 flex items-center justify-center gap-2">
           <Compass class="text-muted-foreground h-4 w-4" />
           <span class="text-muted-foreground text-xs font-medium tracking-wide uppercase">
-            Try one of these
+            Tente uma destas opções
           </span>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-2">

@@ -41,10 +41,10 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body?.error || 'Approve failed');
+        toast.error(body?.error || 'Falha ao aprovar');
         return;
       }
-      toast.success('Approved');
+      toast.success('Aprovado');
       await invalidateAll();
     } finally {
       pending = false;
@@ -54,7 +54,7 @@
   /** @param {string} id */
   async function reject(id) {
     if (!rejectReason.trim()) {
-      toast.error('Reason is required.');
+      toast.error('O motivo é obrigatório.');
       return;
     }
     pending = true;
@@ -66,10 +66,10 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body?.error || 'Reject failed');
+        toast.error(body?.error || 'Falha ao rejeitar');
         return;
       }
-      toast.success('Rejected');
+      toast.success('Rejeitado');
       rejectingId = null;
       rejectReason = '';
       await invalidateAll();
@@ -80,7 +80,7 @@
 
   /** @param {string} id */
   async function cancel(id) {
-    if (!window.confirm('Cancel this request?')) return;
+    if (!window.confirm('Cancelar esta solicitação?')) return;
     pending = true;
     try {
       const res = await fetch(`/api/cases/approvals/${id}/cancel/`, {
@@ -88,10 +88,10 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body?.error || 'Cancel failed');
+        toast.error(body?.error || 'Falha ao cancelar');
         return;
       }
-      toast.success('Cancelled');
+      toast.success('Cancelado');
       await invalidateAll();
     } finally {
       pending = false;
@@ -111,10 +111,10 @@
 </script>
 
 <svelte:head>
-  <title>Approvals - BottleCRM</title>
+  <title>Aprovações - BottleCRM</title>
 </svelte:head>
 
-<PageHeader title="Approvals">
+<PageHeader title="Aprovações">
   {#snippet titleIcon()}
     <ShieldCheck class="size-4" />
   {/snippet}
@@ -139,7 +139,7 @@
           ? 'bg-[var(--surface-muted)] font-medium'
           : 'text-[var(--text-secondary)] hover:bg-[var(--surface-muted)]'}"
       >
-        All
+        Todos
       </button>
     </div>
 
@@ -148,11 +148,11 @@
       onchange={(e) => setState(/** @type {HTMLSelectElement} */ (e.currentTarget).value)}
       class="rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-2 py-1 text-xs"
     >
-      <option value="pending">Pending</option>
-      <option value="approved">Approved</option>
-      <option value="rejected">Rejected</option>
-      <option value="cancelled">Cancelled</option>
-      <option value="all">All states</option>
+      <option value="pending">Pendente</option>
+      <option value="approved">Aprovado</option>
+      <option value="rejected">Rejeitado</option>
+      <option value="cancelled">Cancelado</option>
+      <option value="all">Todos os estados</option>
     </select>
 
     {#if pending}
@@ -166,7 +166,7 @@
     </p>
   {:else if approvals.length === 0}
     <p class="rounded-md border border-[var(--border-default)] bg-[var(--surface-muted)] p-4 text-center text-sm text-[var(--text-secondary)]">
-      No approvals match this filter.
+      Nenhuma aprovação corresponde a este filtro.
     </p>
   {:else}
     <ul class="flex flex-col gap-2">
@@ -192,7 +192,7 @@
           </div>
 
           <p class="mt-1 text-xs text-[var(--text-secondary)]">
-            Requested by {a.requested_by?.email || 'unknown'} on
+            Solicitado por {a.requested_by?.email || 'desconhecido'} em
             {new Date(a.created_at).toLocaleDateString()}
             {#if a.note}
               — <span class="italic">"{a.note}"</span>
@@ -201,7 +201,7 @@
 
           {#if a.state === 'rejected' && a.reason}
             <p class="mt-1 rounded bg-red-50 p-2 text-xs text-red-900 dark:bg-red-900/30 dark:text-red-200">
-              <strong>Rejected:</strong> {a.reason}
+              <strong>Rejeitado:</strong> {a.reason}
             </p>
           {/if}
 
@@ -225,7 +225,7 @@
                   disabled={pending}
                   onclick={() => cancel(a.id)}
                 >
-                  <Ban class="mr-1 h-3.5 w-3.5" /> Cancel
+                  <Ban class="mr-1 h-3.5 w-3.5" /> Cancelar
                 </Button>
               {/if}
             </div>
@@ -234,7 +234,7 @@
               <textarea
                 bind:value={rejectReason}
                 rows="2"
-                placeholder="Reason (required)"
+                placeholder="Motivo (obrigatório)"
                 class="mt-2 w-full rounded border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-xs"
               ></textarea>
               <Button

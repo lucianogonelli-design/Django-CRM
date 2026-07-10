@@ -27,19 +27,19 @@
   });
 
   const STATUS_OPTIONS = [
-    { value: 'New', label: 'New' },
-    { value: 'Assigned', label: 'Assigned' },
-    { value: 'Pending', label: 'Pending' }
+    { value: 'New', label: 'Novo' },
+    { value: 'Assigned', label: 'Atribuído' },
+    { value: 'Pending', label: 'Pendente' }
   ];
 </script>
 
 <svelte:head>
-  <title>Reopen Policy - Settings - BottleCRM</title>
+  <title>Política de reabertura - Configurações - BottleCRM</title>
 </svelte:head>
 
 <PageHeader
-  title="Ticket Reopen Policy"
-  subtitle="Auto-reopen closed tickets when the customer replies"
+  title="Política de reabertura de tickets"
+  subtitle="Reabrir automaticamente tickets fechados quando o cliente responder"
 >
   {#snippet actions()}
     <Button type="submit" form="reopen-policy-form" disabled={saving} class="gap-2">
@@ -48,7 +48,7 @@
         Saving…
       {:else}
         <Check class="h-4 w-4" />
-        Save changes
+        Salvar alterações
       {/if}
     </Button>
   {/snippet}
@@ -65,10 +65,10 @@
         await update();
         saving = false;
         if (result.type === 'success') {
-          toast.success('Reopen policy saved');
+          toast.success('Política de reabertura salva');
           await invalidateAll();
         } else if (result.type === 'failure') {
-          toast.error(form?.error || 'Failed to save policy');
+          toast.error(form?.error || 'Falha ao salvar política');
         }
       };
     }}
@@ -85,12 +85,10 @@
         </div>
         <div>
           <h2 class="text-base font-medium text-[var(--text-primary)]">
-            Auto-reopen on customer reply
+            Reabrir automaticamente quando o cliente responder
           </h2>
           <p class="text-sm text-[var(--text-secondary)]">
-            When enabled, a closed ticket is automatically reopened if the customer
-            posts a comment within the configured window. Agent comments and internal
-            notes never trigger a reopen.
+            Quando habilitado, um ticket fechado é reaberto automaticamente se o cliente comentar dentro da janela configurada. Comentários de agentes e notas internas nunca disparam reabertura.
           </p>
         </div>
       </header>
@@ -125,15 +123,14 @@
           class="w-32"
         />
         <p class="text-xs text-[var(--text-secondary)]">
-          Replies more than this many days after the ticket was closed will not
-          reopen it. Allowed range: 1–365.
+          Respostas após esta quantidade de dias do fechamento do ticket não o reabrirão. Intervalo permitido: 1–365.
         </p>
       </div>
 
       <!-- Reopen-to status -->
       <div class="space-y-2">
         <Label for="reopen_to_status" class="text-sm">
-          Reopen to status
+          Reabrir para o status
         </Label>
         <select
           id="reopen_to_status"
@@ -147,8 +144,7 @@
           {/each}
         </select>
         <p class="text-xs text-[var(--text-secondary)]">
-          The status the ticket flips to when reopened. Terminal statuses (Closed,
-          Rejected, Duplicate) are not allowed.
+          O status para o qual o ticket muda ao ser reaberto. Status terminais (Fechado, Rejeitado, Duplicado) não são permitidos.
         </p>
       </div>
 
@@ -162,7 +158,7 @@
           class="h-4 w-4 rounded border-[var(--border-default)] text-[var(--color-primary-default)] focus:ring-2 focus:ring-[var(--color-primary-default)] disabled:opacity-50"
         />
         <Label for="notify_assigned" class="cursor-pointer text-sm">
-          Notify previously assigned agents on reopen
+          Notificar os agentes anteriormente atribuídos na reabertura
         </Label>
       </div>
       <input

@@ -22,12 +22,12 @@
 </script>
 
 <svelte:head>
-  <title>Support - BottleCRM</title>
+  <title>Suporte - BottleCRM</title>
 </svelte:head>
 
 <PageHeader
-  title="Help & Support"
-  subtitle="Join thousands of businesses using BottleCRM to manage customer relationships without the enterprise price tag."
+  title="Ajuda e suporte"
+  subtitle="Junte-se a milhares de empresas que usam o BottleCRM para gerenciar relacionamentos com clientes sem o preço de soluções corporativas."
   size="display"
 />
 
@@ -39,12 +39,10 @@
         <Heart class="h-7 w-7" />
       </div>
       <div class="mission-content">
-        <h2>Our Mission</h2>
+        <h2>Nossa missão</h2>
         <p>
-          BottleCRM addresses the high subscription costs of commercial CRM alternatives by
-          providing a
-          <strong>completely free, open-source, and highly customizable</strong> solution. Clone it, self-host
-          it, and make it yours — forever free.
+          O BottleCRM resolve os altos custos de assinatura das alternativas comerciais de CRM oferecendo uma
+          <strong>totalmente gratuito, de código aberto e altamente personalizável</strong> solução. Clone, hospede você mesmo e faça dela a sua — gratuita para sempre.
         </p>
       </div>
       <div class="mission-pattern"></div>
@@ -58,21 +56,20 @@
           <div class="icon-box icon-github">
             <Github class="h-6 w-6" />
           </div>
-          <div class="card-badge">Community</div>
+          <div class="card-badge">Comunidade</div>
         </div>
-        <h3>Join the Community</h3>
+        <h3>Participe da comunidade</h3>
         <p>
-          Collaborate with developers worldwide. Get free support, share ideas, and help shape the
-          future of open-source CRM.
+          Colabore com desenvolvedores do mundo todo. Obtenha suporte gratuito, compartilhe ideias e ajude a moldar o futuro do CRM de código aberto.
         </p>
         <div class="card-stats">
           <div class="stat">
             <Code2 class="h-4 w-4" />
-            <span>Open Source</span>
+            <span>Código aberto</span>
           </div>
           <div class="stat">
             <Users class="h-4 w-4" />
-            <span>Active Community</span>
+            <span>Comunidade ativa</span>
           </div>
         </div>
         <Button
@@ -92,9 +89,9 @@
             <Zap class="h-5 w-5" />
           </div>
         </div>
-        <h3>Professional Support</h3>
+        <h3>Suporte profissional</h3>
         <p>
-          Priority support, hosting assistance, and custom development services from the core team.
+          Suporte prioritário, ajuda com hospedagem e serviços de desenvolvimento personalizado da equipe principal.
         </p>
         <Button
           variant="outline"
@@ -113,8 +110,8 @@
             <Lightbulb class="h-5 w-5" />
           </div>
         </div>
-        <h3>Feature Requests</h3>
-        <p>Have an idea? Share your requests and help shape the future of BottleCRM.</p>
+        <h3>Sugestões de recursos</h3>
+        <p>Tem uma ideia? Compartilhe suas sugestões e ajude a moldar o futuro do BottleCRM.</p>
         <Button
           variant="outline"
           class="card-action-outline"
@@ -137,8 +134,8 @@
             <Bug class="h-5 w-5" />
           </div>
         </div>
-        <h3>Bug Reports</h3>
-        <p>Found an issue? Your feedback helps make the platform more stable for everyone.</p>
+        <h3>Relatos de bugs</h3>
+        <p>Encontrou um problema? Seu feedback ajuda a tornar a plataforma mais estável para todos.</p>
         <Button
           variant="outline"
           class="card-action-outline"
@@ -161,12 +158,11 @@
           <div class="icon-box icon-security">
             <Shield class="h-5 w-5" />
           </div>
-          <div class="card-badge badge-security">Critical</div>
+          <div class="card-badge badge-security">Crítico</div>
         </div>
-        <h3>Security Issues</h3>
+        <h3>Problemas de segurança</h3>
         <p>
-          <strong>Security is our priority.</strong> Report vulnerabilities privately. Never create public
-          issues for security concerns.
+          <strong>Segurança é nossa prioridade.</strong> Relate vulnerabilidades em privado. Nunca crie issues públicas para questões de segurança.
         </p>
         <Button
           variant="destructive"
@@ -188,10 +184,9 @@
           <Wrench class="h-8 w-8" />
         </div>
         <div class="banner-text">
-          <h3>Need Custom CRM Development?</h3>
+          <h3>Precisa de desenvolvimento de CRM personalizado?</h3>
           <p>
-            Tailored solutions including hosting, custom features, integrations, and ongoing support
-            for your specific business needs.
+            Soluções sob medida incluindo hospedagem, recursos personalizados, integrações e suporte contínuo para as necessidades do seu negócio.
           </p>
         </div>
         <Button
@@ -202,7 +197,7 @@
               'mailto:ashwin@micropyramid.com?subject=Custom%20CRM%20Development%20Inquiry')}
         >
           <MessageSquareHeart class="h-4 w-4" />
-          Get Custom Quote
+          Solicitar orçamento personalizado
           <ArrowRight class="h-4 w-4" />
         </Button>
       </div>

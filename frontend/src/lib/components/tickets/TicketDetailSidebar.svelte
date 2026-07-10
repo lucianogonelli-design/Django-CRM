@@ -28,24 +28,24 @@
 
 <aside class="space-y-4">
   <section class="rounded-lg border border-[var(--border-default)] bg-[var(--surface-default)] p-4">
-    <h3 class="mb-3 text-sm font-medium text-[var(--text-secondary)]">Properties</h3>
+    <h3 class="mb-3 text-sm font-medium text-[var(--text-secondary)]">Propriedades</h3>
     <dl class="space-y-2 text-sm">
       <div class="flex justify-between gap-2">
-        <dt class="text-[var(--text-secondary)]">Account</dt>
+        <dt class="text-[var(--text-secondary)]">Conta</dt>
         <dd class="text-right text-[var(--text-primary)]">{ticketItem.account?.name || '—'}</dd>
       </div>
       <div class="flex justify-between gap-2">
-        <dt class="text-[var(--text-secondary)]">Assigned to</dt>
+        <dt class="text-[var(--text-secondary)]">Atribuído a</dt>
         <dd class="text-right text-[var(--text-primary)]">
-          {ticketItem.assignedTo.map((a) => a.name).join(', ') || 'Unassigned'}
+          {ticketItem.assignedTo.map((a) => a.name).join(', ') || 'Não atribuído'}
         </dd>
       </div>
       <div class="flex justify-between gap-2">
-        <dt class="text-[var(--text-secondary)]">Created</dt>
+        <dt class="text-[var(--text-secondary)]">Criado</dt>
         <dd class="text-right text-[var(--text-primary)]">{fmt(ticketItem.createdAt)}</dd>
       </div>
       <div class="flex justify-between gap-2">
-        <dt class="text-[var(--text-secondary)]">Closed on</dt>
+        <dt class="text-[var(--text-secondary)]">Fechado em</dt>
         <dd class="text-right text-[var(--text-primary)]">{fmt(ticketItem.closedOn)}</dd>
       </div>
     </dl>
@@ -68,7 +68,7 @@
       <dl class="space-y-2 text-sm">
         {#if showFirstResponse}
           <div class="flex justify-between gap-2">
-            <dt class="text-[var(--text-secondary)]">First response by</dt>
+            <dt class="text-[var(--text-secondary)]">Primeira resposta até</dt>
             <dd
               class="text-right {sla.firstResponseBreached
                 ? 'text-[var(--color-danger-default)]'
@@ -88,7 +88,7 @@
         {/if}
         {#if showResolution}
           <div class="flex justify-between gap-2">
-            <dt class="text-[var(--text-secondary)]">Resolve by</dt>
+            <dt class="text-[var(--text-secondary)]">Resolver até</dt>
             <dd
               class="text-right {sla.resolutionBreached
                 ? 'text-[var(--color-danger-default)]'
@@ -108,7 +108,7 @@
         {/if}
         {#if isPending}
           <p class="pt-1 text-xs italic text-[var(--text-secondary)]">
-            Paused — counter resumes when status leaves Pending.
+            Pausado — o contador retoma quando o status sair de Pendente.
           </p>
         {/if}
       </dl>

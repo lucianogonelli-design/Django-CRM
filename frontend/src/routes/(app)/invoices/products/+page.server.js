@@ -13,7 +13,7 @@ export async function load({ url, locals, cookies }) {
   const org = locals.org;
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   // Parse filter params from URL
@@ -134,7 +134,7 @@ export const actions = {
       const productId = form.get('productId')?.toString();
 
       if (!productId) {
-        return fail(400, { error: 'Product ID is required' });
+        return fail(400, { error: 'O ID do produto é obrigatório' });
       }
 
       const productData = {
@@ -169,7 +169,7 @@ export const actions = {
       const productId = form.get('productId')?.toString();
 
       if (!productId) {
-        return fail(400, { error: 'Product ID is required' });
+        return fail(400, { error: 'O ID do produto é obrigatório' });
       }
 
       await apiRequest(

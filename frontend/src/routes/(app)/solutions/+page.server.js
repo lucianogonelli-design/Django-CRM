@@ -5,7 +5,7 @@ const PAGE_SIZE = 20;
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ url, cookies, locals }) {
-  if (!locals.org) throw error(401, 'Organization context required');
+  if (!locals.org) throw error(401, 'Contexto da organização é obrigatório');
 
   const statusFilter = url.searchParams.get('status') || '';
   const publishedFilter = url.searchParams.get('published') || '';

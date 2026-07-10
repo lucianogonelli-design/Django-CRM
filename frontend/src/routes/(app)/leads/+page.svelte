@@ -72,7 +72,7 @@
   const columns = [
     {
       key: 'title',
-      label: 'Title',
+      label: 'Título',
       type: 'text',
       width: 'w-[200px]',
       canHide: false,
@@ -81,7 +81,7 @@
     },
     {
       key: 'name',
-      label: 'Name',
+      label: 'Nome',
       type: 'text',
       width: 'w-[180px]',
       editable: false,
@@ -91,7 +91,7 @@
     },
     {
       key: 'company',
-      label: 'Company',
+      label: 'Empresa',
       type: 'relation',
       width: 'w-40',
       relationIcon: 'building',
@@ -100,7 +100,7 @@
     },
     {
       key: 'email',
-      label: 'Email',
+      label: 'E-mail',
       type: 'email',
       width: 'w-52',
       editable: false,
@@ -115,14 +115,14 @@
     },
     {
       key: 'rating',
-      label: 'Rating',
+      label: 'Classificação',
       type: 'select',
       width: 'w-28',
       options: leadRatingOptions
     },
     {
       key: 'createdAt',
-      label: 'Created',
+      label: 'Criado',
       type: 'date',
       width: 'w-36',
       editable: false
@@ -130,7 +130,7 @@
     // Hidden by default
     {
       key: 'phone',
-      label: 'Phone',
+      label: 'Telefone',
       type: 'text',
       width: 'w-36',
       canHide: true,
@@ -139,7 +139,7 @@
     },
     {
       key: 'jobTitle',
-      label: 'Job Title',
+      label: 'Cargo',
       type: 'text',
       width: 'w-36',
       canHide: true,
@@ -148,14 +148,14 @@
     },
     {
       key: 'leadSource',
-      label: 'Source',
+      label: 'Origem',
       type: 'select',
       width: 'w-28',
       canHide: true
     },
     {
       key: 'industry',
-      label: 'Industry',
+      label: 'Setor',
       type: 'select',
       width: 'w-32',
       canHide: true,
@@ -166,7 +166,7 @@
     },
     {
       key: 'owner',
-      label: 'Assigned',
+      label: 'Atribuído',
       type: 'relation',
       width: 'w-36',
       canHide: true,
@@ -192,43 +192,43 @@
   const sourceOptions = [
     {
       value: 'call',
-      label: 'Call',
+      label: 'Ligação',
       color:
         'bg-[var(--activity-call)]/10 text-[var(--activity-call)] dark:bg-[var(--activity-call)]/15'
     },
     {
       value: 'email',
-      label: 'Email',
+      label: 'E-mail',
       color:
         'bg-[var(--activity-email)]/10 text-[var(--activity-email)] dark:bg-[var(--activity-email)]/15'
     },
     {
       value: 'existing customer',
-      label: 'Existing Customer',
+      label: 'Cliente existente',
       color:
         'bg-[var(--color-success-light)] text-[var(--color-success-default)] dark:bg-[var(--color-success-default)]/15'
     },
     {
       value: 'partner',
-      label: 'Partner',
+      label: 'Parceiro',
       color:
         'bg-[var(--color-primary-light)] text-[var(--color-primary-default)] dark:bg-[var(--color-primary-default)]/15'
     },
     {
       value: 'public relations',
-      label: 'Public Relations',
+      label: 'Relações públicas',
       color:
         'bg-[var(--activity-meeting)]/10 text-[var(--activity-meeting)] dark:bg-[var(--activity-meeting)]/15'
     },
     {
       value: 'campaign',
-      label: 'Campaign',
+      label: 'Campanha',
       color:
         'bg-[var(--stage-qualified)]/10 text-[var(--stage-qualified)] dark:bg-[var(--stage-qualified)]/15'
     },
     {
       value: 'other',
-      label: 'Other',
+      label: 'Outro',
       color:
         'bg-[var(--surface-sunken)] text-[var(--text-secondary)] dark:bg-[var(--surface-sunken)]'
     }
@@ -238,27 +238,27 @@
   const salutationOptions = [
     {
       value: 'Mr',
-      label: 'Mr',
+      label: 'Sr.',
       color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]'
     },
     {
       value: 'Mrs',
-      label: 'Mrs',
+      label: 'Sra.',
       color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]'
     },
     {
       value: 'Ms',
-      label: 'Ms',
+      label: 'Srta.',
       color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]'
     },
     {
       value: 'Dr',
-      label: 'Dr',
+      label: 'Dr.',
       color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]'
     },
     {
       value: 'Prof',
-      label: 'Prof',
+      label: 'Prof.',
       color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]'
     }
   ];
@@ -276,73 +276,73 @@
     // Contact Information
     {
       key: 'salutation',
-      label: 'Salutation',
+      label: 'Tratamento',
       type: 'select',
       icon: User,
       options: salutationOptions
     },
     {
       key: 'firstName',
-      label: 'First Name',
+      label: 'Nome',
       type: 'text',
       icon: User,
-      placeholder: 'First name',
+      placeholder: 'Nome',
       essential: true
     },
     {
       key: 'lastName',
-      label: 'Last Name',
+      label: 'Sobrenome',
       type: 'text',
       icon: User,
-      placeholder: 'Last name',
+      placeholder: 'Sobrenome',
       essential: true
     },
     {
       key: 'email',
-      label: 'Email',
+      label: 'E-mail',
       type: 'email',
       icon: Mail,
-      placeholder: 'Add email',
+      placeholder: 'Adicionar e-mail',
       essential: true
     },
     {
       key: 'phone',
-      label: 'Phone',
+      label: 'Telefone',
       type: 'text',
       icon: Phone,
-      placeholder: 'Add phone',
+      placeholder: 'Adicionar telefone',
       essential: true
     },
     {
       key: 'jobTitle',
-      label: 'Job Title',
+      label: 'Cargo',
       type: 'text',
       icon: Briefcase,
-      placeholder: 'Add job title'
+      placeholder: 'Adicionar cargo'
     },
     {
       key: 'company',
-      label: 'Company',
+      label: 'Empresa',
       type: 'text',
       icon: Building2,
       getValue: (/** @type {any} */ row) =>
         typeof row.company === 'object' ? row.company?.name : row.company,
-      placeholder: 'Add company',
+      placeholder: 'Adicionar empresa',
       essential: true
     },
     {
       key: 'website',
-      label: 'Website',
+      label: 'Site',
       type: 'text',
       icon: Globe,
-      placeholder: 'Add website'
+      placeholder: 'Adicionar site'
     },
     {
       key: 'linkedinUrl',
       label: 'LinkedIn',
       type: 'text',
       icon: Linkedin,
-      placeholder: 'Add LinkedIn URL'
+      placeholder: 'Adicionar URL do LinkedIn'
     },
     // Lead Details
     {
@@ -355,7 +355,7 @@
     },
     {
       key: 'rating',
-      label: 'Rating',
+      label: 'Classificação',
       type: 'select',
       icon: Star,
       options: leadRatingOptions
@@ -363,7 +363,7 @@
     // Metadata
     {
       key: 'createdAt',
-      label: 'Created',
+      label: 'Criado',
       type: 'date',
       icon: Calendar,
       editable: false,
@@ -371,14 +371,14 @@
     },
     {
       key: 'leadSource',
-      label: 'Source',
+      label: 'Origem',
       type: 'select',
       icon: Target,
       options: sourceOptions
     },
     {
       key: 'industry',
-      label: 'Industry',
+      label: 'Setor',
       type: 'select',
       icon: Building2,
       options: INDUSTRIES.map((i) => ({
@@ -389,7 +389,7 @@
     // Deal Information
     {
       key: 'opportunityAmount',
-      label: 'Deal Value',
+      label: 'Valor do negócio',
       type: 'number',
       icon: DollarSign,
       placeholder: '0',
@@ -397,76 +397,76 @@
     },
     {
       key: 'currency',
-      label: 'Currency',
+      label: 'Moeda',
       type: 'select',
       icon: Banknote,
       options: currencyOptions,
-      placeholder: 'Select currency',
+      placeholder: 'Selecionar moeda',
       essential: true
     },
     {
       key: 'probability',
-      label: 'Probability',
+      label: 'Probabilidade',
       type: 'number',
       icon: Percent,
       placeholder: '0-100'
     },
     {
       key: 'closeDate',
-      label: 'Close Date',
+      label: 'Data de fechamento',
       type: 'date',
       icon: Calendar,
-      placeholder: 'Set date',
+      placeholder: 'Definir data',
       hideOnCreate: true
     },
     // Activity
     {
       key: 'lastContacted',
-      label: 'Last Contact',
+      label: 'Último contato',
       type: 'date',
       icon: Calendar,
-      placeholder: 'Set date',
+      placeholder: 'Definir data',
       hideOnCreate: true
     },
     {
       key: 'nextFollowUp',
-      label: 'Follow-up',
+      label: 'Acompanhamento',
       type: 'date',
       icon: Calendar,
-      placeholder: 'Set date'
+      placeholder: 'Definir data'
     },
     // Address
     {
       key: 'addressLine',
-      label: 'Address',
+      label: 'Endereço',
       type: 'text',
       icon: MapPin,
-      placeholder: 'Street address'
+      placeholder: 'Endereço'
     },
     {
       key: 'city',
-      label: 'City',
+      label: 'Cidade',
       type: 'text',
       icon: MapPin,
-      placeholder: 'City'
+      placeholder: 'Cidade'
     },
     {
       key: 'state',
-      label: 'State',
+      label: 'Estado',
       type: 'text',
       icon: MapPin,
-      placeholder: 'State/Province'
+      placeholder: 'Estado/Província'
     },
     {
       key: 'postcode',
-      label: 'Postal Code',
+      label: 'CEP',
       type: 'text',
       icon: MapPin,
-      placeholder: 'Postal code'
+      placeholder: 'CEP'
     },
     {
       key: 'country',
-      label: 'Country',
+      label: 'País',
       type: 'select',
       icon: Globe,
       options: COUNTRIES.map((c) => ({
@@ -478,29 +478,29 @@
     // Notes
     {
       key: 'description',
-      label: 'Notes',
+      label: 'Notas',
       type: 'textarea',
       icon: FileText,
-      placeholder: 'Add notes...'
+      placeholder: 'Adicionar notas...'
     },
     // Assignment (multi-select fields - options populated dynamically)
     {
       key: 'assignedTo',
-      label: 'Assigned To',
+      label: 'Atribuído a',
       type: 'multiselect',
       icon: Users,
       options: []
     },
     {
       key: 'teams',
-      label: 'Teams',
+      label: 'Equipes',
       type: 'multiselect',
       icon: Users,
       options: []
     },
     {
       key: 'contacts',
-      label: 'Contacts',
+      label: 'Contatos',
       type: 'multiselect',
       icon: UserPlus,
       options: []
@@ -599,23 +599,23 @@
 
       const users = serverFormOptions.users.map((/** @type {any} */ u) => ({
         value: u.id,
-        label: u.email || u.name || 'Unknown'
+        label: u.email || u.name || 'Desconhecido'
       }));
 
       const teamsList = serverFormOptions.teams.map((/** @type {any} */ t) => ({
         value: t.id,
-        label: t.name || 'Unknown'
+        label: t.name || 'Desconhecido'
       }));
 
       const contactsList = serverFormOptions.contacts.map((/** @type {any} */ c) => ({
         value: c.id,
-        label: c.name || c.email || 'Unknown'
+        label: c.name || c.email || 'Desconhecido'
       }));
 
       // Tags are already loaded in the page data
       const tagsList = (data.tags || []).map((/** @type {any} */ t) => ({
         value: t.id,
-        label: t.name || 'Unknown'
+        label: t.name || 'Desconhecido'
       }));
 
       formOptions = { users, teamsList, contactsList, tagsList };
@@ -814,7 +814,7 @@
             name:
               lead.assigned_to[0].user?.email ||
               lead.assigned_to[0].user_details?.email ||
-              'Unknown',
+              'Desconhecido',
             email: lead.assigned_to[0].user?.email || lead.assigned_to[0].user_details?.email
           }
         : lead.created_by
@@ -865,10 +865,10 @@
         } else if (result.type === 'failure') {
           console.error('Server action failed:', result.data);
           const errorMsg = /** @type {{ error?: string }} */ (result.data)?.error;
-          throw new Error(errorMsg || 'Failed to fetch lead');
+          throw new Error(errorMsg || 'Falha ao buscar lead');
         } else if (result.type === 'error') {
           console.error('Server action error:', result.error);
-          throw new Error(result.error?.message || 'Failed to fetch lead');
+          throw new Error(result.error?.message || 'Falha ao buscar lead');
         } else {
           // Handle unexpected response format
           console.warn('Unexpected response format:', result);
@@ -876,7 +876,7 @@
         }
       } catch (err) {
         console.error('Failed to fetch lead details:', err);
-        toast.error('Failed to load lead details');
+        toast.error('Falha ao carregar detalhes do lead');
         // Fall back to what we have (minimal kanban data transformed) and
         // surface a banner so the user knows fields below are incomplete
         drawerData = {
@@ -1086,7 +1086,7 @@
    */
   async function handleCreateLead() {
     if (!createFormData.title?.trim()) {
-      toast.error('Lead title is required');
+      toast.error('O título do lead é obrigatório');
       return;
     }
 
@@ -1374,7 +1374,7 @@
    */
   async function handleDelete() {
     if (!drawerData) return;
-    if (!confirm(`Are you sure you want to delete ${getFullName(drawerData)}?`)) return;
+    if (!confirm(`Tem certeza de que deseja excluir ${getFullName(drawerData)}?`)) return;
 
     formState.leadId = drawerData.id;
     await tick();
@@ -1397,7 +1397,7 @@
    * @param {any} lead
    */
   async function handleRowDelete(lead) {
-    if (!confirm(`Are you sure you want to delete ${getFullName(lead)}?`)) return;
+    if (!confirm(`Tem certeza de que deseja excluir ${getFullName(lead)}?`)) return;
 
     formState.leadId = lead.id;
     await tick();
@@ -1480,9 +1480,9 @@
           }
           await invalidateAll();
         } else if (result.type === 'failure') {
-          toast.error(result.data?.error || 'Operation failed');
+          toast.error(result.data?.error || 'A operação falhou');
         } else if (result.type === 'error') {
-          toast.error('An unexpected error occurred');
+          toast.error('Ocorreu um erro inesperado');
         }
       };
     };
@@ -1521,7 +1521,7 @@
               ? 'bg-[var(--text-primary)] text-[var(--surface-default)]'
               : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
           >
-            All
+            Todos
             <span
               class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'ALL'
                 ? 'bg-[var(--text-secondary)] text-[var(--surface-default)]'
@@ -1538,7 +1538,7 @@
               ? 'bg-[var(--color-primary-default)] text-white'
               : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
           >
-            Open
+            Aberto
             <span
               class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'open'
                 ? 'bg-[var(--color-primary-hover)] text-white/90'
@@ -1555,7 +1555,7 @@
               ? 'bg-[var(--stage-lost)] text-white'
               : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
           >
-            Lost
+            Perdido
             <span
               class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'lost'
                 ? 'bg-[var(--stage-lost)]/80 text-white/90'
@@ -1587,7 +1587,7 @@
               {/snippet}
             </DropdownMenu.Trigger>
             <DropdownMenu.Content align="end" class="w-48">
-              <DropdownMenu.Label>Toggle columns</DropdownMenu.Label>
+              <DropdownMenu.Label>Alternar colunas</DropdownMenu.Label>
               <DropdownMenu.Separator />
               {#each columns as column (column.key)}
                 <DropdownMenu.CheckboxItem
@@ -1605,12 +1605,12 @@
 
         <Button onclick={openCreate}>
           <Plus class="mr-2 h-4 w-4" />
-          New Lead
+          Novo lead
         </Button>
       </div>
     {/snippet}
     {#snippet tabs()}
-      <ViewTabs views={[{ id: 'all', label: 'All', count: totalLeadCount }]} active="all" />
+      <ViewTabs views={[{ id: 'all', label: 'Todos', count: totalLeadCount }]} active="all" />
     {/snippet}
   </PageHeader>
 
@@ -1618,27 +1618,27 @@
     <FilterStrip>
       <SearchInput
         value={filters.search}
-        placeholder="Search leads..."
+        placeholder="Buscar leads..."
         showLabel={false}
         onchange={(value) => updateFilters({ ...filters, search: value })}
         class="w-64"
       />
       <SelectFilter
-        label="Source"
+        label="Origem"
         options={filterOptions.sources}
         value={filters.source || 'ALL'}
         onchange={(value) => updateFilters({ ...filters, source: value })}
         class="w-40"
       />
       <SelectFilter
-        label="Rating"
+        label="Classificação"
         options={filterOptions.ratings}
         value={filters.rating || 'ALL'}
         onchange={(value) => updateFilters({ ...filters, rating: value })}
         class="w-32"
       />
       <DateRangeFilter
-        label="Created"
+        label="Criado"
         startDate={filters.created_at_gte}
         endDate={filters.created_at_lte}
         onchange={(start, end) =>
@@ -1651,7 +1651,7 @@
         onchange={(ids) => updateFilters({ ...filters, tags: ids })}
       />
       {#if activeFiltersCount > 0}
-        <FilterPill label="Clear all" dashed onclick={clearFilters} />
+        <FilterPill label="Limpar tudo" dashed onclick={clearFilters} />
       {/if}
       {#snippet meta()}
         <span>{filteredLeads.length} of {pagination.total} leads</span>
@@ -1678,8 +1678,8 @@
           >
             <User class="size-8 text-[var(--text-tertiary)]" />
           </div>
-          <h3 class="text-lg font-medium text-[var(--text-primary)]">No leads found</h3>
-          <p class="mt-1 text-sm text-[var(--text-secondary)]">Create a new lead to get started</p>
+          <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhum lead encontrado</h3>
+          <p class="mt-1 text-sm text-[var(--text-secondary)]">Crie um novo lead para começar</p>
         </div>
       {:else}
         <!-- Desktop Table using CrmTable -->
@@ -1699,7 +1699,7 @@
                 >
                   <User class="size-6 text-[var(--text-tertiary)]" />
                 </div>
-                <h3 class="text-lg font-medium text-[var(--text-primary)]">No leads found</h3>
+                <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhum lead encontrado</h3>
               </div>
             {/snippet}
           </CrmTable>
@@ -1760,7 +1760,7 @@
             class="flex w-full items-center gap-2 px-4 py-3 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)]"
           >
             <Plus class="h-4 w-4" />
-            New
+            Novo
           </button>
         </div>
       {/if}
@@ -1784,8 +1784,8 @@
   data={currentDrawerData}
   columns={drawerColumnsWithOptions}
   titleKey="title"
-  titlePlaceholder={drawerMode === 'create' ? 'Lead Title' : 'Untitled Lead'}
-  headerLabel={drawerMode === 'create' ? 'New Lead' : 'Lead'}
+  titlePlaceholder={drawerMode === 'create' ? 'Título do lead' : 'Lead sem título'}
+  headerLabel={drawerMode === 'create' ? 'Novo lead' : 'Lead'}
   mode={drawerMode}
   loading={drawerLoading}
   fullPageHref={drawerMode !== 'create' && drawerData?.id ? `/leads/${drawerData.id}` : ''}
@@ -1865,17 +1865,17 @@
 
   {#snippet footerActions()}
     {#if drawerMode === 'create'}
-      <Button variant="outline" onclick={closeDrawer}>Cancel</Button>
+      <Button variant="outline" onclick={closeDrawer}>Cancelar</Button>
       <Button onclick={handleCreateLead} disabled={isSaving}>
         {#if isSaving}
           <Loader2 class="mr-2 h-4 w-4 animate-spin" />
-          Creating...
+          Criando...
         {:else}
-          Create Lead
+          Criar lead
         {/if}
       </Button>
     {:else}
-      <Button variant="outline" onclick={closeDrawer} disabled={isSaving}>Cancel</Button>
+      <Button variant="outline" onclick={closeDrawer} disabled={isSaving}>Cancelar</Button>
       {#if drawerData?.status !== 'converted'}
         <Button variant="outline" onclick={handleDrawerConvert} disabled={isSaving}>
           <ArrowRightCircle class="mr-2 h-4 w-4" />
@@ -1887,7 +1887,7 @@
           <Loader2 class="mr-2 h-4 w-4 animate-spin" />
           Saving...
         {:else}
-          Save
+          Salvar
         {/if}
       </Button>
     {/if}

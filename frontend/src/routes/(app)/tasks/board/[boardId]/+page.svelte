@@ -94,7 +94,7 @@
 
   function formatDate(date) {
     if (!date) return '';
-    return new Date(date).toLocaleDateString('en-US', {
+    return new Date(date).toLocaleDateString('pt-BR', {
       month: 'short',
       day: 'numeric'
     });
@@ -104,7 +104,7 @@
 <PageHeader
   title={data.board.name}
   subtitle={data.board.description || ''}
-  breadcrumb={[{ label: 'Tasks', href: '/tasks' }, { label: data.board.name }]}
+  breadcrumb={[{ label: 'Tarefas', href: '/tasks' }, { label: data.board.name }]}
 />
 
 <div class="board-container">
@@ -131,7 +131,7 @@
               class:completed={task.isCompleted}
               class:overdue={task.isOverdue}
               role="listitem"
-              aria-label="Task: {task.title}"
+              aria-label="Tarefa: {task.title}"
               draggable="true"
               on:dragstart={(e) => handleDragStart(e, task, column.id)}
               on:dragend={handleDragEnd}
@@ -187,31 +187,31 @@
                 type="text"
                 name="title"
                 bind:value={newTaskTitle}
-                placeholder="Task title"
+                placeholder="Título da tarefa"
                 required
               />
               <textarea
                 name="description"
                 bind:value={newTaskDescription}
-                placeholder="Description (optional)"
+                placeholder="Descrição (opcional)"
                 rows="2"
               ></textarea>
               <select name="priority" bind:value={newTaskPriority}>
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-                <option value="urgent">Urgent</option>
+                <option value="low">Baixa</option>
+                <option value="medium">Média</option>
+                <option value="high">Alta</option>
+                <option value="urgent">Urgente</option>
               </select>
               <div class="form-actions">
-                <button type="submit" class="btn-primary">Add Task</button>
+                <button type="submit" class="btn-primary">Adicionar tarefa</button>
                 <button type="button" class="btn-secondary" on:click={cancelAddingTask}
-                  >Cancel</button
+                  >Cancelar</button
                 >
               </div>
             </form>
           {:else}
             <button class="add-task-btn" on:click={() => startAddingTask(column.id)}>
-              + Add Task
+              + Adicionar tarefa
             </button>
           {/if}
         </div>
@@ -239,20 +239,20 @@
             type="text"
             name="name"
             bind:value={newColumnName}
-            placeholder="Column name"
+            placeholder="Nome da coluna"
             required
           />
           <input type="color" name="color" bind:value={newColumnColor} />
           <div class="form-actions">
-            <button type="submit" class="btn-primary">Add</button>
+            <button type="submit" class="btn-primary">Adicionar</button>
             <button type="button" class="btn-secondary" on:click={() => (showAddColumn = false)}
-              >Cancel</button
+              >Cancelar</button
             >
           </div>
         </form>
       {:else}
         <button class="add-column-btn" on:click={() => (showAddColumn = true)}>
-          + Add Column
+          + Adicionar coluna
         </button>
       {/if}
     </div>

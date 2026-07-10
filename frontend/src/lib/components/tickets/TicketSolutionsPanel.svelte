@@ -37,22 +37,22 @@
       <input
         type="text"
         bind:value={search}
-        placeholder="Search published solutions..."
+        placeholder="Buscar soluções publicadas..."
         class="mb-2 w-full rounded-md border border-[var(--border-default)] px-2 py-1 text-sm"
       />
       {#if available.length === 0}
         <div class="px-1 py-2 text-xs text-[var(--text-secondary)]">
-          No published solutions yet.
+          Nenhuma solução publicada ainda.
           <a href="/solutions" class="text-[var(--text-primary)] underline">
             Visit Knowledge Base
           </a>
-          to publish one — only Live articles appear here.
+          para publicar uma — somente artigos ativos aparecem aqui.
         </div>
       {:else if filteredAvailable.length === 0}
         <p class="px-1 py-2 text-xs text-[var(--text-secondary)]">
           {linkedIds.size > 0 && search === ''
-            ? 'All published solutions are already linked.'
-            : 'No matching solutions.'}
+            ? 'Todas as soluções publicadas já estão vinculadas.'
+            : 'Nenhuma solução correspondente.'}
         </p>
       {:else}
         <ul class="max-h-48 overflow-y-auto">
@@ -65,17 +65,17 @@
                 use:enhance={() =>
                   async ({ result }) => {
                     if (result.type === 'success') {
-                      toast.success('Solution linked');
+                      toast.success('Solução vinculada');
                       pickerOpen = false;
                       search = '';
                       await invalidateAll();
                     } else {
-                      toast.error('Failed to link');
+                      toast.error('Falha ao vincular');
                     }
                   }}
               >
                 <input type="hidden" name="solutionId" value={sol.id} />
-                <Button type="submit" size="sm" variant="outline">Link</Button>
+                <Button type="submit" size="sm" variant="outline">Vincular</Button>
               </form>
             </li>
           {/each}
@@ -87,7 +87,7 @@
   {#if linked.length === 0}
     <div class="flex flex-col items-center gap-1 py-4 text-center">
       <BookOpen class="h-6 w-6 text-[var(--text-tertiary)]" />
-      <p class="text-xs text-[var(--text-secondary)]">No KB articles linked yet.</p>
+      <p class="text-xs text-[var(--text-secondary)]">Nenhum artigo da base de conhecimento vinculado ainda.</p>
     </div>
   {:else}
     <ul class="space-y-2">
@@ -107,13 +107,13 @@
             use:enhance={() =>
               async ({ result }) => {
                 if (result.type === 'success') {
-                  toast.success('Solution unlinked');
+                  toast.success('Solução desvinculada');
                   await invalidateAll();
                 }
               }}
           >
             <input type="hidden" name="solutionId" value={sol.id} />
-            <Button type="submit" size="sm" variant="ghost" aria-label="Unlink">
+            <Button type="submit" size="sm" variant="ghost" aria-label="Desvincular">
               <X class="h-3 w-3" />
             </Button>
           </form>

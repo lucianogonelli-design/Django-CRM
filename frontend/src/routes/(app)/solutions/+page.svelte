@@ -70,17 +70,17 @@
 
   /** @type {import('@sveltejs/kit').SubmitFunction} */
   function handleDelete({ cancel }) {
-    if (!window.confirm('Delete this solution? This cannot be undone.')) {
+    if (!window.confirm('Excluir esta solução? Isto não pode ser desfeito.')) {
       cancel();
       return;
     }
     return async ({ result, update }) => {
       await update();
       if (result.type === 'success') {
-        toast.success('Solution deleted');
+        toast.success('Solução excluída');
         await invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {any} */ (result.data)?.error || 'Delete failed');
+        toast.error(/** @type {any} */ (result.data)?.error || 'Falha ao excluir');
       }
     };
   }
@@ -90,10 +90,10 @@
     return async ({ result, update }) => {
       await update();
       if (result.type === 'success') {
-        toast.success('Published');
+        toast.success('Publicado');
         await invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {any} */ (result.data)?.error || 'Publish failed');
+        toast.error(/** @type {any} */ (result.data)?.error || 'Falha ao publicar');
       }
     };
   }
@@ -103,10 +103,10 @@
     return async ({ result, update }) => {
       await update();
       if (result.type === 'success') {
-        toast.success('Unpublished');
+        toast.success('Não publicado');
         await invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {any} */ (result.data)?.error || 'Unpublish failed');
+        toast.error(/** @type {any} */ (result.data)?.error || 'Falha ao despublicar');
       }
     };
   }
@@ -116,22 +116,22 @@
 </script>
 
 <svelte:head>
-  <title>Knowledge Base - BottleCRM</title>
+  <title>Base de conhecimento - BottleCRM</title>
 </svelte:head>
 
-<PageHeader title="Knowledge Base">
+<PageHeader title="Base de conhecimento">
   {#snippet titleIcon()}
     <BookOpen class="size-4" />
   {/snippet}
   {#snippet meta()}
     <span class="text-xs text-[var(--text-secondary)]">
-      {total} {total === 1 ? 'article' : 'articles'}
+      {total} {total === 1 ? 'artigo' : 'artigos'}
     </span>
   {/snippet}
   {#snippet actions()}
     <Button onclick={() => goto('/solutions/new')} size="sm" class="gap-1">
       <Plus class="h-4 w-4" />
-      New solution
+      Nova solução
     </Button>
   {/snippet}
 </PageHeader>
@@ -148,11 +148,11 @@
         <input
           type="text"
           bind:value={search}
-          placeholder="Search title or description..."
+          placeholder="Buscar por título ou descrição..."
           class="w-full rounded border border-[var(--border-default)] bg-[var(--surface-default)] py-1.5 pl-8 pr-2 text-sm"
         />
       </div>
-      <Button type="submit" size="sm" variant="outline">Search</Button>
+      <Button type="submit" size="sm" variant="outline">Buscar</Button>
     </form>
 
     <div class="flex items-center gap-2">
@@ -163,26 +163,26 @@
           onchange={() => pushQuery({ status: statusFilter })}
           class="rounded border border-[var(--border-default)] bg-[var(--surface-default)] px-2 py-1 text-sm"
         >
-          <option value="">All</option>
-          <option value="draft">Draft</option>
-          <option value="reviewed">Reviewed</option>
-          <option value="approved">Approved</option>
+          <option value="">Todos</option>
+          <option value="draft">Rascunho</option>
+          <option value="reviewed">Revisado</option>
+          <option value="approved">Aprovado</option>
         </select>
       </label>
       <label class="flex items-center gap-1 text-xs text-[var(--text-secondary)]">
-        Published
+        Publicado
         <select
           bind:value={publishedFilter}
           onchange={() => pushQuery({ published: publishedFilter })}
           class="rounded border border-[var(--border-default)] bg-[var(--surface-default)] px-2 py-1 text-sm"
         >
-          <option value="">All</option>
-          <option value="yes">Published</option>
-          <option value="no">Not published</option>
+          <option value="">Todos</option>
+          <option value="yes">Publicado</option>
+          <option value="no">Não publicado</option>
         </select>
       </label>
       {#if search || statusFilter || publishedFilter}
-        <Button size="sm" variant="ghost" onclick={clearFilters}>Clear</Button>
+        <Button size="sm" variant="ghost" onclick={clearFilters}>Limpar</Button>
       {/if}
     </div>
   </section>
@@ -199,13 +199,13 @@
         <BookOpen class="h-8 w-8 text-[var(--text-tertiary)]" />
         <p class="text-sm text-[var(--text-secondary)]">
           {search || statusFilter || publishedFilter
-            ? 'No solutions match your filters.'
-            : 'No solutions yet. Create one to start building your knowledge base.'}
+            ? 'Nenhuma solução corresponde aos seus filtros.'
+            : 'Nenhuma solução ainda. Crie uma para começar a montar sua base de conhecimento.'}
         </p>
         {#if !(search || statusFilter || publishedFilter)}
           <Button onclick={() => goto('/solutions/new')} size="sm" variant="outline" class="mt-2 gap-1">
             <Plus class="h-4 w-4" />
-            Create first solution
+            Criar primeira solução
           </Button>
         {/if}
       </div>
@@ -213,11 +213,11 @@
       <table class="w-full text-sm">
         <thead class="border-b border-[var(--border-default)] bg-[var(--surface-sunken)] text-left text-xs uppercase tracking-wide text-[var(--text-secondary)]">
           <tr>
-            <th class="px-3 py-2 font-medium">Title</th>
+            <th class="px-3 py-2 font-medium">Título</th>
             <th class="px-3 py-2 font-medium">Status</th>
-            <th class="px-3 py-2 font-medium">Published</th>
+            <th class="px-3 py-2 font-medium">Publicado</th>
             <th class="px-3 py-2 text-right font-medium">Tickets</th>
-            <th class="px-3 py-2 font-medium">Updated</th>
+            <th class="px-3 py-2 font-medium">Atualizado</th>
             <th class="px-3 py-2 font-medium"></th>
           </tr>
         </thead>
@@ -264,28 +264,28 @@
                     size="sm"
                     variant="ghost"
                     onclick={() => goto(`/solutions/${sol.id}`)}
-                    aria-label="Edit"
+                    aria-label="Editar"
                   >
                     <Pencil class="h-3.5 w-3.5" />
                   </Button>
                   {#if sol.is_published}
                     <form method="POST" action="?/unpublish" use:enhance={handleUnpublish}>
                       <input type="hidden" name="id" value={sol.id} />
-                      <Button type="submit" size="sm" variant="ghost" aria-label="Unpublish" title="Unpublish">
+                      <Button type="submit" size="sm" variant="ghost" aria-label="Despublicar" title="Despublicar">
                         <EyeOff class="h-3.5 w-3.5" />
                       </Button>
                     </form>
                   {:else if sol.status === 'approved'}
                     <form method="POST" action="?/publish" use:enhance={handlePublish}>
                       <input type="hidden" name="id" value={sol.id} />
-                      <Button type="submit" size="sm" variant="ghost" aria-label="Publish" title="Publish">
+                      <Button type="submit" size="sm" variant="ghost" aria-label="Publicar" title="Publicar">
                         <Eye class="h-3.5 w-3.5" />
                       </Button>
                     </form>
                   {/if}
                   <form method="POST" action="?/delete" use:enhance={handleDelete}>
                     <input type="hidden" name="id" value={sol.id} />
-                    <Button type="submit" size="sm" variant="ghost" aria-label="Delete" title="Delete">
+                    <Button type="submit" size="sm" variant="ghost" aria-label="Excluir" title="Excluir">
                       <Trash2 class="h-3.5 w-3.5 text-red-600" />
                     </Button>
                   </form>
@@ -318,7 +318,7 @@
           disabled={pageNum >= totalPages}
           onclick={() => pushQuery({ page: String(pageNum + 1) })}
         >
-          Next
+          Próxima
         </Button>
       </div>
     </div>

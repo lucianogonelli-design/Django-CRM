@@ -47,7 +47,7 @@ export async function load({ url, locals, cookies }) {
   const org = locals.org;
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   // Parse filter params from URL
@@ -257,7 +257,7 @@ export const actions = {
       const tags = JSON.parse(tagsJson);
 
       if (!firstName || !lastName) {
-        return fail(400, { error: 'First name and last name are required.' });
+        return fail(400, { error: 'Nome e sobrenome são obrigatórios.' });
       }
 
       const contactData = {
@@ -325,7 +325,7 @@ export const actions = {
       const tags = JSON.parse(tagsJson);
 
       if (!contactId || !firstName || !lastName) {
-        return fail(400, { error: 'Contact ID, first name, and last name are required.' });
+        return fail(400, { error: 'ID do contato, nome e sobrenome são obrigatórios.' });
       }
 
       const contactData = {
@@ -368,7 +368,7 @@ export const actions = {
   updateCustomFields: async ({ request, url, locals, cookies }) => {
     const contactId = url.searchParams.get('id');
     if (!contactId) {
-      return fail(400, { error: 'Contact ID is required' });
+      return fail(400, { error: 'O ID do contato é obrigatório' });
     }
     const form = await request.formData();
     const raw = form.get('custom_fields')?.toString() || '{}';
@@ -376,7 +376,7 @@ export const actions = {
     try {
       parsed = JSON.parse(raw);
     } catch {
-      return fail(400, { error: 'Malformed custom_fields payload' });
+      return fail(400, { error: 'Payload de custom_fields malformado' });
     }
     try {
       await apiRequest(
@@ -399,7 +399,7 @@ export const actions = {
       const contactId = data.get('contactId')?.toString();
 
       if (!contactId) {
-        return fail(400, { error: 'Contact ID is required' });
+        return fail(400, { error: 'O ID do contato é obrigatório' });
       }
 
       // Delete via API

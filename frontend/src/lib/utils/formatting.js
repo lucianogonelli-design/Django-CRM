@@ -3,13 +3,13 @@
  * @module lib/utils/formatting
  */
 
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
+const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
   month: 'short',
   day: 'numeric',
   year: 'numeric'
 });
 
-const relativeFormatter = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+const relativeFormatter = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' });
 
 const RELATIVE_UNITS = /** @type {const} */ ([
   { unit: 'year', ms: 365.25 * 24 * 60 * 60 * 1000 },
@@ -75,7 +75,7 @@ export function formatCurrency(amount, currency = 'USD', compact = false) {
   const currencyCode = currency && currency.length === 3 ? currency : 'USD';
 
   try {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('pt-BR', {
       style: 'currency',
       currency: currencyCode,
       notation: compact ? 'compact' : 'standard',
@@ -83,7 +83,7 @@ export function formatCurrency(amount, currency = 'USD', compact = false) {
     }).format(numAmount);
   } catch {
     // Fallback if currency code is invalid
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('pt-BR', {
       style: 'currency',
       currency: 'USD',
       notation: compact ? 'compact' : 'standard',
@@ -99,7 +99,7 @@ export function formatCurrency(amount, currency = 'USD', compact = false) {
  */
 export function formatNumber(num) {
   if (num === null || num === undefined) return '-';
-  return new Intl.NumberFormat('en-US').format(num);
+  return new Intl.NumberFormat('pt-BR').format(num);
 }
 
 /**

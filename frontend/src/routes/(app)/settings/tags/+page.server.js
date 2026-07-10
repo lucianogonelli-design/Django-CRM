@@ -6,7 +6,7 @@ export async function load({ cookies, locals }) {
   // Check if user is admin
   const profile = locals.profile;
   if (profile?.role !== 'ADMIN' && !profile?.is_organization_admin) {
-    throw error(403, 'Only admins can manage tags');
+    throw error(403, 'Somente administradores podem gerenciar tags');
   }
 
   try {
@@ -17,7 +17,7 @@ export async function load({ cookies, locals }) {
     };
   } catch (err) {
     console.error('Failed to load tags:', err);
-    throw error(500, 'Failed to load tags');
+    throw error(500, 'Falha ao carregar tags');
   }
 }
 
@@ -33,7 +33,7 @@ export const actions = {
     };
 
     if (!name?.trim()) {
-      return fail(400, { error: 'Tag name is required' });
+      return fail(400, { error: 'O nome da tag é obrigatório' });
     }
 
     try {
@@ -56,7 +56,7 @@ export const actions = {
     };
 
     if (!name?.trim()) {
-      return fail(400, { error: 'Tag name is required' });
+      return fail(400, { error: 'O nome da tag é obrigatório' });
     }
 
     try {

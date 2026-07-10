@@ -48,7 +48,7 @@ export async function load({ url, locals, cookies }) {
   const user = locals.user;
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   // Parse view mode (list or kanban)
@@ -347,7 +347,7 @@ export const actions = {
       }
 
       if (!name) {
-        return fail(400, { error: 'Ticket name is required.' });
+        return fail(400, { error: 'O nome do ticket é obrigatório.' });
       }
 
       // Create ticket via API
@@ -377,7 +377,7 @@ export const actions = {
       return { success: true, case: newCase };
     } catch (err) {
       console.error('Error creating ticket:', err);
-      return fail(500, { error: 'Failed to create ticket' });
+      return fail(500, { error: 'Falha ao criar ticket' });
     }
   },
 
@@ -414,7 +414,7 @@ export const actions = {
       }
 
       if (!name || !ticketId) {
-        return fail(400, { error: 'Ticket name and ID are required.' });
+        return fail(400, { error: 'Nome e ID do ticket são obrigatórios.' });
       }
 
       const caseData = {
@@ -439,7 +439,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error updating ticket:', err);
-      return fail(500, { error: 'Failed to update ticket' });
+      return fail(500, { error: 'Falha ao atualizar ticket' });
     }
   },
 
@@ -455,7 +455,7 @@ export const actions = {
       const belowTicketId = form.get('belowTicketId')?.toString() || null;
 
       if (!ticketId) {
-        return fail(400, { error: 'Ticket ID is required' });
+        return fail(400, { error: 'O ID do ticket é obrigatório' });
       }
 
       /** @type {Record<string, unknown>} */
@@ -474,7 +474,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error moving ticket:', err);
-      return fail(500, { error: 'Failed to move ticket' });
+      return fail(500, { error: 'Falha ao mover ticket' });
     }
   },
 
@@ -482,7 +482,7 @@ export const actions = {
     const form = await request.formData();
     const ids = JSON.parse(form.get('ids')?.toString() || '[]');
     const fields = JSON.parse(form.get('fields')?.toString() || '{}');
-    if (!ids.length) return fail(400, { error: 'No tickets selected' });
+    if (!ids.length) return fail(400, { error: 'Nenhum ticket selecionado' });
     try {
       await apiRequest(
         '/cases/bulk/update/',
@@ -492,14 +492,14 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Bulk update error:', err);
-      return fail(500, { error: 'Bulk update failed' });
+      return fail(500, { error: 'Falha na atualização em massa' });
     }
   },
 
   bulkDelete: async ({ request, locals, cookies }) => {
     const form = await request.formData();
     const ids = JSON.parse(form.get('ids')?.toString() || '[]');
-    if (!ids.length) return fail(400, { error: 'No tickets selected' });
+    if (!ids.length) return fail(400, { error: 'Nenhum ticket selecionado' });
     try {
       await apiRequest(
         '/cases/bulk/delete/',
@@ -509,7 +509,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Bulk delete error:', err);
-      return fail(500, { error: 'Bulk delete failed' });
+      return fail(500, { error: 'Falha na exclusão em massa' });
     }
   },
 

@@ -17,10 +17,10 @@
     return async ({ result, update }) => {
       submitting = false;
       if (result.type === 'redirect') {
-        toast.success('Solution created');
+        toast.success('Solução criada');
         await update();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {any} */ (result.data)?.error || 'Failed to create');
+        toast.error(/** @type {any} */ (result.data)?.error || 'Falha ao criar');
         await update({ reset: false });
       }
     };
@@ -28,18 +28,18 @@
 </script>
 
 <svelte:head>
-  <title>New Solution - BottleCRM</title>
+  <title>Nova solução - BottleCRM</title>
 </svelte:head>
 
 <PageHeader
-  title="New solution"
-  breadcrumb={[{ label: 'Knowledge Base', href: '/solutions' }, { label: 'New solution' }]}
+  title="Nova solução"
+  breadcrumb={[{ label: 'Base de conhecimento', href: '/solutions' }, { label: 'Nova solução' }]}
 />
 
 <div class="mx-auto flex max-w-2xl flex-col gap-4 p-4">
   <form method="POST" use:enhance={handleSubmit} class="flex flex-col gap-4 rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] p-4">
     <label class="flex flex-col gap-1 text-sm">
-      <span class="font-medium">Title <span class="text-red-600">*</span></span>
+      <span class="font-medium">Título <span class="text-red-600">*</span></span>
       <input
         type="text"
         name="title"
@@ -52,15 +52,15 @@
     </label>
 
     <label class="flex flex-col gap-1 text-sm">
-      <span class="font-medium">Description</span>
+      <span class="font-medium">Descrição</span>
       <textarea
         name="description"
         rows="10"
-        placeholder="Steps, root cause, workaround..."
+        placeholder="Passos, causa raiz, solução de contorno..."
         class="resize-y rounded border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-sm font-mono"
       >{form?.description ?? ''}</textarea>
       <span class="text-xs text-[var(--text-secondary)]">
-        Markdown is fine — agents will see this when linking to a ticket.
+        Markdown é aceito — os agentes verão isto ao vincular a um ticket.
       </span>
     </label>
 
@@ -71,12 +71,12 @@
         value={form?.status ?? 'draft'}
         class="rounded border border-[var(--border-default)] bg-[var(--surface-default)] px-2 py-1.5 text-sm"
       >
-        <option value="draft">Draft</option>
-        <option value="reviewed">Reviewed</option>
-        <option value="approved">Approved</option>
+        <option value="draft">Rascunho</option>
+        <option value="reviewed">Revisado</option>
+        <option value="approved">Aprovado</option>
       </select>
       <span class="text-xs text-[var(--text-secondary)]">
-        Only "Approved" articles can be published. You can change this later.
+        Somente artigos "Aprovados" podem ser publicados. Você pode alterar isso depois.
       </span>
     </label>
 
@@ -87,10 +87,10 @@
     {/if}
 
     <div class="flex items-center justify-end gap-2">
-      <Button type="button" variant="ghost" onclick={() => goto('/solutions')}>Cancel</Button>
+      <Button type="button" variant="ghost" onclick={() => goto('/solutions')}>Cancelar</Button>
       <Button type="submit" disabled={submitting}>
         {#if submitting}<Loader2 class="mr-1 h-3.5 w-3.5 animate-spin" />{/if}
-        Create solution
+        Criar solução
       </Button>
     </div>
   </form>

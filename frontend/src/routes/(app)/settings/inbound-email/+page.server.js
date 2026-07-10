@@ -8,7 +8,7 @@ const CASE_TYPES = ['', 'Question', 'Incident', 'Problem'];
 export async function load({ cookies, locals, url }) {
   const profile = locals.profile;
   if (profile?.role !== 'ADMIN' && !profile?.is_organization_admin) {
-    throw error(403, 'Only admins can manage inbound mailboxes');
+    throw error(403, 'Somente administradores podem gerenciar caixas de e-mail de entrada');
   }
 
   try {
@@ -33,7 +33,7 @@ export async function load({ cookies, locals, url }) {
     };
   } catch (err) {
     console.error('Failed to load inbound mailboxes:', err);
-    throw error(500, 'Failed to load inbound mailboxes');
+    throw error(500, 'Falha ao carregar caixas de e-mail de entrada');
   }
 }
 
@@ -69,7 +69,7 @@ export const actions = {
   update: async ({ request, cookies, locals }) => {
     const formData = await request.formData();
     const id = String(formData.get('id') || '');
-    if (!id) return fail(400, { error: 'Missing mailbox id' });
+    if (!id) return fail(400, { error: 'ID da caixa de e-mail ausente' });
     const body = buildBody(formData);
     try {
       const updated = await apiRequest(
@@ -87,7 +87,7 @@ export const actions = {
   delete: async ({ request, cookies, locals }) => {
     const formData = await request.formData();
     const id = String(formData.get('id') || '');
-    if (!id) return fail(400, { error: 'Missing mailbox id' });
+    if (!id) return fail(400, { error: 'ID da caixa de e-mail ausente' });
     try {
       await apiRequest(
         `/cases/mailboxes/${id}/`,

@@ -23,56 +23,56 @@
   const FREQUENCIES = [
     {
       value: 'WEEKLY',
-      label: 'Weekly',
+      label: 'Semanal',
       color: 'bg-[var(--stage-contacted-bg)] text-[var(--stage-contacted)]'
     },
     {
       value: 'BIWEEKLY',
-      label: 'Bi-weekly',
+      label: 'Quinzenal',
       color: 'bg-[var(--stage-qualified-bg)] text-[var(--stage-qualified)]'
     },
     {
       value: 'MONTHLY',
-      label: 'Monthly',
+      label: 'Mensal',
       color: 'bg-[var(--color-success-light)] text-[var(--color-success-default)]'
     },
     {
       value: 'QUARTERLY',
-      label: 'Quarterly',
+      label: 'Trimestral',
       color: 'bg-[var(--stage-negotiation-bg)] text-[var(--stage-negotiation)]'
     },
     {
       value: 'SEMI_ANNUALLY',
-      label: 'Semi-annually',
+      label: 'Semestral',
       color: 'bg-[var(--color-primary-light)] text-[var(--color-primary-default)]'
     },
     {
       value: 'YEARLY',
-      label: 'Yearly',
+      label: 'Anual',
       color: 'bg-[var(--stage-proposal-bg)] text-[var(--stage-proposal)]'
     },
     {
       value: 'CUSTOM',
-      label: 'Custom',
+      label: 'Personalizado',
       color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]'
     }
   ];
 
   // Status options
   const STATUS_OPTIONS = [
-    { value: 'true', label: 'Active' },
-    { value: 'false', label: 'Paused' }
+    { value: 'true', label: 'Ativo' },
+    { value: 'false', label: 'Pausado' }
   ];
 
   // Payment terms options
   const PAYMENT_TERMS = [
-    { value: 'DUE_ON_RECEIPT', label: 'Due on Receipt' },
-    { value: 'NET_7', label: 'Net 7' },
-    { value: 'NET_15', label: 'Net 15' },
-    { value: 'NET_30', label: 'Net 30' },
-    { value: 'NET_45', label: 'Net 45' },
-    { value: 'NET_60', label: 'Net 60' },
-    { value: 'NET_90', label: 'Net 90' }
+    { value: 'DUE_ON_RECEIPT', label: 'Vencimento no recebimento' },
+    { value: 'NET_7', label: '7 dias' },
+    { value: 'NET_15', label: '15 dias' },
+    { value: 'NET_30', label: '30 dias' },
+    { value: 'NET_45', label: '45 dias' },
+    { value: 'NET_60', label: '60 dias' },
+    { value: 'NET_90', label: '90 dias' }
   ];
 
   /**
@@ -84,7 +84,7 @@
   const columns = [
     {
       key: 'title',
-      label: 'Title',
+      label: 'Título',
       type: 'text',
       width: 'w-48',
       editable: false,
@@ -92,7 +92,7 @@
     },
     {
       key: 'clientName',
-      label: 'Client',
+      label: 'Cliente',
       type: 'text',
       width: 'w-40',
       canHide: false,
@@ -100,7 +100,7 @@
     },
     {
       key: 'frequency',
-      label: 'Frequency',
+      label: 'Frequência',
       type: 'select',
       width: 'w-28',
       options: FREQUENCIES,
@@ -109,7 +109,7 @@
     },
     {
       key: 'nextGenerationDate',
-      label: 'Next Invoice',
+      label: 'Próxima fatura',
       type: 'date',
       width: 'w-28',
       canHide: true,
@@ -117,7 +117,7 @@
     },
     {
       key: 'totalAmount',
-      label: 'Amount',
+      label: 'Valor',
       type: 'number',
       width: 'w-28',
       canHide: false,
@@ -125,7 +125,7 @@
     },
     {
       key: 'invoicesGenerated',
-      label: 'Generated',
+      label: 'Gerado',
       type: 'number',
       width: 'w-24',
       canHide: true,
@@ -133,7 +133,7 @@
     },
     {
       key: 'account',
-      label: 'Account',
+      label: 'Conta',
       type: 'relation',
       width: 'w-36',
       relationIcon: 'building',
@@ -145,39 +145,39 @@
   // Drawer field definitions
   const drawerFields = [
     // Core Info Section
-    { key: 'title', label: 'Title', type: 'text', section: 'core', required: true },
+    { key: 'title', label: 'Título', type: 'text', section: 'core', required: true },
     {
       key: 'isActive',
-      label: 'Active',
+      label: 'Ativo',
       type: 'boolean',
       section: 'core'
     },
     // Client Section
-    { key: 'clientName', label: 'Client Name', type: 'text', section: 'client', required: true },
-    { key: 'clientEmail', label: 'Client Email', type: 'email', section: 'client' },
+    { key: 'clientName', label: 'Nome do cliente', type: 'text', section: 'client', required: true },
+    { key: 'clientEmail', label: 'E-mail do cliente', type: 'email', section: 'client' },
     // Schedule Section
     {
       key: 'frequency',
-      label: 'Frequency',
+      label: 'Frequência',
       type: 'select',
       section: 'schedule',
       options: FREQUENCIES
     },
-    { key: 'customDays', label: 'Custom Days', type: 'number', section: 'schedule' },
-    { key: 'startDate', label: 'Start Date', type: 'date', section: 'schedule' },
-    { key: 'endDate', label: 'End Date', type: 'date', section: 'schedule' },
-    { key: 'nextGenerationDate', label: 'Next Invoice Date', type: 'date', section: 'schedule' },
+    { key: 'customDays', label: 'Dias personalizados', type: 'number', section: 'schedule' },
+    { key: 'startDate', label: 'Data de início', type: 'date', section: 'schedule' },
+    { key: 'endDate', label: 'Data final', type: 'date', section: 'schedule' },
+    { key: 'nextGenerationDate', label: 'Data da próxima fatura', type: 'date', section: 'schedule' },
     // Settings Section
     {
       key: 'paymentTerms',
-      label: 'Payment Terms',
+      label: 'Condições de pagamento',
       type: 'select',
       section: 'settings',
       options: PAYMENT_TERMS
     },
     {
       key: 'autoSend',
-      label: 'Auto Send',
+      label: 'Envio automático',
       type: 'boolean',
       section: 'settings'
     },
@@ -199,13 +199,13 @@
     // Stats Section
     {
       key: 'invoicesGenerated',
-      label: 'Invoices Generated',
+      label: 'Faturas geradas',
       type: 'readonly',
       section: 'stats'
     },
     // Notes Section
-    { key: 'notes', label: 'Notes', type: 'textarea', section: 'notes' },
-    { key: 'terms', label: 'Terms & Conditions', type: 'textarea', section: 'notes' }
+    { key: 'notes', label: 'Notas', type: 'textarea', section: 'notes' },
+    { key: 'terms', label: 'Termos e condições', type: 'textarea', section: 'notes' }
   ];
 
   // Default visible columns
@@ -478,7 +478,7 @@
   async function handleDelete() {
     if (!selectedRecurring) return;
 
-    if (!confirm('Are you sure you want to delete this recurring invoice?')) return;
+    if (!confirm('Tem certeza de que deseja excluir esta fatura recorrente?')) return;
 
     formState.recurringId = selectedRecurring.id;
     await tick();
@@ -547,12 +547,12 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Recurring invoice created');
+        toast.success('Fatura recorrente criada');
         closeDrawer();
         invalidateAll();
       } else if (result.type === 'failure') {
         toast.error(
-          /** @type {string} */ (result.data?.error) || 'Failed to create recurring invoice'
+          /** @type {string} */ (result.data?.error) || 'Falha ao criar fatura recorrente'
         );
       }
     };
@@ -587,12 +587,12 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Recurring invoice updated');
+        toast.success('Fatura recorrente atualizada');
         closeDrawer();
         invalidateAll();
       } else if (result.type === 'failure') {
         toast.error(
-          /** @type {string} */ (result.data?.error) || 'Failed to update recurring invoice'
+          /** @type {string} */ (result.data?.error) || 'Falha ao atualizar fatura recorrente'
         );
       }
     };
@@ -628,12 +628,12 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Recurring invoice deleted');
+        toast.success('Fatura recorrente excluída');
         closeDrawer();
         invalidateAll();
       } else if (result.type === 'failure') {
         toast.error(
-          /** @type {string} */ (result.data?.error) || 'Failed to delete recurring invoice'
+          /** @type {string} */ (result.data?.error) || 'Falha ao excluir fatura recorrente'
         );
       }
     };
@@ -650,10 +650,10 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Status updated');
+        toast.success('Status atualizado');
         invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to update status');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao atualizar status');
       }
     };
   }}
@@ -664,7 +664,7 @@
 <!-- Page Content -->
 <div class="flex flex-col gap-4 p-6">
   <!-- Header -->
-  <PageHeader title="Recurring Invoices">
+  <PageHeader title="Faturas recorrentes">
     {#snippet actions()}
       <!-- Back to Invoices -->
       <Button variant="ghost" size="sm" onclick={() => goto('/invoices')}>
@@ -682,7 +682,7 @@
         >
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
-        Invoices
+        Faturas
       </Button>
 
       <!-- Filters Toggle -->
@@ -705,7 +705,7 @@
         >
           <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
         </svg>
-        Filters
+        Filtros
         {#if activeFiltersCount() > 0}
           <span
             class="rounded-full bg-[var(--color-primary-light)] px-2 py-0.5 text-xs text-[var(--color-primary-default)]"
@@ -768,7 +768,7 @@
           <line x1="12" y1="5" x2="12" y2="19" />
           <line x1="5" y1="12" x2="19" y2="12" />
         </svg>
-        New Recurring
+        Nova recorrente
       </Button>
     {/snippet}
   </PageHeader>
@@ -782,7 +782,7 @@
   >
     <SearchInput
       value={filters.search}
-      placeholder="Search recurring..."
+      placeholder="Buscar recorrentes..."
       onchange={(value) => updateFilters({ ...filters, search: value })}
     />
 
@@ -794,7 +794,7 @@
     />
 
     <SelectFilter
-      label="Frequency"
+      label="Frequência"
       value={filters.frequency}
       options={FREQUENCIES}
       onchange={(value) => updateFilters({ ...filters, frequency: value })}
@@ -810,9 +810,9 @@
         >
           <span class="text-4xl">🔄</span>
         </div>
-        <h3 class="text-lg font-medium text-[var(--text-primary)]">No recurring invoices yet</h3>
+        <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhuma fatura recorrente ainda</h3>
         <p class="text-sm text-[var(--text-secondary)]">
-          Create your first recurring invoice template
+          Crie seu primeiro modelo de fatura recorrente
         </p>
       </div>
     {/snippet}
@@ -907,9 +907,9 @@
       </div>
 
       <div class="flex gap-2">
-        <Button variant="outline" onclick={closeDrawer}>Cancel</Button>
+        <Button variant="outline" onclick={closeDrawer}>Cancelar</Button>
         <Button onclick={handleDrawerSave}>
-          {drawerMode === 'create' ? 'Create Recurring' : 'Save Changes'}
+          {drawerMode === 'create' ? 'Criar recorrente' : 'Salvar alterações'}
         </Button>
       </div>
     </div>
@@ -919,19 +919,19 @@
     <div class="space-y-6">
       <div class="border-t pt-4">
         <div class="mb-3 flex items-center justify-between">
-          <h4 class="text-muted-foreground text-sm font-medium">Line Items</h4>
+          <h4 class="text-muted-foreground text-sm font-medium">Itens</h4>
           <Button variant="ghost" size="sm" class="text-primary" onclick={addLineItem}>
             <Plus class="mr-2 h-4 w-4" />
-            Add Line Item
+            Adicionar item
           </Button>
         </div>
         <div class="overflow-hidden rounded-md border">
           <div
             class="bg-muted/50 text-muted-foreground grid grid-cols-12 gap-3 border-b px-4 py-3 text-xs font-medium uppercase tracking-wide"
           >
-            <div class="col-span-7">Description</div>
-            <div class="col-span-2 text-right">Qty</div>
-            <div class="col-span-2 text-right">Rate</div>
+            <div class="col-span-7">Descrição</div>
+            <div class="col-span-2 text-right">Qtd.</div>
+            <div class="col-span-2 text-right">Valor</div>
             <div class="col-span-1"></div>
           </div>
           {#each drawerFormData.lineItems || [] as item, index (item.id || `${index}`)}
@@ -940,7 +940,7 @@
                 <input
                   bind:value={item.description}
                   class="bg-background w-full rounded-md border px-3 py-2 text-sm"
-                  placeholder="Description"
+                  placeholder="Descrição"
                 />
               </div>
               <div class="col-span-2">
@@ -984,26 +984,26 @@
 
       {#if selectedRecurring}
         <div class="border-t pt-4">
-          <h4 class="text-muted-foreground mb-2 text-sm font-medium">Statistics</h4>
+          <h4 class="text-muted-foreground mb-2 text-sm font-medium">Estatísticas</h4>
           <div class="space-y-2 text-sm">
             <div class="flex justify-between">
-              <span class="text-muted-foreground">Created</span>
+              <span class="text-muted-foreground">Criado</span>
               <span>{formatDate(selectedRecurring.createdAt)}</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-muted-foreground">Start Date</span>
+              <span class="text-muted-foreground">Data de início</span>
               <span
                 >{selectedRecurring.startDate ? formatDate(selectedRecurring.startDate) : '-'}</span
               >
             </div>
             {#if selectedRecurring.endDate}
               <div class="flex justify-between">
-                <span class="text-muted-foreground">End Date</span>
+                <span class="text-muted-foreground">Data final</span>
                 <span>{formatDate(selectedRecurring.endDate)}</span>
               </div>
             {/if}
             <div class="flex justify-between">
-              <span class="text-muted-foreground">Next Invoice</span>
+              <span class="text-muted-foreground">Próxima fatura</span>
               <span
                 >{selectedRecurring.nextGenerationDate
                   ? formatDate(selectedRecurring.nextGenerationDate)
@@ -1011,7 +1011,7 @@
               >
             </div>
             <div class="flex justify-between">
-              <span class="text-muted-foreground">Invoices Generated</span>
+              <span class="text-muted-foreground">Faturas geradas</span>
               <span class="font-medium">{selectedRecurring.invoicesGenerated}</span>
             </div>
           </div>
@@ -1024,7 +1024,7 @@
             target="RecurringInvoice"
             definitions={data.customFieldDefinitions || []}
             values={selectedRecurring.customFields || {}}
-            title="Custom Fields"
+            title="Campos personalizados"
             formAction="?/updateCustomFields"
             extraFields={{ recurringId: String(selectedRecurring.id) }}
           />

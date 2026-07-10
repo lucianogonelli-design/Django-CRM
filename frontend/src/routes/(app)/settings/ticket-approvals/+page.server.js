@@ -9,7 +9,7 @@ import { apiRequest } from '$lib/api-helpers.js';
 export async function load({ cookies, locals }) {
   const profile = locals.profile;
   if (profile?.role !== 'ADMIN' && !profile?.is_organization_admin) {
-    throw error(403, 'Only admins can manage approval rules');
+    throw error(403, 'Somente administradores podem gerenciar regras de aprovação');
   }
 
   try {
@@ -39,6 +39,6 @@ export async function load({ cookies, locals }) {
     };
   } catch (err) {
     console.error('Failed to load approval rules:', err);
-    throw error(500, 'Failed to load approval rules');
+    throw error(500, 'Falha ao carregar regras de aprovação');
   }
 }

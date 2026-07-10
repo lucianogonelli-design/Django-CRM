@@ -57,36 +57,36 @@
 
   // Industry options for drawer
   const industryOptions = [
-    { value: 'ADVERTISING', label: 'Advertising' },
-    { value: 'AGRICULTURE', label: 'Agriculture' },
-    { value: 'APPAREL & ACCESSORIES', label: 'Apparel & Accessories' },
-    { value: 'AUTOMOTIVE', label: 'Automotive' },
-    { value: 'BANKING', label: 'Banking' },
-    { value: 'BIOTECHNOLOGY', label: 'Biotechnology' },
-    { value: 'BUILDING MATERIALS & EQUIPMENT', label: 'Building Materials & Equipment' },
-    { value: 'CHEMICAL', label: 'Chemical' },
-    { value: 'COMPUTER', label: 'Computer' },
-    { value: 'EDUCATION', label: 'Education' },
-    { value: 'ELECTRONICS', label: 'Electronics' },
-    { value: 'ENERGY', label: 'Energy' },
-    { value: 'ENTERTAINMENT & LEISURE', label: 'Entertainment & Leisure' },
-    { value: 'FINANCE', label: 'Finance' },
-    { value: 'FOOD & BEVERAGE', label: 'Food & Beverage' },
-    { value: 'GROCERY', label: 'Grocery' },
-    { value: 'HEALTHCARE', label: 'Healthcare' },
-    { value: 'INSURANCE', label: 'Insurance' },
-    { value: 'LEGAL', label: 'Legal' },
-    { value: 'MANUFACTURING', label: 'Manufacturing' },
-    { value: 'PUBLISHING', label: 'Publishing' },
-    { value: 'REAL ESTATE', label: 'Real Estate' },
-    { value: 'SERVICE', label: 'Service' },
+    { value: 'ADVERTISING', label: 'Publicidade' },
+    { value: 'AGRICULTURE', label: 'Agricultura' },
+    { value: 'APPAREL & ACCESSORIES', label: 'Vestuário e acessórios' },
+    { value: 'AUTOMOTIVE', label: 'Automotivo' },
+    { value: 'BANKING', label: 'Setor bancário' },
+    { value: 'BIOTECHNOLOGY', label: 'Biotecnologia' },
+    { value: 'BUILDING MATERIALS & EQUIPMENT', label: 'Materiais e equipamentos de construção' },
+    { value: 'CHEMICAL', label: 'Químico' },
+    { value: 'COMPUTER', label: 'Informática' },
+    { value: 'EDUCATION', label: 'Educação' },
+    { value: 'ELECTRONICS', label: 'Eletrônicos' },
+    { value: 'ENERGY', label: 'Energia' },
+    { value: 'ENTERTAINMENT & LEISURE', label: 'Entretenimento e lazer' },
+    { value: 'FINANCE', label: 'Finanças' },
+    { value: 'FOOD & BEVERAGE', label: 'Alimentos e bebidas' },
+    { value: 'GROCERY', label: 'Mercearia' },
+    { value: 'HEALTHCARE', label: 'Saúde' },
+    { value: 'INSURANCE', label: 'Seguros' },
+    { value: 'LEGAL', label: 'Jurídico' },
+    { value: 'MANUFACTURING', label: 'Indústria' },
+    { value: 'PUBLISHING', label: 'Editorial' },
+    { value: 'REAL ESTATE', label: 'Imobiliário' },
+    { value: 'SERVICE', label: 'Serviços' },
     { value: 'SOFTWARE', label: 'Software' },
-    { value: 'SPORTS', label: 'Sports' },
-    { value: 'TECHNOLOGY', label: 'Technology' },
-    { value: 'TELECOMMUNICATIONS', label: 'Telecommunications' },
-    { value: 'TELEVISION', label: 'Television' },
-    { value: 'TRANSPORTATION', label: 'Transportation' },
-    { value: 'VENTURE CAPITAL', label: 'Venture Capital' }
+    { value: 'SPORTS', label: 'Esportes' },
+    { value: 'TECHNOLOGY', label: 'Tecnologia' },
+    { value: 'TELECOMMUNICATIONS', label: 'Telecomunicações' },
+    { value: 'TELEVISION', label: 'Televisão' },
+    { value: 'TRANSPORTATION', label: 'Transporte' },
+    { value: 'VENTURE CAPITAL', label: 'Capital de risco' }
   ];
 
   // Country options for drawer
@@ -101,75 +101,75 @@
 
   // Base drawer columns (using $derived for dynamic currency symbol)
   const baseDrawerColumns = $derived([
-    { key: 'name', label: 'Name', type: 'text' },
+    { key: 'name', label: 'Nome', type: 'text' },
     {
       key: 'industry',
-      label: 'Industry',
+      label: 'Setor',
       type: 'select',
       icon: Briefcase,
       options: industryOptions,
-      placeholder: 'Select industry'
+      placeholder: 'Selecionar setor'
     },
     {
       key: 'website',
-      label: 'Website',
+      label: 'Site',
       type: 'text',
       icon: Globe,
       placeholder: 'https://example.com'
     },
-    { key: 'phone', label: 'Phone', type: 'text', icon: Phone, placeholder: '+1 (555) 000-0000' },
+    { key: 'phone', label: 'Telefone', type: 'text', icon: Phone, placeholder: '+1 (555) 000-0000' },
     {
       key: 'email',
-      label: 'Email',
+      label: 'E-mail',
       type: 'email',
       icon: Mail,
       placeholder: 'contact@company.com'
     },
     {
       key: 'annualRevenue',
-      label: 'Revenue',
+      label: 'Receita',
       type: 'number',
       icon: DollarSign,
       placeholder: '0'
     },
     {
       key: 'currency',
-      label: 'Currency',
+      label: 'Moeda',
       type: 'select',
       icon: Banknote,
       options: currencyOptions,
-      placeholder: 'Select currency'
+      placeholder: 'Selecionar moeda'
     },
     {
       key: 'numberOfEmployees',
-      label: 'Employees',
+      label: 'Funcionários',
       type: 'number',
       icon: Users,
       placeholder: '0'
     },
     {
       key: 'addressLine',
-      label: 'Address',
+      label: 'Endereço',
       type: 'text',
       icon: MapPin,
-      placeholder: 'Street address'
+      placeholder: 'Endereço'
     },
-    { key: 'city', label: 'City', type: 'text', placeholder: 'City' },
-    { key: 'state', label: 'State', type: 'text', placeholder: 'State/Province' },
-    { key: 'postcode', label: 'Postal Code', type: 'text', placeholder: 'Postal code' },
+    { key: 'city', label: 'Cidade', type: 'text', placeholder: 'Cidade' },
+    { key: 'state', label: 'Estado', type: 'text', placeholder: 'Estado/Província' },
+    { key: 'postcode', label: 'CEP', type: 'text', placeholder: 'CEP' },
     {
       key: 'country',
-      label: 'Country',
+      label: 'País',
       type: 'select',
       options: countryOptions,
-      placeholder: 'Select country'
+      placeholder: 'Selecionar país'
     },
     {
       key: 'description',
-      label: 'Notes',
+      label: 'Notas',
       type: 'textarea',
       icon: FileText,
-      placeholder: 'Add notes about this account...'
+      placeholder: 'Adicione notas sobre esta conta...'
     }
   ]);
 
@@ -177,30 +177,30 @@
   const columns = [
     {
       key: 'name',
-      label: 'Account',
+      label: 'Conta',
       type: 'text',
       width: 'w-60',
       canHide: false,
       emptyText: 'Untitled'
     },
-    { key: 'industry', label: 'Industry', type: 'text', width: 'w-40', emptyText: '' },
+    { key: 'industry', label: 'Setor', type: 'text', width: 'w-40', emptyText: '' },
     {
       key: 'annualRevenue',
-      label: 'Revenue',
+      label: 'Receita',
       type: 'number',
       width: 'w-32',
       format: (value, row) => formatCurrency(value, row?.currency || 'USD', true)
     },
-    { key: 'phone', label: 'Phone', type: 'text', width: 'w-36', emptyText: '' },
+    { key: 'phone', label: 'Telefone', type: 'text', width: 'w-36', emptyText: '' },
     {
       key: 'createdAt',
-      label: 'Created',
+      label: 'Criado',
       type: 'date',
       width: 'w-36',
       editable: false
     },
     // Hidden by default
-    { key: 'website', label: 'Website', type: 'text', width: 'w-44', canHide: true, emptyText: '' }
+    { key: 'website', label: 'Site', type: 'text', width: 'w-44', canHide: true, emptyText: '' }
   ];
 
   // Default visible columns (excludes website; status removed - using tabs instead)
@@ -270,20 +270,20 @@
     ...baseDrawerColumns,
     {
       key: 'assignedTo',
-      label: 'Assigned To',
+      label: 'Atribuído a',
       type: 'multiselect',
       icon: UserPlus,
       options: userOptions,
-      placeholder: 'Select users',
+      placeholder: 'Selecionar usuários',
       emptyText: 'Not assigned'
     },
     {
       key: 'contacts',
-      label: 'Contacts',
+      label: 'Contatos',
       type: 'multiselect',
       icon: Contact,
       options: contactOptions,
-      placeholder: 'Link contacts',
+      placeholder: 'Vincular contatos',
       emptyText: 'No contacts'
     },
     {
@@ -292,7 +292,7 @@
       type: 'multiselect',
       icon: Tag,
       options: tagOptions,
-      placeholder: 'Add tags',
+      placeholder: 'Adicionar tags',
       emptyText: 'No tags'
     }
   ]);
@@ -451,7 +451,7 @@
 
   // Industry options for filter
   const industryFilterOptions = $derived([
-    { value: '', label: 'All Industries' },
+    { value: '', label: 'Todos os setores' },
     ...industries.map((ind) => ({ value: ind, label: ind }))
   ]);
 
@@ -659,7 +659,7 @@
    */
   async function handleDelete() {
     if (!selectedAccount) return;
-    if (!confirm(`Are you sure you want to delete "${selectedAccount.name}"?`)) return;
+    if (!confirm(`Tem certeza de que deseja excluir "${selectedAccount.name}"?`)) return;
 
     formState.accountId = selectedAccount.id;
     await tick();
@@ -704,9 +704,9 @@
           }
           await invalidateAll();
         } else if (result.type === 'failure') {
-          toast.error(result.data?.error || 'Operation failed');
+          toast.error(result.data?.error || 'A operação falhou');
         } else if (result.type === 'error') {
-          toast.error('An unexpected error occurred');
+          toast.error('Ocorreu um erro inesperado');
         }
       };
     };
@@ -750,11 +750,11 @@
 </script>
 
 <svelte:head>
-  <title>Accounts - BottleCRM</title>
+  <title>Contas - BottleCRM</title>
 </svelte:head>
 
 <div class="flex flex-col">
-<PageHeader title="Accounts" subtitle="{filteredAccounts.length} of {accounts.length} accounts">
+<PageHeader title="Contas" subtitle="{filteredAccounts.length} of {accounts.length} accounts">
   {#snippet actions()}
     <div class="flex items-center gap-2">
       <!-- Status Filter Chips -->
@@ -767,7 +767,7 @@
             ? 'bg-[var(--color-primary-default)] text-white'
             : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
         >
-          All
+          Todos
           <span
             class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'ALL'
               ? 'bg-[var(--color-primary-dark)] text-white/90'
@@ -784,7 +784,7 @@
             ? 'bg-[var(--color-success-default)] text-white'
             : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
         >
-          Active
+          Ativo
           <span
             class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'active'
               ? 'bg-[var(--color-success-dark)] text-white/90'
@@ -801,7 +801,7 @@
             ? 'bg-[var(--text-secondary)] text-white'
             : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
         >
-          Closed
+          Fechado
           <span
             class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'closed'
               ? 'bg-[var(--text-tertiary)] text-white/90'
@@ -830,7 +830,7 @@
           {/snippet}
         </DropdownMenu.Trigger>
         <DropdownMenu.Content align="end" class="w-48">
-          <DropdownMenu.Label>Toggle columns</DropdownMenu.Label>
+          <DropdownMenu.Label>Alternar colunas</DropdownMenu.Label>
           <DropdownMenu.Separator />
           {#each columns as column (column.key)}
             <DropdownMenu.CheckboxItem
@@ -846,12 +846,12 @@
       </DropdownMenu.Root>
       <Button onclick={openCreate} disabled={false}>
         <Plus class="mr-2 h-4 w-4" />
-        New Account
+        Nova conta
       </Button>
     </div>
   {/snippet}
   {#snippet tabs()}
-    <ViewTabs views={[{ id: 'all', label: 'All', count: pagination.total }]} active="all" />
+    <ViewTabs views={[{ id: 'all', label: 'Todos', count: pagination.total }]} active="all" />
   {/snippet}
 </PageHeader>
 
@@ -860,16 +860,16 @@
     <SearchInput
       value={filters.search}
       onchange={(value) => updateFilters({ ...filters, search: value })}
-      placeholder="Search accounts..."
+      placeholder="Buscar contas..."
     />
     <SelectFilter
-      label="Industry"
+      label="Setor"
       options={industryFilterOptions}
       value={filters.industry}
       onchange={(value) => updateFilters({ ...filters, industry: value })}
     />
     <DateRangeFilter
-      label="Created"
+      label="Criado"
       startDate={filters.created_at_gte}
       endDate={filters.created_at_lte}
       onchange={(start, end) =>
@@ -881,7 +881,7 @@
       onchange={(ids) => updateFilters({ ...filters, tags: ids })}
     />
     {#if activeFiltersCount > 0}
-      <FilterPill label="Clear all" dashed onclick={clearFilters} />
+      <FilterPill label="Limpar tudo" dashed onclick={clearFilters} />
     {/if}
     {#snippet meta()}
       <span>{filteredAccounts.length} of {pagination.total} accounts</span>
@@ -895,9 +895,9 @@
       >
         <Building2 class="size-8 text-[var(--text-tertiary)]" />
       </div>
-      <h3 class="text-lg font-medium text-[var(--text-primary)]">No accounts found</h3>
+      <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhuma conta encontrada</h3>
       <p class="mt-1 text-sm text-[var(--text-secondary)]">
-        Try adjusting your filters or create a new account
+        Tente ajustar os filtros ou crie uma nova conta
       </p>
     </div>
   {:else}
@@ -917,7 +917,7 @@
             >
               <Building2 class="size-8 text-[var(--text-tertiary)]" />
             </div>
-            <h3 class="text-lg font-medium text-[var(--text-primary)]">No accounts found</h3>
+            <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhuma conta encontrada</h3>
           </div>
         {/snippet}
       </CrmTable>
@@ -947,13 +947,13 @@
                     <span
                       class="inline-flex items-center rounded-full bg-[var(--color-success-light)] px-2.5 py-1 text-xs font-medium text-[var(--color-success-default)] dark:bg-[var(--color-success-default)]/15"
                     >
-                      Active
+                      Ativo
                     </span>
                   {:else}
                     <span
                       class="inline-flex items-center rounded-full bg-[var(--surface-sunken)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]"
                     >
-                      Closed
+                      Fechado
                     </span>
                   {/if}
                 </div>
@@ -1022,10 +1022,10 @@
           <AlertTriangle class="mt-0.5 size-4 shrink-0 text-[var(--color-negative-default)]" />
           <div>
             <p class="text-sm font-medium text-[var(--color-negative-default)]">
-              This account is closed
+              Esta conta está fechada
             </p>
             <p class="mt-0.5 text-xs text-[var(--color-negative-default)]/80">
-              Reopen the account to make changes
+              Reabra a conta para fazer alterações
             </p>
           </div>
         </div>
@@ -1046,7 +1046,7 @@
             <p class="mt-0.5 text-lg font-semibold text-[var(--text-primary)]">
               {selectedAccount.contactCount || 0}
             </p>
-            <p class="text-[10px] text-[var(--text-secondary)]">Contacts</p>
+            <p class="text-[10px] text-[var(--text-secondary)]">Contatos</p>
           </div>
           <div class="rounded-[var(--radius-lg)] bg-[var(--surface-sunken)] p-2 text-center">
             <div class="flex items-center justify-center gap-1 text-[var(--text-tertiary)]">
@@ -1055,7 +1055,7 @@
             <p class="mt-0.5 text-lg font-semibold text-[var(--text-primary)]">
               {selectedAccount.opportunityCount || 0}
             </p>
-            <p class="text-[10px] text-[var(--text-secondary)]">Opportunities</p>
+            <p class="text-[10px] text-[var(--text-secondary)]">Oportunidades</p>
           </div>
           <div class="rounded-[var(--radius-lg)] bg-[var(--surface-sunken)] p-2 text-center">
             <div class="flex items-center justify-center gap-1 text-[var(--text-tertiary)]">
@@ -1073,7 +1073,7 @@
             <p class="mt-0.5 text-lg font-semibold text-[var(--text-primary)]">
               {selectedAccount.taskCount || 0}
             </p>
-            <p class="text-[10px] text-[var(--text-secondary)]">Tasks</p>
+            <p class="text-[10px] text-[var(--text-secondary)]">Tarefas</p>
           </div>
         </div>
       </div>
@@ -1087,21 +1087,21 @@
           <div class="flex gap-2">
             <Button variant="outline" size="sm" onclick={handleAddContact} class="flex-1">
               <Users class="mr-1.5 h-3.5 w-3.5" />
-              Add Contact
+              Adicionar contato
             </Button>
             <Button variant="outline" size="sm" onclick={handleAddOpportunity} class="flex-1">
               <Target class="mr-1.5 h-3.5 w-3.5" />
-              Add Opportunity
+              Adicionar oportunidade
             </Button>
           </div>
           <div class="mt-2 flex gap-2">
             <Button variant="outline" size="sm" onclick={handleAddTicket} class="flex-1">
               <AlertTriangle class="mr-1.5 h-3.5 w-3.5" />
-              Add Ticket
+              Adicionar ticket
             </Button>
             <Button variant="outline" size="sm" onclick={handleAddTask} class="flex-1">
               <CheckSquare class="mr-1.5 h-3.5 w-3.5" />
-              Add Task
+              Adicionar tarefa
             </Button>
           </div>
         </div>
@@ -1110,17 +1110,17 @@
       <!-- Metadata -->
       <div>
         <p class="mb-2 text-xs font-medium tracking-wider text-[var(--text-tertiary)] uppercase">
-          Details
+          Detalhes
         </p>
         <div class="grid grid-cols-2 gap-3 text-sm">
           <div>
-            <p class="text-xs text-[var(--text-tertiary)]">Owner</p>
+            <p class="text-xs text-[var(--text-tertiary)]">Responsável</p>
             <p class="font-medium text-[var(--text-primary)]">
-              {selectedAccount.owner?.name || 'Unassigned'}
+              {selectedAccount.owner?.name || 'Não atribuído'}
             </p>
           </div>
           <div>
-            <p class="text-xs text-[var(--text-tertiary)]">Created</p>
+            <p class="text-xs text-[var(--text-tertiary)]">Criado</p>
             <p class="font-medium text-[var(--text-primary)]">
               {formatRelativeDate(selectedAccount.createdAt)}
             </p>
@@ -1143,12 +1143,12 @@
 
   {#snippet footerActions()}
     {#if drawerMode === 'create'}
-      <Button variant="outline" onclick={closeDrawer} disabled={isSubmitting}>Cancel</Button>
+      <Button variant="outline" onclick={closeDrawer} disabled={isSubmitting}>Cancelar</Button>
       <Button onclick={handleDrawerSave} disabled={isSubmitting || !drawerFormData.name?.trim()}>
-        {isSubmitting ? 'Creating...' : 'Create Account'}
+        {isSubmitting ? 'Criando...' : 'Criar conta'}
       </Button>
     {:else if isClosed}
-      <Button variant="outline" onclick={closeDrawer} disabled={isSubmitting}>Cancel</Button>
+      <Button variant="outline" onclick={closeDrawer} disabled={isSubmitting}>Cancelar</Button>
       <Button
         variant="outline"
         class="text-[var(--color-success-default)] hover:text-[var(--color-success-dark)]"
@@ -1159,7 +1159,7 @@
         Reopen Account
       </Button>
     {:else}
-      <Button variant="outline" onclick={closeDrawer} disabled={isSubmitting}>Cancel</Button>
+      <Button variant="outline" onclick={closeDrawer} disabled={isSubmitting}>Cancelar</Button>
       <Button
         variant="ghost"
         class="text-[var(--color-primary-default)] hover:text-[var(--color-primary-dark)]"
@@ -1167,10 +1167,10 @@
         disabled={isSubmitting}
       >
         <Lock class="mr-1.5 size-4" />
-        Close Account
+        Fechar conta
       </Button>
       <Button onclick={handleDrawerUpdate} disabled={isSubmitting || !drawerFormData.name?.trim()}>
-        {isSubmitting ? 'Saving...' : 'Save'}
+        {isSubmitting ? 'Salvando...' : 'Salvar'}
       </Button>
     {/if}
   {/snippet}

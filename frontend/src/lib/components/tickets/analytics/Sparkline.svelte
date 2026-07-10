@@ -60,7 +60,7 @@
 <div class="text-[var(--text-secondary)]">
   {#if numericPoints.length === 0}
     <div class="flex h-20 items-center justify-center text-xs italic">
-      Not enough data for the selected window.
+      Dados insuficientes para a janela selecionada.
     </div>
   {:else}
     <svg

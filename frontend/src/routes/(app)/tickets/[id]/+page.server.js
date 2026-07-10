@@ -4,7 +4,7 @@ import { apiRequest } from '$lib/api-helpers.js';
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ params, locals, cookies, url }) {
   const org = locals.org;
-  if (!org) throw error(401, 'Organization context required');
+  if (!org) throw error(401, 'Contexto da organização é obrigatório');
 
   try {
     // Cheap probe: if this ticket is a merged duplicate, the backend returns
@@ -55,7 +55,7 @@ export async function load({ params, locals, cookies, url }) {
       ).catch(() => ({}))
     ]);
 
-    if (!detail || !detail.cases_obj) throw error(404, 'Ticket not found');
+    if (!detail || !detail.cases_obj) throw error(404, 'Ticket não encontrado');
 
     const c = detail.cases_obj;
     const routedActivity = (detail.activities || []).find(
@@ -215,7 +215,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Update ticket error:', err);
-      return fail(500, { error: 'Failed to update ticket' });
+      return fail(500, { error: 'Falha ao atualizar ticket' });
     }
   },
 
@@ -232,7 +232,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Link solution error:', err);
-      return fail(500, { error: 'Failed to link solution' });
+      return fail(500, { error: 'Falha ao vincular solução' });
     }
   },
 
@@ -249,7 +249,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Unlink solution error:', err);
-      return fail(500, { error: 'Failed to unlink solution' });
+      return fail(500, { error: 'Falha ao desvincular solução' });
     }
   },
 
@@ -260,7 +260,7 @@ export const actions = {
     try {
       parsed = JSON.parse(raw);
     } catch {
-      return fail(400, { error: 'Malformed custom_fields payload' });
+      return fail(400, { error: 'Payload de custom_fields malformado' });
     }
     try {
       await apiRequest(
@@ -278,9 +278,9 @@ export const actions = {
   merge: async ({ request, params, locals, cookies }) => {
     const form = await request.formData();
     const intoId = form.get('into_id')?.toString();
-    if (!intoId) return fail(400, { error: 'Target ticket is required' });
+    if (!intoId) return fail(400, { error: 'O ticket de destino é obrigatório' });
     if (intoId === params.id) {
-      return fail(400, { error: 'Cannot merge a ticket into itself' });
+      return fail(400, { error: 'Não é possível mesclar um ticket com ele mesmo' });
     }
     try {
       const result = await apiRequest(
@@ -328,7 +328,7 @@ export const actions = {
   comment: async ({ request, params, locals, cookies }) => {
     const form = await request.formData();
     const body = form.get('body')?.toString().trim();
-    if (!body) return fail(400, { error: 'Comment body required' });
+    if (!body) return fail(400, { error: 'O corpo do comentário é obrigatório' });
     const isInternal = form.get('is_internal')?.toString() === 'true';
     try {
       await apiRequest(
@@ -342,7 +342,7 @@ export const actions = {
       return { success: true, isInternal };
     } catch (err) {
       console.error('Add comment error:', err);
-      return fail(500, { error: 'Failed to add comment' });
+      return fail(500, { error: 'Falha ao adicionar comentário' });
     }
   }
 };

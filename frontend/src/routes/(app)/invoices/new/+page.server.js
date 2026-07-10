@@ -10,7 +10,7 @@ export async function load({ locals, cookies }) {
   const org = locals.org;
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   try {
@@ -101,10 +101,10 @@ export const actions = {
       const contactId = form.get('contactId')?.toString().trim();
 
       if (!accountId) {
-        return fail(400, { error: 'Account is required' });
+        return fail(400, { error: 'A conta é obrigatória' });
       }
       if (!contactId) {
-        return fail(400, { error: 'Contact is required' });
+        return fail(400, { error: 'O contato é obrigatório' });
       }
 
       // Parse line items
@@ -119,7 +119,7 @@ export const actions = {
       // Build invoice data
       const clientEmail = form.get('clientEmail')?.toString().trim() || '';
       if (!clientEmail) {
-        return fail(400, { error: 'Client email is required' });
+        return fail(400, { error: 'O e-mail do cliente é obrigatório' });
       }
 
       const invoiceData = {

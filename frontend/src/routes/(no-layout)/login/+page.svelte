@@ -26,16 +26,16 @@
       if (result?.type === 'success') {
         magicLinkSent = true;
       } else if (result?.type === 'failure') {
-        magicLinkError = result.data?.error || 'Something went wrong. Please try again.';
+        magicLinkError = result.data?.error || 'Algo deu errado. Tente novamente.';
       } else if (!result) {
-        magicLinkError = 'Something went wrong. Please try again.';
+        magicLinkError = 'Algo deu errado. Tente novamente.';
       }
     };
   }
 </script>
 
 <svelte:head>
-  <title>Sign in | BottleCRM</title>
+  <title>Entrar | BottleCRM</title>
   <meta
     name="description"
     content="Sign in or sign up for BottleCRM to manage your contacts, deals, and grow your business."
@@ -53,7 +53,7 @@
 
     <!-- Login Card -->
     <div class="login-card">
-      <h1 class="login-title">Sign in to your account</h1>
+      <h1 class="login-title">Entre na sua conta</h1>
 
       <!-- Google Sign In -->
       <a
@@ -64,10 +64,10 @@
       >
         {#if isLoading}
           <span class="spinner"></span>
-          <span>Redirecting...</span>
+          <span>Redirecionando...</span>
         {:else}
           <img src={imgGoogle} alt="" class="google-icon" />
-          <span>Continue with Google</span>
+          <span>Continuar com o Google</span>
         {/if}
       </a>
 
@@ -79,15 +79,15 @@
       <!-- Magic Link -->
       {#if magicLinkSent}
         <div class="magic-link-success">
-          <p>Check your email for a sign-in link.</p>
-          <p class="magic-link-hint">The link expires in 10 minutes.</p>
+          <p>Verifique seu e-mail para obter o link de acesso.</p>
+          <p class="magic-link-hint">O link expira em 10 minutos.</p>
         </div>
       {:else}
         <form method="POST" use:enhance={handleMagicLink} class="magic-link-form">
           <input
             type="email"
             name="email"
-            placeholder="Enter your email address"
+            placeholder="Informe seu endereço de e-mail"
             class="email-input"
             required
             bind:value={email}
@@ -96,9 +96,9 @@
           <button type="submit" class="magic-link-btn" disabled={isSendingLink}>
             {#if isSendingLink}
               <span class="spinner"></span>
-              <span>Sending...</span>
+              <span>Enviando...</span>
             {:else}
-              <span>Continue with email</span>
+              <span>Continuar com e-mail</span>
               <ArrowRight size={16} />
             {/if}
           </button>
@@ -111,14 +111,14 @@
 
     <!-- Help Links -->
     <div class="help-section">
-      <p class="help-text">New here? Just enter your email above to get started.</p>
+      <p class="help-text">Novo por aqui? Basta informar seu e-mail acima para começar.</p>
     </div>
 
     <!-- Footer -->
     <footer class="login-footer">
-      <a href="https://bottlecrm.io/privacy-policy">Privacy Policy</a>
+      <a href="https://bottlecrm.io/privacy-policy">Política de Privacidade</a>
       <span class="dot"></span>
-      <a href="https://bottlecrm.io/terms">Terms of Service</a>
+      <a href="https://bottlecrm.io/terms">Termos de Serviço</a>
       <span class="dot"></span>
       <a href="https://github.com/MicroPyramid/Django-CRM" target="_blank" rel="noopener">GitHub</a>
     </footer>

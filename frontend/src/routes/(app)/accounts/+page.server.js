@@ -18,7 +18,7 @@ export async function load({ locals, url, cookies }) {
   const org = locals.org;
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   // Parse filter params from URL
@@ -251,7 +251,7 @@ export const actions = {
       }
 
       if (!name) {
-        return fail(400, { error: 'Account name is required.' });
+        return fail(400, { error: 'O nome da conta é obrigatório.' });
       }
 
       const accountData = {
@@ -286,7 +286,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error creating account:', err);
-      return fail(500, { error: 'Failed to create account' });
+      return fail(500, { error: 'Falha ao criar conta' });
     }
   },
 
@@ -330,7 +330,7 @@ export const actions = {
       }
 
       if (!accountId || !name) {
-        return fail(400, { error: 'Account ID and name are required.' });
+        return fail(400, { error: 'ID e nome da conta são obrigatórios.' });
       }
 
       const accountData = {
@@ -365,7 +365,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error updating account:', err);
-      return fail(500, { error: 'Failed to update account' });
+      return fail(500, { error: 'Falha ao atualizar conta' });
     }
   },
 
@@ -375,7 +375,7 @@ export const actions = {
       const accountId = form.get('accountId')?.toString();
 
       if (!accountId) {
-        return fail(400, { error: 'Account ID is required.' });
+        return fail(400, { error: 'O ID da conta é obrigatório.' });
       }
 
       await apiRequest(
@@ -390,7 +390,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error deactivating account:', err);
-      return fail(500, { error: 'Failed to deactivate account' });
+      return fail(500, { error: 'Falha ao desativar conta' });
     }
   },
 
@@ -400,7 +400,7 @@ export const actions = {
       const accountId = form.get('accountId')?.toString();
 
       if (!accountId) {
-        return fail(400, { error: 'Account ID is required.' });
+        return fail(400, { error: 'O ID da conta é obrigatório.' });
       }
 
       await apiRequest(
@@ -415,7 +415,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error activating account:', err);
-      return fail(500, { error: 'Failed to activate account' });
+      return fail(500, { error: 'Falha ao ativar conta' });
     }
   },
 
@@ -425,7 +425,7 @@ export const actions = {
       const accountId = form.get('accountId')?.toString();
 
       if (!accountId) {
-        return fail(400, { error: 'Account ID is required.' });
+        return fail(400, { error: 'O ID da conta é obrigatório.' });
       }
 
       await apiRequest(
@@ -439,7 +439,7 @@ export const actions = {
       return { success: true };
     } catch (err) {
       console.error('Error deleting account:', err);
-      return fail(500, { error: 'Failed to delete account' });
+      return fail(500, { error: 'Falha ao excluir conta' });
     }
   }
 };

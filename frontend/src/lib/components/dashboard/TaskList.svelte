@@ -118,20 +118,20 @@
   function formatDate(dateStr) {
     if (!dateStr) return '';
     const date = new Date(dateStr);
-    if (isToday(dateStr)) return 'Today';
+    if (isToday(dateStr)) return 'Hoje';
     if (isOverdue(dateStr)) {
       const days = Math.floor((today.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
-      return days === 1 ? 'Yesterday' : `${days}d ago`;
+      return days === 1 ? 'Ontem' : `há ${days}d`;
     }
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return date.toLocaleDateString('pt-BR', { month: 'short', day: 'numeric' });
   }
 
   /** @type {{ id: 'all' | 'overdue' | 'today' | 'week', label: string }[]} */
   const filterButtons = [
-    { id: 'all', label: 'All' },
-    { id: 'overdue', label: 'Overdue' },
-    { id: 'today', label: 'Today' },
-    { id: 'week', label: 'Week' }
+    { id: 'all', label: 'Todos' },
+    { id: 'overdue', label: 'Vencido' },
+    { id: 'today', label: 'Hoje' },
+    { id: 'week', label: 'Semana' }
   ];
 </script>
 
@@ -148,10 +148,10 @@
       >
         <ListTodo class="size-4 text-[var(--color-primary-default)]" />
       </div>
-      <h3 class="text-sm font-semibold tracking-tight text-[var(--text-primary)]">My Tasks</h3>
+      <h3 class="text-sm font-semibold tracking-tight text-[var(--text-primary)]">Minhas tarefas</h3>
     </div>
     <Button variant="ghost" size="sm" href="/tasks" class="gap-1 text-xs font-medium">
-      View all
+      Ver tudo
       <ChevronRight class="size-3.5" />
     </Button>
   </div>
@@ -189,8 +189,8 @@
         >
           <ListTodo class="size-6 text-[var(--text-tertiary)]" />
         </div>
-        <p class="text-sm font-medium text-[var(--text-secondary)]">No tasks found</p>
-        <p class="text-xs text-[var(--text-tertiary)]">All caught up!</p>
+        <p class="text-sm font-medium text-[var(--text-secondary)]">Nenhuma tarefa encontrada</p>
+        <p class="text-xs text-[var(--text-tertiary)]">Tudo em dia!</p>
       </div>
     {:else}
       <div class="divide-y divide-[var(--border-default)]/30">

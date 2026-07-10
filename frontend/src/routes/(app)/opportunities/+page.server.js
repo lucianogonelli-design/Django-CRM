@@ -23,7 +23,7 @@ export async function load({ locals, cookies, url }) {
   }
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   // Parse view mode (list | kanban)
@@ -315,7 +315,7 @@ export const actions = {
       const org = locals.org;
 
       if (!org) {
-        return fail(400, { message: 'Organization context required' });
+        return fail(400, { message: 'Contexto da organização é obrigatório' });
       }
 
       // Build opportunity data for Django API with all fields
@@ -343,7 +343,7 @@ export const actions = {
         { cookies, org }
       );
 
-      return { success: true, message: 'Opportunity created successfully' };
+      return { success: true, message: 'Oportunidade criada com sucesso' };
     } catch (err) {
       console.error('Error creating opportunity:', err);
       return fail(500, { message: `Failed to create opportunity: ${err.message}` });
@@ -357,7 +357,7 @@ export const actions = {
       const org = locals.org;
 
       if (!opportunityId || !org) {
-        return fail(400, { message: 'Missing required data' });
+        return fail(400, { message: 'Dados obrigatórios ausentes' });
       }
 
       // Build opportunity data only for fields that are present in the form
@@ -422,7 +422,7 @@ export const actions = {
         { cookies, org }
       );
 
-      return { success: true, message: 'Opportunity updated successfully' };
+      return { success: true, message: 'Oportunidade atualizada com sucesso' };
     } catch (err) {
       console.error('Error updating opportunity:', err);
       return fail(500, { message: `Failed to update opportunity: ${err.message}` });
@@ -439,7 +439,7 @@ export const actions = {
       const org = locals.org;
 
       if (!opportunityId || !stage || !org) {
-        return fail(400, { message: 'Missing required data' });
+        return fail(400, { message: 'Dados obrigatórios ausentes' });
       }
 
       /** @type {Record<string, string>} */
@@ -468,7 +468,7 @@ export const actions = {
       const org = locals.org;
 
       if (!opportunityId || !newStage || !org) {
-        return fail(400, { message: 'Missing required data' });
+        return fail(400, { message: 'Dados obrigatórios ausentes' });
       }
 
       // Update via API with PATCH (partial update)
@@ -493,16 +493,16 @@ export const actions = {
       const org = locals.org;
 
       if (!opportunityId || !userId || !org) {
-        return fail(400, { message: 'Missing required data' });
+        return fail(400, { message: 'Dados obrigatórios ausentes' });
       }
 
       // Delete via API
       await apiRequest(`/opportunities/${opportunityId}/`, { method: 'DELETE' }, { cookies, org });
 
-      return { success: true, message: 'Opportunity deleted successfully' };
+      return { success: true, message: 'Oportunidade excluída com sucesso' };
     } catch (err) {
       console.error('Error deleting opportunity:', err);
-      return fail(500, { message: 'Failed to delete opportunity' });
+      return fail(500, { message: 'Falha ao excluir oportunidade' });
     }
   },
 
@@ -517,7 +517,7 @@ export const actions = {
       const org = locals.org;
 
       if (!opportunityId || !org) {
-        return fail(400, { message: 'Missing required data' });
+        return fail(400, { message: 'Dados obrigatórios ausentes' });
       }
 
       const lineItemData = {
@@ -539,7 +539,7 @@ export const actions = {
 
       return {
         success: true,
-        message: 'Product added',
+        message: 'Produto adicionado',
         lineItem: response.line_item,
         opportunityAmount: response.opportunity_amount
       };
@@ -557,7 +557,7 @@ export const actions = {
       const org = locals.org;
 
       if (!opportunityId || !lineItemId || !org) {
-        return fail(400, { message: 'Missing required data' });
+        return fail(400, { message: 'Dados obrigatórios ausentes' });
       }
 
       /** @type {Record<string, any>} */
@@ -596,7 +596,7 @@ export const actions = {
 
       return {
         success: true,
-        message: 'Product updated',
+        message: 'Produto atualizado',
         lineItem: response.line_item,
         opportunityAmount: response.opportunity_amount
       };
@@ -614,7 +614,7 @@ export const actions = {
       const org = locals.org;
 
       if (!opportunityId || !lineItemId || !org) {
-        return fail(400, { message: 'Missing required data' });
+        return fail(400, { message: 'Dados obrigatórios ausentes' });
       }
 
       const response = await apiRequest(
@@ -625,7 +625,7 @@ export const actions = {
 
       return {
         success: true,
-        message: 'Product removed',
+        message: 'Produto removido',
         opportunityAmount: response.opportunity_amount
       };
     } catch (err) {
@@ -645,7 +645,7 @@ export const actions = {
       const org = locals.org;
 
       if (!opportunityId || !org) {
-        return fail(400, { message: 'Missing required data' });
+        return fail(400, { message: 'Dados obrigatórios ausentes' });
       }
 
       const response = await apiRequest(
@@ -656,7 +656,7 @@ export const actions = {
 
       return {
         success: true,
-        message: 'Invoice created successfully',
+        message: 'Fatura criada com sucesso',
         invoiceId: response.invoice?.id
       };
     } catch (err) {

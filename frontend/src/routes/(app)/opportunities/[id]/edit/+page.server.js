@@ -3,7 +3,7 @@ import { apiRequest } from '$lib/api-helpers.js';
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ params, locals, cookies }) {
-  if (!locals.org) throw error(401, 'Organization context required');
+  if (!locals.org) throw error(401, 'Contexto da organização é obrigatório');
   try {
     const response = await apiRequest(
       `/opportunities/${params.id}/`,
@@ -18,7 +18,7 @@ export async function load({ params, locals, cookies }) {
     };
   } catch (err) {
     if (err?.status) throw err;
-    throw error(500, 'Failed to load opportunity');
+    throw error(500, 'Falha ao carregar oportunidade');
   }
 }
 
@@ -29,7 +29,7 @@ export const actions = {
     const get = /** @param {string} k */ (k) => form.get(k)?.toString().trim() || '';
 
     const name = get('name');
-    if (!name) return fail(400, { error: 'Name is required', values: Object.fromEntries(form) });
+    if (!name) return fail(400, { error: 'O nome é obrigatório', values: Object.fromEntries(form) });
 
     /** @type {Record<string, any>} */
     const body = { name };

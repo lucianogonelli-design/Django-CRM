@@ -8,7 +8,7 @@ const ACTIONS = ['notify', 'reassign', 'notify_and_reassign'];
 export async function load({ cookies, locals }) {
   const profile = locals.profile;
   if (profile?.role !== 'ADMIN' && !profile?.is_organization_admin) {
-    throw error(403, 'Only admins can manage escalation policies');
+    throw error(403, 'Somente administradores podem gerenciar políticas de escalonamento');
   }
 
   try {
@@ -36,7 +36,7 @@ export async function load({ cookies, locals }) {
     };
   } catch (err) {
     console.error('Failed to load escalation policies:', err);
-    throw error(500, 'Failed to load escalation policies');
+    throw error(500, 'Falha ao carregar políticas de escalonamento');
   }
 }
 
@@ -79,7 +79,7 @@ export const actions = {
   update: async ({ request, cookies, locals }) => {
     const formData = await request.formData();
     const id = String(formData.get('id') || '');
-    if (!id) return fail(400, { error: 'Missing policy id' });
+    if (!id) return fail(400, { error: 'ID da política ausente' });
     // priority is the natural key — frozen post-create. The API strips it,
     // but we strip client-side too so a stale form can't bump it.
     const body = buildBody(formData, { includePriority: false });
@@ -99,7 +99,7 @@ export const actions = {
   delete: async ({ request, cookies, locals }) => {
     const formData = await request.formData();
     const id = String(formData.get('id') || '');
-    if (!id) return fail(400, { error: 'Missing policy id' });
+    if (!id) return fail(400, { error: 'ID da política ausente' });
     try {
       await apiRequest(
         `/cases/escalation-policies/${id}/`,

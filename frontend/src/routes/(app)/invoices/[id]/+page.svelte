@@ -46,12 +46,12 @@
 
   // Payment terms options
   const PAYMENT_TERMS = [
-    { value: 'DUE_ON_RECEIPT', label: 'Due on Receipt' },
-    { value: 'NET_15', label: 'Net 15' },
-    { value: 'NET_30', label: 'Net 30' },
-    { value: 'NET_45', label: 'Net 45' },
-    { value: 'NET_60', label: 'Net 60' },
-    { value: 'CUSTOM', label: 'Custom' }
+    { value: 'DUE_ON_RECEIPT', label: 'Vencimento no recebimento' },
+    { value: 'NET_15', label: '15 dias' },
+    { value: 'NET_30', label: '30 dias' },
+    { value: 'NET_45', label: '45 dias' },
+    { value: 'NET_60', label: '60 dias' },
+    { value: 'CUSTOM', label: 'Personalizado' }
   ];
 
   // Status colors - using design system tokens
@@ -72,18 +72,18 @@
 
   // Status options for dropdown
   const INVOICE_STATUS_OPTIONS = [
-    { value: 'Draft', label: 'Draft' },
-    { value: 'Sent', label: 'Sent' },
-    { value: 'Viewed', label: 'Viewed' },
-    { value: 'Paid', label: 'Paid' },
-    { value: 'Partially_Paid', label: 'Partially Paid' },
-    { value: 'Overdue', label: 'Overdue' },
-    { value: 'Pending', label: 'Pending' },
-    { value: 'Cancelled', label: 'Cancelled' }
+    { value: 'Draft', label: 'Rascunho' },
+    { value: 'Sent', label: 'Enviado' },
+    { value: 'Viewed', label: 'Visualizado' },
+    { value: 'Paid', label: 'Pago' },
+    { value: 'Partially_Paid', label: 'Parcialmente pago' },
+    { value: 'Overdue', label: 'Vencido' },
+    { value: 'Pending', label: 'Pendente' },
+    { value: 'Cancelled', label: 'Cancelado' }
   ];
 
   // Form state - synced from data via $effect
-  /** @type {Partial<typeof data.invoice> & Record<string, any>} */
+  /** @type {Partial<typeof data.invoice> e Gravar<string, any>} */
   let invoice = $state({});
   /** @type {Array<{id: string, name: string, description: string, quantity: number, rate: number, amount: number}>} */
   let lineItems = $state([]);
@@ -182,7 +182,7 @@
   // Save changes
   async function saveChanges() {
     if (!hasValidLineItems()) {
-      toast.error('Please add at least one line item with a name/description and rate');
+      toast.error('Adicione pelo menos um item com nome/descrição e valor');
       return;
     }
     isSaving = true;
@@ -264,11 +264,11 @@
     return async ({ result }) => {
       isSaving = false;
       if (result.type === 'success') {
-        toast.success('Invoice updated');
+        toast.success('Fatura atualizada');
         currentTab = 'view';
         invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to update');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao atualizar');
       }
     };
   }}
@@ -311,9 +311,9 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'redirect') {
-        toast.success('Invoice cancelled');
+        toast.success('Fatura cancelada');
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to cancel invoice');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao cancelar fatura');
       }
     };
   }}
@@ -328,10 +328,10 @@
     return async ({ result }) => {
       isSaving = false;
       if (result.type === 'success') {
-        toast.success('Invoice sent');
+        toast.success('Fatura enviada');
         invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to send');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao enviar');
       }
     };
   }}
@@ -347,9 +347,9 @@
       isDownloadingPdf = false;
       if (result.type === 'success' && result.data?.pdf) {
         handlePdfDownload(result.data.pdf, result.data.filename);
-        toast.success('PDF downloaded');
+        toast.success('PDF baixado');
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to download PDF');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao baixar PDF');
       }
     };
   }}
@@ -358,9 +358,9 @@
 <div class="print:hidden">
   <PageHeader
     title={invoice.invoiceNumber || 'Invoice'}
-    subtitle={invoice.clientName || 'No client name'}
+    subtitle={invoice.clientName || 'Sem nome de cliente'}
     breadcrumb={[
-      { label: 'Invoices', href: '/invoices' },
+      { label: 'Faturas', href: '/invoices' },
       { label: invoice.invoiceNumber || 'Invoice' }
     ]}
   >
@@ -393,10 +393,10 @@
     {/snippet}
     {#snippet actions()}
       {#if isEditing}
-        <Button variant="outline" onclick={cancelEdit} disabled={isSaving}>Cancel</Button>
+        <Button variant="outline" onclick={cancelEdit} disabled={isSaving}>Cancelar</Button>
         <Button onclick={saveChanges} disabled={isSaving}>
           <Save class="mr-2 size-4" />
-          Save Changes
+          Salvar alterações
         </Button>
       {:else}
         <Button variant="outline" onclick={printInvoice}>
@@ -405,7 +405,7 @@
         </Button>
         <Button variant="outline" onclick={downloadPDF} disabled={isDownloadingPdf}>
           <Download class="mr-2 size-4" />
-          {isDownloadingPdf ? 'Downloading...' : 'PDF'}
+          {isDownloadingPdf ? 'Baixando...' : 'PDF'}
         </Button>
         {#if invoice.status === 'Draft'}
           <Button variant="outline" onclick={handleSend} disabled={isSaving}>
@@ -415,7 +415,7 @@
         {/if}
         <Button onclick={() => (currentTab = 'edit')}>
           <Pencil class="mr-2 size-4" />
-          Edit
+          Editar
         </Button>
         {#if invoice.status !== 'Cancelled' && invoice.status !== 'Paid'}
           <AlertDialog.Root bind:open={cancelDialogOpen}>
@@ -426,7 +426,7 @@
                   variant="outline"
                   size="icon"
                   class="text-destructive"
-                  title="Cancel Invoice"
+                  title="Cancelar fatura"
                 >
                   <Ban class="size-4" />
                 </Button>
@@ -434,14 +434,14 @@
             </AlertDialog.Trigger>
             <AlertDialog.Content>
               <AlertDialog.Header>
-                <AlertDialog.Title>Cancel Invoice?</AlertDialog.Title>
+                <AlertDialog.Title>Cancelar fatura?</AlertDialog.Title>
                 <AlertDialog.Description>
-                  This will cancel invoice {invoice.invoiceNumber}. Cancelled invoices cannot be
-                  sent or edited.
+                  Isto cancelará a fatura {invoice.invoiceNumber}. Faturas canceladas não podem ser
+                  enviadas ou editadas.
                 </AlertDialog.Description>
               </AlertDialog.Header>
               <AlertDialog.Footer>
-                <AlertDialog.Cancel>Keep Invoice</AlertDialog.Cancel>
+                <AlertDialog.Cancel>Manter fatura</AlertDialog.Cancel>
                 <Button
                   variant="destructive"
                   onclick={() => {
@@ -449,7 +449,7 @@
                     cancelForm.requestSubmit();
                   }}
                 >
-                  Cancel Invoice
+                  Cancelar fatura
                 </Button>
               </AlertDialog.Footer>
             </AlertDialog.Content>
@@ -475,54 +475,54 @@
             <div class="space-y-4">
               <div class="text-primary flex items-center gap-2 text-2xl font-bold">
                 <FileText class="size-8" />
-                <span>INVOICE</span>
+                <span>FATURA</span>
               </div>
               <div class="space-y-2">
                 <div class="flex items-center gap-2">
-                  <Label class="text-muted-foreground w-24">Invoice #</Label>
+                  <Label class="text-muted-foreground w-24">Fatura nº</Label>
                   <span class="font-medium">{invoice.invoiceNumber}</span>
                 </div>
                 {#if isEditing}
                   <div class="flex items-center gap-2">
-                    <Label class="text-muted-foreground w-24">Title</Label>
+                    <Label class="text-muted-foreground w-24">Título</Label>
                     <Input
                       bind:value={invoice.invoiceTitle}
-                      placeholder="Invoice title"
+                      placeholder="Título da fatura"
                       class="max-w-xs"
                     />
                   </div>
                   <div class="flex items-center gap-2">
-                    <Label class="text-muted-foreground w-24">PO Number</Label>
+                    <Label class="text-muted-foreground w-24">Nº do pedido de compra</Label>
                     <Input
                       bind:value={invoice.poNumber}
-                      placeholder="Purchase Order #"
+                      placeholder="Nº do pedido de compra"
                       class="max-w-xs"
                     />
                   </div>
                   <div class="flex items-center gap-2">
-                    <Label class="text-muted-foreground w-24">Billing Period</Label>
+                    <Label class="text-muted-foreground w-24">Período de faturamento</Label>
                     <Input
                       bind:value={invoice.billingPeriod}
-                      placeholder="e.g. December 2024"
+                      placeholder="ex.: Dezembro de 2024"
                       class="max-w-xs"
                     />
                   </div>
                 {:else if invoice.invoiceTitle || invoice.poNumber || invoice.billingPeriod}
                   {#if invoice.invoiceTitle}
                     <div class="flex items-center gap-2">
-                      <Label class="text-muted-foreground w-24">Title</Label>
+                      <Label class="text-muted-foreground w-24">Título</Label>
                       <span>{invoice.invoiceTitle}</span>
                     </div>
                   {/if}
                   {#if invoice.poNumber}
                     <div class="flex items-center gap-2">
-                      <Label class="text-muted-foreground w-24">PO Number</Label>
+                      <Label class="text-muted-foreground w-24">Nº do pedido de compra</Label>
                       <span>{invoice.poNumber}</span>
                     </div>
                   {/if}
                   {#if invoice.billingPeriod}
                     <div class="flex items-center gap-2">
-                      <Label class="text-muted-foreground w-24">Billing Period</Label>
+                      <Label class="text-muted-foreground w-24">Período de faturamento</Label>
                       <span>{invoice.billingPeriod}</span>
                     </div>
                   {/if}
@@ -534,7 +534,7 @@
             <div class="space-y-3 text-right">
               {#if isEditing}
                 <div class="flex items-center justify-end gap-2">
-                  <Label class="text-muted-foreground">Currency</Label>
+                  <Label class="text-muted-foreground">Moeda</Label>
                   <Select.Root
                     type="single"
                     value={invoice.currency}
@@ -551,24 +551,24 @@
                   </Select.Root>
                 </div>
                 <div class="flex items-center justify-end gap-2">
-                  <Label class="text-muted-foreground">Issue Date</Label>
+                  <Label class="text-muted-foreground">Data de emissão</Label>
                   <Input type="date" bind:value={invoice.issueDate} class="w-40" />
                 </div>
                 <div class="flex items-center justify-end gap-2">
-                  <Label class="text-muted-foreground">Due Date</Label>
+                  <Label class="text-muted-foreground">Data de vencimento</Label>
                   <Input type="date" bind:value={invoice.dueDate} class="w-40" />
                 </div>
               {:else}
                 <div class="flex items-center justify-end gap-2 text-sm">
-                  <span class="text-muted-foreground">Issue Date:</span>
+                  <span class="text-muted-foreground">Data de emissão:</span>
                   <span class="font-medium">{formatDate(invoice.issueDate)}</span>
                 </div>
                 <div class="flex items-center justify-end gap-2 text-sm">
-                  <span class="text-muted-foreground">Due Date:</span>
+                  <span class="text-muted-foreground">Data de vencimento:</span>
                   <span class="font-medium">{formatDate(invoice.dueDate)}</span>
                 </div>
                 <div class="flex items-center justify-end gap-2 text-sm">
-                  <span class="text-muted-foreground">Currency:</span>
+                  <span class="text-muted-foreground">Moeda:</span>
                   <span class="font-medium">{invoice.currency}</span>
                 </div>
               {/if}
@@ -582,7 +582,7 @@
           <div class="space-y-3">
             <div class="flex items-center gap-2 font-medium">
               <Building2 class="text-muted-foreground size-4" />
-              <span>Bill From</span>
+              <span>Emitente</span>
             </div>
             {#if isEditing}
               <Select.Root
@@ -591,7 +591,7 @@
                 onValueChange={(v) => (invoice.accountId = v)}
               >
                 <Select.Trigger class="w-full">
-                  {accounts.find((a) => a.id === invoice.accountId)?.name || 'Select Account'}
+                  {accounts.find((a) => a.id === invoice.accountId)?.name || 'Selecionar conta'}
                 </Select.Trigger>
                 <Select.Content>
                   {#each accounts as account}
@@ -601,7 +601,7 @@
               </Select.Root>
             {:else}
               <p class="font-medium">
-                {accounts.find((a) => a.id === invoice.accountId)?.name || 'No account'}
+                {accounts.find((a) => a.id === invoice.accountId)?.name || 'Sem conta'}
               </p>
             {/if}
           </div>
@@ -610,7 +610,7 @@
           <div class="space-y-3">
             <div class="flex items-center gap-2 font-medium">
               <User class="text-muted-foreground size-4" />
-              <span>Bill To</span>
+              <span>Faturar para</span>
             </div>
             {#if isEditing}
               <Select.Root
@@ -619,7 +619,7 @@
                 onValueChange={handleContactChange}
               >
                 <Select.Trigger class="w-full">
-                  {contacts.find((c) => c.id === invoice.contactId)?.name || 'Select Contact'}
+                  {contacts.find((c) => c.id === invoice.contactId)?.name || 'Selecionar contato'}
                 </Select.Trigger>
                 <Select.Content>
                   {#each contacts as contact}
@@ -628,13 +628,13 @@
                 </Select.Content>
               </Select.Root>
               <div class="space-y-2">
-                <Input bind:value={invoice.clientName} placeholder="Client Name" />
-                <Input bind:value={invoice.clientEmail} placeholder="Email" type="email" />
-                <Input bind:value={invoice.clientPhone} placeholder="Phone" />
+                <Input bind:value={invoice.clientName} placeholder="Nome do cliente" />
+                <Input bind:value={invoice.clientEmail} placeholder="E-mail" type="email" />
+                <Input bind:value={invoice.clientPhone} placeholder="Telefone" />
               </div>
             {:else}
               <div class="space-y-1">
-                <p class="font-medium">{invoice.clientName || 'No name'}</p>
+                <p class="font-medium">{invoice.clientName || 'Sem nome'}</p>
                 {#if invoice.clientEmail}
                   <p class="text-muted-foreground text-sm">{invoice.clientEmail}</p>
                 {/if}
@@ -648,15 +648,15 @@
 
         <!-- Line Items -->
         <div class="p-6">
-          <h3 class="mb-4 font-medium">Line Items</h3>
+          <h3 class="mb-4 font-medium">Itens</h3>
           <div class="rounded-md border">
             <div
               class="bg-muted/50 text-muted-foreground grid grid-cols-12 gap-4 border-b px-4 py-3 text-sm font-medium"
             >
-              <div class="col-span-5">Description</div>
-              <div class="col-span-2 text-right">Quantity</div>
-              <div class="col-span-2 text-right">Rate</div>
-              <div class="col-span-2 text-right">Amount</div>
+              <div class="col-span-5">Descrição</div>
+              <div class="col-span-2 text-right">Quantidade</div>
+              <div class="col-span-2 text-right">Valor</div>
+              <div class="col-span-2 text-right">Valor</div>
               {#if isEditing}<div class="col-span-1"></div>{/if}
             </div>
 
@@ -667,12 +667,12 @@
                     <div class="space-y-2">
                       <Input
                         bind:value={item.name}
-                        placeholder="Item name"
+                        placeholder="Nome do item"
                         class="border-0 bg-transparent px-0 font-medium focus-visible:ring-0"
                       />
                       <Input
                         bind:value={item.description}
-                        placeholder="Additional description (optional)"
+                        placeholder="Descrição adicional (opcional)"
                         class="text-muted-foreground border-0 bg-transparent px-0 text-xs focus-visible:ring-0"
                       />
                     </div>
@@ -740,7 +740,7 @@
               <div class="px-4 py-3">
                 <Button variant="ghost" size="sm" onclick={addLineItem} class="text-primary">
                   <Plus class="mr-2 size-4" />
-                  Add Line Item
+                  Adicionar item
                 </Button>
               </div>
             {/if}
@@ -756,7 +756,7 @@
             </div>
             <div class="flex items-center justify-between text-sm">
               <div class="flex items-center gap-2">
-                <span class="text-muted-foreground">Tax</span>
+                <span class="text-muted-foreground">Imposto</span>
                 {#if isEditing}
                   <Input
                     type="number"
@@ -780,11 +780,11 @@
             </div>
             {#if Number(invoice.amountPaid) > 0}
               <div class="flex justify-between text-sm text-green-600">
-                <span>Amount Paid</span>
+                <span>Valor pago</span>
                 <span>-{formatCurrency(Number(invoice.amountPaid), invoice.currency)}</span>
               </div>
               <div class="flex justify-between font-medium">
-                <span>Amount Due</span>
+                <span>Valor devido</span>
                 <span class="text-[var(--color-primary-default)]"
                   >{formatCurrency(Number(invoice.amountDue), invoice.currency)}</span
                 >
@@ -796,16 +796,16 @@
         <!-- Notes & Terms -->
         <div class="grid grid-cols-2 gap-8 border-t p-6">
           <div class="space-y-2">
-            <Label class="text-sm font-medium">Notes</Label>
+            <Label class="text-sm font-medium">Notas</Label>
             <Textarea
               bind:value={invoice.notes}
-              placeholder="Notes visible to client..."
+              placeholder="Notas visíveis para o cliente..."
               rows={4}
             />
           </div>
           <div class="space-y-2">
-            <Label class="text-sm font-medium">Terms & Conditions</Label>
-            <Textarea bind:value={invoice.terms} placeholder="Payment terms..." rows={4} />
+            <Label class="text-sm font-medium">Termos e condições</Label>
+            <Textarea bind:value={invoice.terms} placeholder="Condições de pagamento..." rows={4} />
           </div>
         </div>
 
@@ -815,7 +815,7 @@
               target="Invoice"
               definitions={data.customFieldDefinitions || []}
               values={data.invoice.customFields || {}}
-              title="Custom Fields"
+              title="Campos personalizados"
             />
           </div>
         {/if}

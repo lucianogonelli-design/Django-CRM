@@ -95,9 +95,9 @@
       <div class="rounded-lg border border-green-200 bg-green-50 p-4">
         <p class="text-green-800">
           {#if form.action === 'accepted'}
-            Thank you! You have accepted this estimate. We will be in touch shortly.
+            Obrigado! Você aceitou este orçamento. Entraremos em contato em breve.
           {:else if form.action === 'declined'}
-            You have declined this estimate. Thank you for your response.
+            Você recusou este orçamento. Obrigado pela sua resposta.
           {/if}
         </p>
       </div>
@@ -119,7 +119,7 @@
       <div class="border-b bg-gray-50 p-6 sm:p-8">
         <div class="flex flex-col justify-between gap-6 sm:flex-row">
           <div>
-            <h2 class="text-lg font-semibold text-gray-900">Prepared For:</h2>
+            <h2 class="text-lg font-semibold text-gray-900">Preparado para:</h2>
             <p class="mt-1 text-gray-700">{estimate.clientName}</p>
             {#if estimate.clientEmail}
               <p class="text-sm text-gray-500">{estimate.clientEmail}</p>
@@ -146,12 +146,12 @@
                 {estimate.status}
               </span>
               <div class="text-sm text-gray-600">
-                <span class="font-medium">Issue Date:</span>
+                <span class="font-medium">Data de emissão:</span>
                 {formatDate(estimate.issueDate)}
               </div>
               {#if estimate.expiryDate}
                 <div class="text-sm text-gray-600">
-                  <span class="font-medium">Valid Until:</span>
+                  <span class="font-medium">Válido até:</span>
                   <span class={isExpired() ? 'font-medium text-red-600' : ''}>
                     {formatDate(estimate.expiryDate)}
                     {#if isExpired()}
@@ -175,9 +175,9 @@
           <table class="w-full">
             <thead>
               <tr class="border-b text-left text-sm text-gray-500">
-                <th class="pb-3 font-medium">Description</th>
-                <th class="pb-3 text-right font-medium">Qty</th>
-                <th class="pb-3 text-right font-medium">Unit Price</th>
+                <th class="pb-3 font-medium">Descrição</th>
+                <th class="pb-3 text-right font-medium">Qtd.</th>
+                <th class="pb-3 text-right font-medium">Preço unitário</th>
                 <th class="pb-3 text-right font-medium">Total</th>
               </tr>
             </thead>
@@ -209,7 +209,7 @@
             </div>
             {#if Number(estimate.discountAmount) > 0}
               <div class="flex w-full justify-between text-sm sm:w-64">
-                <span class="text-gray-500">Discount:</span>
+                <span class="text-gray-500">Desconto:</span>
                 <span class="text-green-600"
                   >-{formatCurrency(Number(estimate.discountAmount), estimate.currency)}</span
                 >
@@ -217,7 +217,7 @@
             {/if}
             {#if Number(estimate.taxAmount) > 0}
               <div class="flex w-full justify-between text-sm sm:w-64">
-                <span class="text-gray-500">Tax:</span>
+                <span class="text-gray-500">Imposto:</span>
                 <span class="text-gray-900"
                   >{formatCurrency(Number(estimate.taxAmount), estimate.currency)}</span
                 >
@@ -237,9 +237,9 @@
       <!-- Accept/Decline Actions -->
       {#if canRespond()}
         <div class="border-t bg-blue-50 p-6 sm:p-8">
-          <h3 class="mb-4 text-lg font-medium text-gray-900">Your Response</h3>
+          <h3 class="mb-4 text-lg font-medium text-gray-900">Sua resposta</h3>
           <p class="mb-6 text-gray-600">
-            Please review this estimate and let us know if you'd like to proceed.
+            Revise este orçamento e nos informe se deseja prosseguir.
           </p>
           <div class="flex flex-col gap-4 sm:flex-row">
             <form
@@ -302,17 +302,17 @@
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
-            <p class="font-medium text-green-800">You have accepted this estimate. Thank you!</p>
+            <p class="font-medium text-green-800">Você aceitou este orçamento. Obrigado!</p>
           </div>
         </div>
       {:else if estimate.status === 'Declined'}
         <div class="border-t bg-gray-100 p-6 sm:p-8">
-          <p class="text-gray-600">This estimate was declined.</p>
+          <p class="text-gray-600">Este orçamento foi recusado.</p>
         </div>
       {:else if isExpired()}
         <div class="border-t bg-orange-50 p-6 sm:p-8">
           <p class="text-orange-800">
-            This estimate has expired. Please contact us if you'd like an updated quote.
+            Este orçamento expirou. Entre em contato conosco se desejar uma cotação atualizada.
           </p>
         </div>
       {/if}
@@ -322,13 +322,13 @@
         <div class="border-t bg-gray-50 p-6 sm:p-8">
           {#if estimate.notes}
             <div class="mb-4">
-              <h4 class="mb-2 text-sm font-medium text-gray-700">Notes</h4>
+              <h4 class="mb-2 text-sm font-medium text-gray-700">Notas</h4>
               <p class="text-sm whitespace-pre-wrap text-gray-600">{estimate.notes}</p>
             </div>
           {/if}
           {#if estimate.terms}
             <div>
-              <h4 class="mb-2 text-sm font-medium text-gray-700">Terms & Conditions</h4>
+              <h4 class="mb-2 text-sm font-medium text-gray-700">Termos e condições</h4>
               <p class="text-sm whitespace-pre-wrap text-gray-600">{estimate.terms}</p>
             </div>
           {/if}
@@ -341,8 +341,8 @@
       {#if footerText}
         <p class="mb-2 italic" style="color: {primaryColor};">{footerText}</p>
       {/if}
-      <p>Thank you for considering our services!</p>
-      <p class="mt-2">If you have any questions about this estimate, please contact us.</p>
+      <p>Obrigado por considerar nossos serviços!</p>
+      <p class="mt-2">Se tiver alguma dúvida sobre este orçamento, entre em contato conosco.</p>
     </div>
   </div>
 </div>

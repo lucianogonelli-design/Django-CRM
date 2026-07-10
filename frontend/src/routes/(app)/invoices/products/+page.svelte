@@ -19,8 +19,8 @@
 
   // Status options
   const STATUS_OPTIONS = [
-    { value: 'true', label: 'Active' },
-    { value: 'false', label: 'Inactive' }
+    { value: 'true', label: 'Ativo' },
+    { value: 'false', label: 'Inativo' }
   ];
 
   /**
@@ -32,7 +32,7 @@
   const columns = [
     {
       key: 'name',
-      label: 'Name',
+      label: 'Nome',
       type: 'text',
       width: 'w-48',
       editable: false,
@@ -48,7 +48,7 @@
     },
     {
       key: 'category',
-      label: 'Category',
+      label: 'Categoria',
       type: 'text',
       width: 'w-32',
       canHide: true,
@@ -56,7 +56,7 @@
     },
     {
       key: 'price',
-      label: 'Price',
+      label: 'Preço',
       type: 'number',
       width: 'w-28',
       canHide: false,
@@ -64,7 +64,7 @@
     },
     {
       key: 'description',
-      label: 'Description',
+      label: 'Descrição',
       type: 'text',
       width: 'w-64',
       canHide: true,
@@ -74,13 +74,13 @@
 
   // Drawer field definitions
   const drawerFields = [
-    { key: 'name', label: 'Name', type: 'text', section: 'core', required: true },
+    { key: 'name', label: 'Nome', type: 'text', section: 'core', required: true },
     { key: 'sku', label: 'SKU', type: 'text', section: 'core' },
-    { key: 'category', label: 'Category', type: 'text', section: 'core' },
-    { key: 'price', label: 'Price', type: 'number', section: 'pricing' },
-    { key: 'currency', label: 'Currency', type: 'text', section: 'pricing' },
-    { key: 'isActive', label: 'Active', type: 'boolean', section: 'settings' },
-    { key: 'description', label: 'Description', type: 'textarea', section: 'details' }
+    { key: 'category', label: 'Categoria', type: 'text', section: 'core' },
+    { key: 'price', label: 'Preço', type: 'number', section: 'pricing' },
+    { key: 'currency', label: 'Moeda', type: 'text', section: 'pricing' },
+    { key: 'isActive', label: 'Ativo', type: 'boolean', section: 'settings' },
+    { key: 'description', label: 'Descrição', type: 'textarea', section: 'details' }
   ];
 
   // Default visible columns
@@ -246,7 +246,7 @@
   async function handleDelete() {
     if (!selectedProduct) return;
 
-    if (!confirm('Are you sure you want to delete this product?')) return;
+    if (!confirm('Tem certeza de que deseja excluir este produto?')) return;
 
     formState.productId = selectedProduct.id;
     await tick();
@@ -300,11 +300,11 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Product created');
+        toast.success('Produto criado');
         closeDrawer();
         invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to create product');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao criar produto');
       }
     };
   }}
@@ -326,11 +326,11 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Product updated');
+        toast.success('Produto atualizado');
         closeDrawer();
         invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to update product');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao atualizar produto');
       }
     };
   }}
@@ -353,11 +353,11 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Product deleted');
+        toast.success('Produto excluído');
         closeDrawer();
         invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to delete product');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao excluir produto');
       }
     };
   }}
@@ -368,7 +368,7 @@
 <!-- Page Content -->
 <div class="flex flex-col gap-4 p-6">
   <!-- Header -->
-  <PageHeader title="Products">
+  <PageHeader title="Produtos">
     {#snippet actions()}
       <!-- Back to Invoices -->
       <Button variant="ghost" size="sm" onclick={() => goto('/invoices')}>
@@ -386,7 +386,7 @@
         >
           <path d="M19 12H5M12 19l-7-7 7-7" />
         </svg>
-        Invoices
+        Faturas
       </Button>
 
       <!-- Filters Toggle -->
@@ -409,7 +409,7 @@
         >
           <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
         </svg>
-        Filters
+        Filtros
         {#if activeFiltersCount() > 0}
           <span
             class="rounded-full bg-[var(--color-primary-light)] px-2 py-0.5 text-xs text-[var(--color-primary-default)]"
@@ -472,7 +472,7 @@
           <line x1="12" y1="5" x2="12" y2="19" />
           <line x1="5" y1="12" x2="19" y2="12" />
         </svg>
-        New Product
+        Novo produto
       </Button>
     {/snippet}
   </PageHeader>
@@ -486,13 +486,13 @@
   >
     <SearchInput
       value={filters.search}
-      placeholder="Search products..."
+      placeholder="Buscar produtos..."
       onchange={(value) => updateFilters({ ...filters, search: value })}
     />
 
     {#if categories.length > 0}
       <SelectFilter
-        label="Category"
+        label="Categoria"
         value={filters.category}
         options={categories}
         onchange={(value) => updateFilters({ ...filters, category: value })}
@@ -516,9 +516,9 @@
         >
           <span class="text-4xl">📦</span>
         </div>
-        <h3 class="text-lg font-medium text-[var(--text-primary)]">No products yet</h3>
+        <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhum produto ainda</h3>
         <p class="text-sm text-[var(--text-secondary)]">
-          Create your first product to use in invoices
+          Crie seu primeiro produto para usar nas faturas
         </p>
       </div>
     {/snippet}
@@ -557,9 +557,9 @@
 >
   {#snippet footerActions()}
     <div class="flex w-full items-center justify-end gap-2">
-      <Button variant="outline" onclick={closeDrawer}>Cancel</Button>
+      <Button variant="outline" onclick={closeDrawer}>Cancelar</Button>
       <Button onclick={handleDrawerSave}>
-        {drawerMode === 'create' ? 'Create Product' : 'Save Changes'}
+        {drawerMode === 'create' ? 'Criar produto' : 'Salvar alterações'}
       </Button>
     </div>
   {/snippet}

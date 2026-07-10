@@ -85,7 +85,7 @@
       {/snippet}
     </DropdownMenu.Trigger>
     <DropdownMenu.Content align="end" class="w-48">
-      <DropdownMenu.Label>Toggle columns</DropdownMenu.Label>
+      <DropdownMenu.Label>Alternar colunas</DropdownMenu.Label>
       <DropdownMenu.Separator />
       {#each columns as column (column.key)}
         <DropdownMenu.CheckboxItem
@@ -107,6 +107,6 @@
   {/if}
 
   <Button onclick={onCreate}>
-    <Plus class="mr-2 h-4 w-4" />New Ticket
+    <Plus class="mr-2 h-4 w-4" />Novo ticket
   </Button>
 </div>

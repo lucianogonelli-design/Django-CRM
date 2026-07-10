@@ -55,7 +55,7 @@
 
     const validation = await validatePhoneNumber(formData.phone);
     if (!validation.isValid) {
-      phoneError = validation.error || 'Invalid phone number';
+      phoneError = validation.error || 'Número de telefone inválido';
     } else {
       phoneError = '';
     }
@@ -77,7 +77,7 @@
   function handleSubmit() {
     isSubmitting = true;
     return async (
-      /** @type {{ result: any, update: () => Promise<void> }} */ { result, update }
+      /** @type {{ result: any, update: () => Promessa<void> }} */ { result, update }
     ) => {
       isSubmitting = false;
       if (result.type === 'success') {
@@ -89,10 +89,10 @@
 </script>
 
 <svelte:head>
-  <title>Profile - BottleCRM</title>
+  <title>Perfil - BottleCRM</title>
 </svelte:head>
 
-<PageHeader title="Profile" subtitle="Manage your personal information">
+<PageHeader title="Perfil" subtitle="Gerencie suas informações pessoais">
   {#snippet actions()}
     <Button
       variant={isEditing ? 'outline' : 'default'}
@@ -101,10 +101,10 @@
     >
       {#if isEditing}
         <X class="mr-2 h-4 w-4" />
-        Cancel
+        Cancelar
       {:else}
         <Edit class="mr-2 h-4 w-4" />
-        Edit Profile
+        Editar perfil
       {/if}
     </Button>
   {/snippet}
@@ -169,7 +169,7 @@
           <!-- User Info -->
           <div class="flex-1 text-center sm:text-left">
             <h2 class="text-foreground text-xl font-semibold">
-              {data.user.name || 'Unnamed User'}
+              {data.user.name || 'Usuário sem nome'}
             </h2>
             <p class="text-muted-foreground">{data.user.email}</p>
             <div class="mt-3">
@@ -190,8 +190,7 @@
           </h3>
           <p class="text-[12px] text-[color:var(--text-muted)]">
             {isEditing
-              ? 'Update your personal details below'
-              : 'Your personal details and account information'}
+              ? 'Atualize seus dados pessoais abaixo' : 'Seus dados pessoais e informações da conta'}
           </p>
         </div>
       {/snippet}
@@ -201,13 +200,13 @@
             <div class="grid gap-6 sm:grid-cols-2">
               <!-- Name -->
               <div class="sm:col-span-2">
-                <Label for="name" class="">Full Name</Label>
+                <Label for="name" class="">Nome completo</Label>
                 <Input
                   type="text"
                   id="name"
                   name="name"
                   bind:value={formData.name}
-                  placeholder="Enter your full name"
+                  placeholder="Informe seu nome completo"
                   maxlength={255}
                   class="mt-1.5"
                 />
@@ -215,7 +214,7 @@
 
               <!-- Email (read-only) -->
               <div>
-                <Label for="email" class="">Email Address</Label>
+                <Label for="email" class="">Endereço de e-mail</Label>
                 <Input
                   type="email"
                   id="email"
@@ -223,19 +222,19 @@
                   disabled
                   class="bg-muted mt-1.5"
                 />
-                <p class="text-muted-foreground mt-1 text-xs">Email cannot be changed</p>
+                <p class="text-muted-foreground mt-1 text-xs">O e-mail não pode ser alterado</p>
               </div>
 
               <!-- Phone -->
               <div>
-                <Label for="phone" class="">Phone Number</Label>
+                <Label for="phone" class="">Número de telefone</Label>
                 <Input
                   type="tel"
                   id="phone"
                   name="phone"
                   bind:value={formData.phone}
                   oninput={validatePhone}
-                  placeholder="Enter your phone number"
+                  placeholder="Informe seu número de telefone"
                   class="mt-1.5"
                 />
                 {#if phoneError}
@@ -248,7 +247,7 @@
 
             <div class="flex justify-end gap-3">
               <Button type="button" variant="outline" onclick={toggleEdit} disabled={isSubmitting}>
-                Cancel
+                Cancelar
               </Button>
               <Button type="submit" disabled={isSubmitting || !!phoneError}>
                 {#if isSubmitting}
@@ -270,7 +269,7 @@
                   Saving...
                 {:else}
                   <Save class="mr-2 h-4 w-4" />
-                  Save Changes
+                  Salvar alterações
                 {/if}
               </Button>
             </div>
@@ -282,7 +281,7 @@
             <div class="space-y-1">
               <div class="text-muted-foreground flex items-center gap-2 text-sm font-medium">
                 <Mail class="h-4 w-4" />
-                Email Address
+                Endereço de e-mail
               </div>
               <p class="text-foreground">{data.user.email}</p>
             </div>
@@ -291,10 +290,10 @@
             <div class="space-y-1">
               <div class="text-muted-foreground flex items-center gap-2 text-sm font-medium">
                 <Phone class="h-4 w-4" />
-                Phone Number
+                Número de telefone
               </div>
               <p class="text-foreground">
-                {formattedDisplayPhone || data.user.phone || 'Not provided'}
+                {formattedDisplayPhone || data.user.phone || 'Não informado'}
               </p>
             </div>
 
@@ -302,7 +301,7 @@
             <div class="space-y-1">
               <div class="text-muted-foreground flex items-center gap-2 text-sm font-medium">
                 <Calendar class="h-4 w-4" />
-                Last Login
+                Último acesso
               </div>
               <p class="text-foreground">{formatDate(data.user.lastLogin)}</p>
             </div>
@@ -328,7 +327,7 @@
               Organizations
             </h3>
             <p class="text-[12px] text-[color:var(--text-muted)]">
-              Organizations you are a member of
+              Organizações das quais você é membro
             </p>
           </div>
         {/snippet}

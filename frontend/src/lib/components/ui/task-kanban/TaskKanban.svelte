@@ -27,7 +27,7 @@
    * @type {{
    *   data: KanbanData | null,
    *   loading?: boolean,
-   *   onStatusChange: (taskId: string, newStatus: string, columnId: string, aboveId: string | null, belowId: string | null) => Promise<void>,
+   *   onStatusChange: (taskId: string, newStatus: string, columnId: string, aboveId: string | null, belowId: string | null) => Promessa<void>,
    *   onCardClick: (task: any) => void,
    *   onAddItem?: (columnId: string) => void
    * }}
@@ -60,5 +60,5 @@
   {onCardClick}
   {onAddItem}
   CardComponent={TaskCard}
-  emptyMessage="No kanban data available"
+  emptyMessage="Nenhum dado de kanban disponível"
 />

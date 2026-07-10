@@ -157,7 +157,7 @@ class NotificationsStore {
       toast(message, {
         description: row.data?.comment_excerpt || undefined,
         action: row.link
-          ? { label: 'Open', onClick: () => (window.location.href = row.link) }
+          ? { label: 'Abrir', onClick: () => (window.location.href = row.link) }
           : undefined
       });
     }

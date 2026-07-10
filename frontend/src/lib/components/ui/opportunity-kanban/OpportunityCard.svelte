@@ -20,7 +20,7 @@
   /** @type {{ item: Opportunity, onclick?: () => void, ondragstart?: (e: DragEvent) => void, ondragend?: () => void }} */
   let { item, onclick, ondragstart, ondragend } = $props();
 
-  const title = $derived(item.name || 'Untitled');
+  const title = $derived(item.name || 'Sem título');
   const account = $derived(item.account);
   const amount = $derived(item.amount != null ? Number(item.amount) : null);
   const currency = $derived(item.currency || 'USD');

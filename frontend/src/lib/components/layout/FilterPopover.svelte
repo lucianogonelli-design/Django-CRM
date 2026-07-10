@@ -21,7 +21,7 @@
     {#snippet child({ props })}
       <Button variant="outline" {...props}>
         <Filter class="mr-2 h-4 w-4" />
-        Filters
+        Filtros
         {#if activeCount > 0}
           <Badge variant="secondary" class="ml-2">{activeCount}</Badge>
         {/if}
@@ -30,10 +30,10 @@
   </Popover.Trigger>
   <Popover.Content align="end" class="w-72">
     <div class="space-y-4">
-      <h4 class="text-sm font-medium">Filters</h4>
+      <h4 class="text-sm font-medium">Filtros</h4>
       {@render children?.()}
       {#if onClear}
-        <Button variant="ghost" onclick={onClear} class="w-full">Clear Filters</Button>
+        <Button variant="ghost" onclick={onClear} class="w-full">Limpar filtros</Button>
       {/if}
     </div>
   </Popover.Content>

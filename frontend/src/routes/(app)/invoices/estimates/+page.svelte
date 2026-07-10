@@ -23,36 +23,36 @@
   const ESTIMATE_STATUSES = [
     {
       value: 'Draft',
-      label: 'Draft',
+      label: 'Rascunho',
       color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]'
     },
     {
       value: 'Sent',
-      label: 'Sent',
+      label: 'Enviado',
       color:
         'bg-[var(--stage-contacted-bg)] text-[var(--stage-contacted)] dark:bg-[var(--stage-contacted)]/15'
     },
     {
       value: 'Viewed',
-      label: 'Viewed',
+      label: 'Visualizado',
       color:
         'bg-[var(--stage-qualified-bg)] text-[var(--stage-qualified)] dark:bg-[var(--stage-qualified)]/15'
     },
     {
       value: 'Accepted',
-      label: 'Accepted',
+      label: 'Aceito',
       color:
         'bg-[var(--color-success-light)] text-[var(--color-success-default)] dark:bg-[var(--color-success-default)]/15'
     },
     {
       value: 'Declined',
-      label: 'Declined',
+      label: 'Recusado',
       color:
         'bg-[var(--color-negative-light)] text-[var(--color-negative-default)] dark:bg-[var(--color-negative-default)]/15'
     },
     {
       value: 'Expired',
-      label: 'Expired',
+      label: 'Expirado',
       color:
         'bg-[var(--color-primary-light)] text-[var(--color-primary-default)] dark:bg-[var(--color-primary-default)]/15'
     }
@@ -67,7 +67,7 @@
   const columns = [
     {
       key: 'estimateNumber',
-      label: 'Estimate #',
+      label: 'Orçamento nº',
       type: 'text',
       width: 'w-32',
       editable: false,
@@ -75,7 +75,7 @@
     },
     {
       key: 'clientName',
-      label: 'Client',
+      label: 'Cliente',
       type: 'text',
       width: 'w-40',
       editable: false,
@@ -83,7 +83,7 @@
     },
     {
       key: 'title',
-      label: 'Title',
+      label: 'Título',
       type: 'text',
       width: 'w-44',
       canHide: true,
@@ -91,7 +91,7 @@
     },
     {
       key: 'account',
-      label: 'Account',
+      label: 'Conta',
       type: 'relation',
       width: 'w-36',
       relationIcon: 'building',
@@ -109,7 +109,7 @@
     },
     {
       key: 'issueDate',
-      label: 'Issue Date',
+      label: 'Data de emissão',
       type: 'date',
       width: 'w-28',
       canHide: true,
@@ -117,7 +117,7 @@
     },
     {
       key: 'expiryDate',
-      label: 'Valid Until',
+      label: 'Válido até',
       type: 'date',
       width: 'w-28',
       canHide: true,
@@ -133,7 +133,7 @@
     },
     {
       key: 'owner',
-      label: 'Owner',
+      label: 'Responsável',
       type: 'relation',
       width: 'w-32',
       relationIcon: 'user',
@@ -145,8 +145,8 @@
   // Drawer field definitions
   const drawerFields = [
     // Core Info Section
-    { key: 'estimateNumber', label: 'Estimate #', type: 'readonly', section: 'core' },
-    { key: 'title', label: 'Title', type: 'text', section: 'core' },
+    { key: 'estimateNumber', label: 'Orçamento nº', type: 'readonly', section: 'core' },
+    { key: 'title', label: 'Título', type: 'text', section: 'core' },
     {
       key: 'status',
       label: 'Status',
@@ -155,12 +155,12 @@
       options: ESTIMATE_STATUSES
     },
     // Client Section
-    { key: 'clientName', label: 'Client Name', type: 'text', section: 'client', required: true },
-    { key: 'clientEmail', label: 'Client Email', type: 'email', section: 'client' },
-    { key: 'clientPhone', label: 'Client Phone', type: 'text', section: 'client' },
+    { key: 'clientName', label: 'Nome do cliente', type: 'text', section: 'client', required: true },
+    { key: 'clientEmail', label: 'E-mail do cliente', type: 'email', section: 'client' },
+    { key: 'clientPhone', label: 'Telefone do cliente', type: 'text', section: 'client' },
     // Dates Section
-    { key: 'issueDate', label: 'Issue Date', type: 'date', section: 'dates' },
-    { key: 'expiryDate', label: 'Valid Until', type: 'date', section: 'dates' },
+    { key: 'issueDate', label: 'Data de emissão', type: 'date', section: 'dates' },
+    { key: 'expiryDate', label: 'Válido até', type: 'date', section: 'dates' },
     // Amounts Section (readonly in drawer - calculated from line items)
     {
       key: 'subtotal',
@@ -171,14 +171,14 @@
     },
     {
       key: 'discountAmount',
-      label: 'Discount',
+      label: 'Desconto',
       type: 'readonly',
       section: 'amounts',
       getValue: (row) => formatCurrency(Number(row.discountAmount), row.currency)
     },
     {
       key: 'taxAmount',
-      label: 'Tax',
+      label: 'Imposto',
       type: 'readonly',
       section: 'amounts',
       getValue: (row) => formatCurrency(Number(row.taxAmount), row.currency)
@@ -191,8 +191,8 @@
       getValue: (row) => formatCurrency(Number(row.totalAmount), row.currency)
     },
     // Notes Section
-    { key: 'notes', label: 'Notes', type: 'textarea', section: 'notes' },
-    { key: 'terms', label: 'Terms & Conditions', type: 'textarea', section: 'notes' }
+    { key: 'notes', label: 'Notas', type: 'textarea', section: 'notes' },
+    { key: 'terms', label: 'Termos e condições', type: 'textarea', section: 'notes' }
   ];
 
   // Default visible columns
@@ -207,11 +207,11 @@
 
   // Status chip filter definitions
   const STATUS_CHIPS = [
-    { key: 'ALL', label: 'All' },
-    { key: 'OPEN', label: 'Open', statuses: ['Draft', 'Sent', 'Viewed'] },
-    { key: 'ACCEPTED', label: 'Accepted', statuses: ['Accepted'] },
-    { key: 'DECLINED', label: 'Declined', statuses: ['Declined'] },
-    { key: 'EXPIRED', label: 'Expired', statuses: ['Expired'] }
+    { key: 'ALL', label: 'Todos' },
+    { key: 'OPEN', label: 'Aberto', statuses: ['Draft', 'Sent', 'Viewed'] },
+    { key: 'ACCEPTED', label: 'Aceito', statuses: ['Accepted'] },
+    { key: 'DECLINED', label: 'Recusado', statuses: ['Declined'] },
+    { key: 'EXPIRED', label: 'Expirado', statuses: ['Expired'] }
   ];
 
   // State
@@ -528,7 +528,7 @@
   async function handleDelete() {
     if (!selectedEstimate) return;
 
-    if (!confirm('Are you sure you want to delete this estimate?')) return;
+    if (!confirm('Tem certeza de que deseja excluir este orçamento?')) return;
 
     formState.estimateId = selectedEstimate.id;
     await tick();
@@ -548,7 +548,7 @@
   async function handleConvert() {
     if (!selectedEstimate) return;
 
-    if (!confirm('Convert this estimate to an invoice?')) return;
+    if (!confirm('Converter este orçamento em uma fatura?')) return;
 
     formState.estimateId = selectedEstimate.id;
     await tick();
@@ -640,11 +640,11 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Estimate created');
+        toast.success('Orçamento criado');
         closeDrawer();
         invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to create estimate');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao criar orçamento');
       }
     };
   }}
@@ -681,11 +681,11 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Estimate updated');
+        toast.success('Orçamento atualizado');
         closeDrawer();
         invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to update estimate');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao atualizar orçamento');
       }
     };
   }}
@@ -723,11 +723,11 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Estimate deleted');
+        toast.success('Orçamento excluído');
         closeDrawer();
         invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to delete estimate');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao excluir orçamento');
       }
     };
   }}
@@ -743,10 +743,10 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Estimate sent');
+        toast.success('Orçamento enviado');
         invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to send estimate');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao enviar orçamento');
       }
     };
   }}
@@ -762,7 +762,7 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Estimate converted to invoice');
+        toast.success('Orçamento convertido em fatura');
         closeDrawer();
         invalidateAll();
         // Optionally navigate to the new invoice
@@ -770,7 +770,7 @@
           goto(`/invoices?selected=${result.data.invoiceId}`);
         }
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to convert estimate');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao converter orçamento');
       }
     };
   }}
@@ -786,10 +786,10 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Estimate accepted');
+        toast.success('Orçamento aceito');
         invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to accept estimate');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao aceitar orçamento');
       }
     };
   }}
@@ -805,10 +805,10 @@
   use:enhance={() => {
     return async ({ result }) => {
       if (result.type === 'success') {
-        toast.success('Estimate declined');
+        toast.success('Orçamento recusado');
         invalidateAll();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {string} */ (result.data?.error) || 'Failed to decline estimate');
+        toast.error(/** @type {string} */ (result.data?.error) || 'Falha ao recusar orçamento');
       }
     };
   }}
@@ -819,7 +819,7 @@
 <!-- Page Content -->
 <div class="flex flex-col gap-4 p-6">
   <!-- Header -->
-  <PageHeader title="Estimates">
+  <PageHeader title="Orçamentos">
     {#snippet actions()}
       <div class="flex items-center gap-2">
         <!-- Status Filter Chips -->
@@ -863,7 +863,7 @@
           >
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
-          Invoices
+          Faturas
         </Button>
 
         <!-- Filters Toggle -->
@@ -886,7 +886,7 @@
           >
             <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
           </svg>
-          Filters
+          Filtros
           {#if activeFiltersCount() > 0}
             <span
               class="rounded-full bg-[var(--color-primary-light)] px-2 py-0.5 text-xs text-[var(--color-primary-default)]"
@@ -949,7 +949,7 @@
             <line x1="12" y1="5" x2="12" y2="19" />
             <line x1="5" y1="12" x2="19" y2="12" />
           </svg>
-          New Estimate
+          Novo orçamento
         </Button>
       </div>
     {/snippet}
@@ -964,7 +964,7 @@
   >
     <SearchInput
       value={filters.search}
-      placeholder="Search estimates..."
+      placeholder="Buscar orçamentos..."
       onchange={(value) => updateFilters({ ...filters, search: value })}
     />
 
@@ -976,7 +976,7 @@
     />
 
     <DateRangeFilter
-      label="Issue Date"
+      label="Data de emissão"
       startDate={filters.issue_date_gte}
       endDate={filters.issue_date_lte}
       onchange={(start, end) =>
@@ -984,7 +984,7 @@
     />
 
     <DateRangeFilter
-      label="Valid Until"
+      label="Válido até"
       startDate={filters.expiry_date_gte}
       endDate={filters.expiry_date_lte}
       onchange={(start, end) =>
@@ -1001,9 +1001,9 @@
         >
           <span class="text-4xl">📋</span>
         </div>
-        <h3 class="text-lg font-medium text-[var(--text-primary)]">No estimates yet</h3>
+        <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhum orçamento ainda</h3>
         <p class="text-sm text-[var(--text-secondary)]">
-          Create your first estimate to get started
+          Crie seu primeiro orçamento para começar
         </p>
       </div>
     {/snippet}
@@ -1129,7 +1129,7 @@
                 <line x1="12" y1="18" x2="12" y2="12" />
                 <line x1="9" y1="15" x2="15" y2="15" />
               </svg>
-              Convert to Invoice
+              Converter em fatura
             </Button>
           {/if}
 
@@ -1146,9 +1146,9 @@
       </div>
 
       <div class="flex gap-2">
-        <Button variant="outline" onclick={closeDrawer}>Cancel</Button>
+        <Button variant="outline" onclick={closeDrawer}>Cancelar</Button>
         <Button onclick={handleDrawerSave}>
-          {drawerMode === 'create' ? 'Create Estimate' : 'Save Changes'}
+          {drawerMode === 'create' ? 'Criar orçamento' : 'Salvar alterações'}
         </Button>
       </div>
     </div>
@@ -1158,19 +1158,19 @@
     <div class="space-y-6">
       <div class="border-t pt-4">
         <div class="mb-3 flex items-center justify-between">
-          <h4 class="text-muted-foreground text-sm font-medium">Line Items</h4>
+          <h4 class="text-muted-foreground text-sm font-medium">Itens</h4>
           <Button variant="ghost" size="sm" class="text-primary" onclick={addLineItem}>
             <Plus class="mr-2 h-4 w-4" />
-            Add Line Item
+            Adicionar item
           </Button>
         </div>
         <div class="overflow-hidden rounded-md border">
           <div
             class="bg-muted/50 text-muted-foreground grid grid-cols-12 gap-3 border-b px-4 py-3 text-xs font-medium uppercase tracking-wide"
           >
-            <div class="col-span-6">Description</div>
-            <div class="col-span-2 text-right">Qty</div>
-            <div class="col-span-2 text-right">Rate</div>
+            <div class="col-span-6">Descrição</div>
+            <div class="col-span-2 text-right">Qtd.</div>
+            <div class="col-span-2 text-right">Valor</div>
             <div class="col-span-1 text-right">Total</div>
             <div class="col-span-1"></div>
           </div>
@@ -1180,12 +1180,12 @@
                 <input
                   bind:value={item.name}
                   class="bg-background w-full rounded-md border px-3 py-2 text-sm"
-                  placeholder="Item name"
+                  placeholder="Nome do item"
                 />
                 <input
                   bind:value={item.description}
                   class="bg-background w-full rounded-md border px-3 py-2 text-sm"
-                  placeholder="Description"
+                  placeholder="Descrição"
                 />
               </div>
               <div class="col-span-2">
@@ -1232,44 +1232,44 @@
 
       {#if selectedEstimate}
         <div class="border-t pt-4">
-          <h4 class="text-muted-foreground mb-2 text-sm font-medium">Activity</h4>
+          <h4 class="text-muted-foreground mb-2 text-sm font-medium">Atividade</h4>
           <div class="space-y-2 text-sm">
             <div class="flex justify-between">
-              <span class="text-muted-foreground">Created</span>
+              <span class="text-muted-foreground">Criado</span>
               <span>{formatDate(selectedEstimate.createdAt)}</span>
             </div>
             {#if selectedEstimate.sentAt}
               <div class="flex justify-between">
-                <span class="text-muted-foreground">Sent</span>
+                <span class="text-muted-foreground">Enviado</span>
                 <span>{formatDate(selectedEstimate.sentAt)}</span>
               </div>
             {/if}
             {#if selectedEstimate.viewedAt}
               <div class="flex justify-between">
-                <span class="text-muted-foreground">Viewed</span>
+                <span class="text-muted-foreground">Visualizado</span>
                 <span>{formatDate(selectedEstimate.viewedAt)}</span>
               </div>
             {/if}
             {#if selectedEstimate.acceptedAt}
               <div class="flex justify-between">
-                <span class="text-muted-foreground">Accepted</span>
+                <span class="text-muted-foreground">Aceito</span>
                 <span>{formatDate(selectedEstimate.acceptedAt)}</span>
               </div>
             {/if}
             {#if selectedEstimate.declinedAt}
               <div class="flex justify-between">
-                <span class="text-muted-foreground">Declined</span>
+                <span class="text-muted-foreground">Recusado</span>
                 <span>{formatDate(selectedEstimate.declinedAt)}</span>
               </div>
             {/if}
             {#if selectedEstimate.convertedToInvoice}
               <div class="flex justify-between">
-                <span class="text-muted-foreground">Converted to Invoice</span>
+                <span class="text-muted-foreground">Convertido em fatura</span>
                 <a
                   href="/invoices?selected={selectedEstimate.convertedToInvoice.id}"
                   class="text-primary hover:underline"
                 >
-                  {selectedEstimate.convertedToInvoice.invoiceNumber || 'View Invoice'}
+                  {selectedEstimate.convertedToInvoice.invoiceNumber || 'Ver fatura'}
                 </a>
               </div>
             {/if}
@@ -1283,7 +1283,7 @@
             target="Estimate"
             definitions={data.customFieldDefinitions || []}
             values={selectedEstimate.customFields || {}}
-            title="Custom Fields"
+            title="Campos personalizados"
             formAction="?/updateCustomFields"
             extraFields={{ estimateId: String(selectedEstimate.id) }}
           />

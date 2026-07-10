@@ -80,15 +80,14 @@
         </AlertDialog.Trigger>
         <AlertDialog.Content>
           <AlertDialog.Header>
-            <AlertDialog.Title>Delete Team</AlertDialog.Title>
+            <AlertDialog.Title>Excluir equipe</AlertDialog.Title>
             <AlertDialog.Description>
-              Are you sure you want to delete <strong>{team.name}</strong>? This will remove the team
-              from all assigned records. This action cannot be undone.
+              Tem certeza de que deseja excluir <strong>{team.name}</strong>? Isso removerá a equipe de todos os registros atribuídos. Esta ação não pode ser desfeita.
             </AlertDialog.Description>
           </AlertDialog.Header>
           <AlertDialog.Footer>
-            <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-            <Button variant="destructive" onclick={() => onDelete?.(team.id)}>Delete</Button>
+            <AlertDialog.Cancel>Cancelar</AlertDialog.Cancel>
+            <Button variant="destructive" onclick={() => onDelete?.(team.id)}>Excluir</Button>
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>
@@ -122,7 +121,7 @@
       {/if}
     </div>
     {#if members.length === 0}
-      <span class="text-muted-foreground text-sm italic">No members assigned</span>
+      <span class="text-muted-foreground text-sm italic">Nenhum membro atribuído</span>
     {/if}
   </div>
 </SectionCard>

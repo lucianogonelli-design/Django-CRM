@@ -141,7 +141,7 @@
       const res = await fetch('?/importPreview', { method: 'POST', body: fd });
       const result = /** @type {any} */ (deserialize(await res.text()));
       if (result.type === 'failure') {
-        formError = String(result.data?.importError || 'Preview failed');
+        formError = String(result.data?.importError || 'Falha na prévia');
         return;
       }
       if (result.type === 'success' && result.data?.importPreview) {
@@ -152,10 +152,10 @@
         }
         step = 'preview';
       } else {
-        formError = 'Unexpected response from server';
+        formError = 'Resposta inesperada do servidor';
       }
     } catch (err) {
-      formError = err instanceof Error ? err.message : 'Preview failed';
+      formError = err instanceof Error ? err.message : 'Falha na prévia';
     } finally {
       busy = false;
     }
@@ -171,7 +171,7 @@
       const res = await fetch('?/importCommit', { method: 'POST', body: fd });
       const result = /** @type {any} */ (deserialize(await res.text()));
       if (result.type === 'failure') {
-        formError = String(result.data?.importError || 'Import failed');
+        formError = String(result.data?.importError || 'Falha na importação');
         const errs = result.data?.importErrors;
         if (Array.isArray(errs) && errs.length) {
           commitErrors = errs;
@@ -186,7 +186,7 @@
         toast.success(`Imported ${n} ticket${n === 1 ? '' : 's'}`);
       }
     } catch (err) {
-      formError = err instanceof Error ? err.message : 'Import failed';
+      formError = err instanceof Error ? err.message : 'Falha na importação';
     } finally {
       busy = false;
     }
@@ -198,11 +198,10 @@
     <Dialog.Header>
       <Dialog.Title class="flex items-center gap-2">
         <Upload class="h-4 w-4" />
-        Import tickets from CSV
+        Importar tickets de CSV
       </Dialog.Title>
       <Dialog.Description>
-        Upload a CSV of tickets. We'll validate every row before writing anything.
-        References (account, contacts, assignees) must already exist in your org.
+        Envie um CSV de tickets. Validaremos cada linha antes de gravar qualquer coisa. As referências (conta, contatos, responsáveis) já devem existir na sua organização.
       </Dialog.Description>
     </Dialog.Header>
 
@@ -225,11 +224,11 @@
               {#if file}
                 <p class="truncate text-sm font-medium">{file.name}</p>
                 <p class="text-xs text-[var(--text-secondary)]">
-                  {(file.size / 1024).toFixed(1)} KB · click to replace or drop another file
+                  {(file.size / 1024).toFixed(1)} KB · clique para substituir ou solte outro arquivo
                 </p>
               {:else}
-                <p class="text-sm font-medium">Drop a CSV file here, or click to choose</p>
-                <p class="text-xs text-[var(--text-secondary)]">.csv only, up to 5 MB</p>
+                <p class="text-sm font-medium">Solte um arquivo CSV aqui ou clique para escolher</p>
+                <p class="text-xs text-[var(--text-secondary)]">somente .csv, até 5 MB</p>
               {/if}
             </div>
           </div>
@@ -243,20 +242,20 @@
         />
 
         <div class="rounded-lg border border-[var(--border-default)] bg-[var(--surface-muted)] p-3 text-xs">
-          <p class="font-medium">CSV format</p>
+          <p class="font-medium">Formato CSV</p>
           <p class="mt-1 text-[var(--text-secondary)]">
-            Required headers: <code class="rounded bg-[var(--surface-default)] px-1">name</code>,
+            Cabeçalhos obrigatórios: <code class="rounded bg-[var(--surface-default)] px-1">name</code>,
             <code class="rounded bg-[var(--surface-default)] px-1">status</code>,
             <code class="rounded bg-[var(--surface-default)] px-1">priority</code>.
-            Optional: description, case_type, account_name, contact_emails, assigned_emails,
-            team_names, tags (semicolon-separated), closed_on (YYYY-MM-DD).
+            Opcionais: description, case_type, account_name, contact_emails, assigned_emails,
+            team_names, tags (separados por ponto e vírgula), closed_on (AAAA-MM-DD).
           </p>
           <button
             type="button"
             class="mt-2 inline-flex items-center gap-1 text-[var(--color-primary-default)] hover:underline"
             onclick={downloadTemplate}
           >
-            <Download class="h-3.5 w-3.5" />Download CSV template
+            <Download class="h-3.5 w-3.5" />Baixar modelo de CSV
           </button>
         </div>
 
@@ -270,11 +269,11 @@
 
       <Dialog.Footer>
         <Button type="button" variant="outline" onclick={() => (open = false)}>
-          Cancel
+          Cancelar
         </Button>
         <Button type="button" disabled={!file || busy} onclick={submitPreview}>
           {#if busy}<Loader2 class="mr-1 h-3.5 w-3.5 animate-spin" />{/if}
-          Preview
+          Prévia
         </Button>
       </Dialog.Footer>
     {:else if step === 'preview' && preview}
@@ -300,10 +299,10 @@
               <thead class="sticky top-0 bg-[var(--surface-muted)]">
                 <tr>
                   <th class="px-2 py-1 text-left font-medium">#</th>
-                  <th class="px-2 py-1 text-left font-medium">Name</th>
+                  <th class="px-2 py-1 text-left font-medium">Nome</th>
                   <th class="px-2 py-1 text-left font-medium">Status</th>
-                  <th class="px-2 py-1 text-left font-medium">Priority</th>
-                  <th class="px-2 py-1 text-left font-medium">Account</th>
+                  <th class="px-2 py-1 text-left font-medium">Prioridade</th>
+                  <th class="px-2 py-1 text-left font-medium">Conta</th>
                 </tr>
               </thead>
               <tbody>
@@ -322,7 +321,7 @@
             </table>
             {#if preview.valid.length > 20}
               <div class="border-t border-[var(--border-default)] bg-[var(--surface-muted)] px-2 py-1 text-center text-[10px] text-[var(--text-secondary)]">
-                Showing first 20 of {preview.valid.length} valid rows
+                Mostrando as primeiras 20 de {preview.valid.length} linhas válidas
               </div>
             {/if}
           </div>
@@ -332,7 +331,7 @@
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <p class="text-sm font-medium text-red-800">
-                {preview.errors.length} error{preview.errors.length === 1 ? '' : 's'} — fix the CSV before importing
+                {preview.errors.length} erro{preview.errors.length === 1 ? '' : 's'} — corrija o CSV antes de importar
               </p>
               <button
                 type="button"
@@ -346,9 +345,9 @@
               <table class="w-full text-xs">
                 <thead class="sticky top-0 bg-red-100">
                   <tr>
-                    <th class="px-2 py-1 text-left font-medium">Row</th>
-                    <th class="px-2 py-1 text-left font-medium">Field</th>
-                    <th class="px-2 py-1 text-left font-medium">Problem</th>
+                    <th class="px-2 py-1 text-left font-medium">Linha</th>
+                    <th class="px-2 py-1 text-left font-medium">Campo</th>
+                    <th class="px-2 py-1 text-left font-medium">Problema</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -369,7 +368,7 @@
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <p class="text-sm font-medium text-red-800">
-                Server rejected {commitErrors.length} row{commitErrors.length === 1 ? '' : 's'} during import — the file may have changed since preview
+                O servidor rejeitou {commitErrors.length} linha{commitErrors.length === 1 ? '' : 's'} durante a importação — o arquivo pode ter mudado desde a prévia
               </p>
               <button
                 type="button"
@@ -383,9 +382,9 @@
               <table class="w-full text-xs">
                 <thead class="sticky top-0 bg-red-100">
                   <tr>
-                    <th class="px-2 py-1 text-left font-medium">Row</th>
-                    <th class="px-2 py-1 text-left font-medium">Field</th>
-                    <th class="px-2 py-1 text-left font-medium">Problem</th>
+                    <th class="px-2 py-1 text-left font-medium">Linha</th>
+                    <th class="px-2 py-1 text-left font-medium">Campo</th>
+                    <th class="px-2 py-1 text-left font-medium">Problema</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -412,7 +411,7 @@
 
       <Dialog.Footer>
         <Button type="button" variant="outline" onclick={() => reset()}>
-          Back
+          Voltar
         </Button>
         <Button
           type="button"
@@ -432,13 +431,13 @@
               Imported {commitResult.created} ticket{commitResult.created === 1 ? '' : 's'}
             </p>
             <p class="text-xs text-green-800">
-              The tickets list has been refreshed.
+              A lista de tickets foi atualizada.
             </p>
           </div>
         </div>
       </div>
       <Dialog.Footer>
-        <Button type="button" onclick={() => (open = false)}>Close</Button>
+        <Button type="button" onclick={() => (open = false)}>Fechar</Button>
       </Dialog.Footer>
     {/if}
   </Dialog.Content>

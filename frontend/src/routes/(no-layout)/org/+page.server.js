@@ -68,7 +68,7 @@ export const actions = {
     const orgName = formData.get('org_name')?.toString();
 
     if (!orgId || !UUID_RE.test(orgId)) {
-      return fail(400, { error: 'Invalid Organization ID' });
+      return fail(400, { error: 'ID de organização inválido' });
     }
 
     const jwtAccess = cookies.get('jwt_access');
@@ -124,7 +124,7 @@ export const actions = {
         throw error; // Re-throw redirect
       }
       console.error('Org switch failed:', error);
-      return fail(500, { error: 'Failed to switch organization' });
+      return fail(500, { error: 'Falha ao trocar de organização' });
     }
   }
 };

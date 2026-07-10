@@ -3,7 +3,7 @@ import { apiRequest } from '$lib/api-helpers.js';
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ locals }) {
-  if (!locals.org) throw error(401, 'Organization context required');
+  if (!locals.org) throw error(401, 'Contexto da organização é obrigatório');
   return {};
 }
 
@@ -15,7 +15,7 @@ export const actions = {
     const description = form.get('description')?.toString() || '';
     const status = form.get('status')?.toString() || 'draft';
 
-    if (!title) return fail(400, { error: 'Title is required', title, description, status });
+    if (!title) return fail(400, { error: 'O título é obrigatório', title, description, status });
 
     try {
       const created = await apiRequest(
@@ -24,7 +24,7 @@ export const actions = {
         { cookies, org: locals.org }
       );
       const id = created?.id;
-      if (!id) return fail(500, { error: 'Backend returned no id', title, description, status });
+      if (!id) return fail(500, { error: 'O backend não retornou um id', title, description, status });
       throw redirect(303, `/solutions/${id}`);
     } catch (err) {
       if (err?.status === 303) throw err;

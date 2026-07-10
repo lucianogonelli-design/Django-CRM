@@ -117,7 +117,7 @@
                 }
               }}
               class="-mr-1 ml-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-sm hover:bg-[color:var(--violet)]/15"
-              aria-label="Clear filter"
+              aria-label="Limpar filtro"
             >
               <X class="size-3" />
             </span>

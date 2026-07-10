@@ -14,7 +14,7 @@ function buildQs(url) {
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ url, locals, cookies }) {
-  if (!locals.org) throw error(401, 'Login required');
+  if (!locals.org) throw error(401, 'Login necessário');
 
   const qs = buildQs(url);
   const suffix = qs ? `?${qs}` : '';
@@ -54,6 +54,6 @@ export async function load({ url, locals, cookies }) {
     };
   } catch (err) {
     console.error('Failed to load analytics:', err);
-    throw error(500, 'Failed to load analytics');
+    throw error(500, 'Falha ao carregar análises');
   }
 }

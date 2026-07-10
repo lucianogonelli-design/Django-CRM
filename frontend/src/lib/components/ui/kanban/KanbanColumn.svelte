@@ -185,7 +185,7 @@
     {#if columnValue > 0}
       <span
         class="flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-px text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
-        title="Column total"
+        title="Total da coluna"
       >
         <TrendingUp class="h-3 w-3" />
         {formatColumnValue(columnValue)}
@@ -219,7 +219,7 @@
             tabindex="0"
           >
             <div class="font-medium text-gray-900 dark:text-gray-100">
-              {item.title || item.name || 'Untitled'}
+              {item.title || item.name || 'Sem título'}
             </div>
           </div>
         {/if}
@@ -238,7 +238,7 @@
       class="m-2 flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-medium text-gray-500 hover:bg-gray-200/70 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/[0.06] dark:hover:text-gray-200"
     >
       <Plus class="h-4 w-4" />
-      Add a card
+      Adicionar um cartão
     </button>
   {/if}
 </div>

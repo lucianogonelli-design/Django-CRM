@@ -50,10 +50,10 @@
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       await refresh();
-      toast.success(wasWatching ? 'Stopped watching' : 'Now watching');
+      toast.success(wasWatching ? 'Você parou de acompanhar' : 'Acompanhando agora');
     } catch (err) {
       console.error('watch toggle failed', err);
-      toast.error('Could not update watch state.');
+      toast.error('Não foi possível atualizar o estado de acompanhamento.');
     } finally {
       busy = false;
     }
@@ -77,7 +77,7 @@
     onclick={toggle}
     disabled={busy}
     aria-pressed={isWatching}
-    title={isWatching ? 'Stop watching this ticket' : 'Watch this ticket'}
+    title={isWatching ? 'Parar de acompanhar este ticket' : 'Acompanhar este ticket'}
   >
     {#if busy}
       <Loader2 class="h-4 w-4 animate-spin" />
@@ -86,7 +86,7 @@
     {:else}
       <EyeOff class="h-4 w-4" />
     {/if}
-    {isWatching ? 'Watching' : 'Watch'}
+    {isWatching ? 'Acompanhando' : 'Acompanhar'}
   </Button>
 
   <Popover.Root bind:open={popoverOpen}>
@@ -97,8 +97,8 @@
           variant="outline"
           size="sm"
           class="px-2"
-          aria-label="Show watchers"
-          title="Show watchers"
+          aria-label="Mostrar observadores"
+          title="Mostrar observadores"
         >
           {watchers.length}
         </Button>
@@ -110,7 +110,7 @@
       </div>
       {#if watchers.length === 0}
         <div class="px-3 py-3 text-sm text-[var(--text-secondary)]">
-          No one is watching this ticket yet.
+          Ninguém está acompanhando este ticket ainda.
         </div>
       {:else}
         <ul class="max-h-72 divide-y divide-[var(--border-default)] overflow-y-auto">

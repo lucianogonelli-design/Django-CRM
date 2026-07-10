@@ -33,7 +33,7 @@
    *   loading?: boolean,
    *   itemName?: string,
    *   itemNamePlural?: string,
-   *   onItemMove: (itemId: string, newStatus: string, columnId: string, aboveId: string | null, belowId: string | null) => Promise<void>,
+   *   onItemMove: (itemId: string, newStatus: string, columnId: string, aboveId: string | null, belowId: string | null) => Promessa<void>,
    *   onCardClick: (item: any) => void,
    *   CardComponent: any,
    *   emptyMessage?: string,
@@ -48,7 +48,7 @@
     onItemMove,
     onCardClick,
     CardComponent,
-    emptyMessage = 'No data available',
+    emptyMessage = 'Nenhum dado disponível',
     onAddItem
   } = $props();
 
@@ -228,8 +228,8 @@
     try {
       await onItemMove(item.id, targetColumnId, targetColumnId, aboveId, belowId);
     } catch (error) {
-      console.error(`Failed to move ${itemName}:`, error);
-      toast.error(`Failed to move ${itemName}`);
+      console.error(`Falha ao mover ${itemName}:`, error);
+      toast.error(`Falha ao mover ${itemName}`);
       sourceCol.items = sourceItemsBefore;
       targetCol.items = targetItemsBefore;
       sourceCol.item_count = sourceCountBefore;
@@ -305,7 +305,7 @@
     <div>
       <p class="text-lg font-semibold text-gray-600 dark:text-gray-300">{emptyMessage}</p>
       <p class="mt-1 text-sm text-gray-400 dark:text-gray-500">
-        Add some {itemNamePlural} to get started
+        Adicione {itemNamePlural} para começar
       </p>
     </div>
   </div>
@@ -337,7 +337,7 @@
             <span
               class="text-[11px] font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400"
             >
-              Hot
+              Quente
             </span>
             <span class="text-sm font-semibold text-gray-800 dark:text-white">
               {pipelineStats.hotCount}
@@ -420,7 +420,7 @@
                 tabindex="0"
               >
                 <div class="font-medium text-gray-900 dark:text-gray-100">
-                  {item.title || item.name || 'Untitled'}
+                  {item.title || item.name || 'Sem título'}
                 </div>
               </div>
             {/if}
@@ -432,7 +432,7 @@
               onclick={() => onAddItem(activeMobileColumn.id)}
               class="flex w-full items-center justify-center gap-2 rounded-md px-2 py-2 text-[13px] font-medium text-gray-500 hover:bg-gray-200/70 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/[0.06] dark:hover:text-gray-200"
             >
-              Add a card
+              Adicionar um cartão
             </button>
           {/if}
         </div>

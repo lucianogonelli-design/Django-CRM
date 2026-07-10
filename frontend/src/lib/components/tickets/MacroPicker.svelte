@@ -36,7 +36,7 @@
       fetched = true;
     } catch (err) {
       console.error(err);
-      toast.error('Failed to load macros');
+      toast.error('Falha ao carregar macros');
     } finally {
       loading = false;
     }
@@ -69,7 +69,7 @@
       });
       if (!res.ok) {
         const errBody = await res.json().catch(() => ({}));
-        toast.error(errBody?.error || 'Failed to apply macro');
+        toast.error(errBody?.error || 'Falha ao aplicar macro');
         return;
       }
       const data = await res.json();
@@ -78,7 +78,7 @@
       query = '';
     } catch (err) {
       console.error(err);
-      toast.error('Failed to apply macro');
+      toast.error('Falha ao aplicar macro');
     } finally {
       applyingId = null;
     }
@@ -95,7 +95,7 @@
         size="sm"
         {disabled}
         class="gap-1.5 text-xs"
-        title="Insert a saved macro"
+        title="Inserir uma macro salva"
       >
         <MessageSquareQuote class="h-3.5 w-3.5" />
         Macros
@@ -110,7 +110,7 @@
         />
         <Input
           type="text"
-          placeholder="Search macros…"
+          placeholder="Buscar macros…"
           bind:value={query}
           class="h-8 pl-7 text-sm"
         />
@@ -125,7 +125,7 @@
         </div>
       {:else if filtered.length === 0}
         <div class="p-4 text-center text-xs text-[var(--text-secondary)]">
-          {macros.length === 0 ? 'No macros configured.' : 'No matches.'}
+          {macros.length === 0 ? 'Nenhuma macro configurada.' : 'Nenhuma correspondência.'}
         </div>
       {:else}
         {#if personalGroup.length > 0}

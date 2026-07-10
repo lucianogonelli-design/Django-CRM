@@ -65,7 +65,7 @@
   function unmergeEnhance({ cancel }) {
     if (
       !window.confirm(
-        'Unmerge this ticket? Comments, attachments, and emails moved during the merge will be moved back, and the ticket will be restored to its previous status.'
+        'Desfazer a mesclagem deste ticket? Comentários, anexos e e-mails movidos durante a mesclagem serão devolvidos, e o ticket será restaurado ao seu status.'
       )
     ) {
       cancel();
@@ -74,9 +74,9 @@
     return async ({ result, update }) => {
       await update();
       if (result.type === 'success' && /** @type {any} */ (result.data)?.success) {
-        toast.success('Ticket unmerged');
+        toast.success('Mesclagem de ticket desfeita');
       } else if (result.type === 'failure') {
-        toast.error(/** @type {any} */ (result.data)?.error || 'Failed to unmerge');
+        toast.error(/** @type {any} */ (result.data)?.error || 'Falha ao desfazer a mesclagem');
       }
     };
   }
@@ -107,7 +107,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="flex items-center gap-2">
           <GitMerge class="h-4 w-4" />
-          This ticket was merged into another. New replies should land on the primary.
+          Este ticket foi mesclado em outro. Novas respostas devem ir para o principal.
         </span>
         <div class="flex flex-wrap items-center gap-2">
           <form method="POST" action="?/unmerge" use:enhance={unmergeEnhance}>
@@ -121,7 +121,7 @@
             onclick={() => goto(`/tickets/${c.mergedInto}`)}
             class="gap-1"
           >
-            Open primary
+            Abrir principal
           </Button>
         </div>
       </div>
@@ -144,7 +144,7 @@
         class="gap-1"
         onclick={() => (mergeOpen = true)}
         disabled={c.status === 'Duplicate' || !!c.mergedInto}
-        title={c.mergedInto ? 'This ticket has already been merged' : 'Merge into another ticket'}
+        title={c.mergedInto ? 'Este ticket já foi mesclado' : 'Mesclar em outro ticket'}
       >
         <GitMerge class="h-4 w-4" />
         Merge
@@ -155,9 +155,9 @@
           size="sm"
           class="gap-1"
           onclick={() => (cascadeOpen = true)}
-          title="Close this ticket and (optionally) cascade-close children"
+          title="Fechar este ticket e (opcionalmente) fechar os filhos em cascata"
         >
-          Close with children
+          Fechar com filhos
         </Button>
       {/if}
     </div>
@@ -169,7 +169,7 @@
     >
       <h3 class="mb-2 flex items-center gap-1 text-xs font-medium uppercase tracking-wide text-blue-800 dark:text-blue-200">
         <GitMerge class="h-3 w-3" />
-        Merged from
+        Mesclado de
       </h3>
       <ul class="space-y-1">
         {#each mergedFromTickets as m (m.id)}
@@ -190,7 +190,7 @@
                 variant="ghost"
                 size="sm"
                 class="h-7 gap-1 px-2 text-xs"
-                title="Move this duplicate's content back to its own ticket"
+                title="Devolver o conteúdo desta duplicata ao seu próprio ticket"
               >
                 <Unlink class="h-3 w-3" />
                 Unmerge
@@ -206,7 +206,7 @@
     <div class="space-y-6">
       {#if c.description}
         <section class="rounded-lg border border-[var(--border-default)] bg-[var(--surface-default)] p-4">
-          <h3 class="mb-2 text-sm font-medium text-[var(--text-secondary)]">Description</h3>
+          <h3 class="mb-2 text-sm font-medium text-[var(--text-secondary)]">Descrição</h3>
           <p class="whitespace-pre-wrap text-sm text-[var(--text-primary)]">{c.description}</p>
         </section>
       {/if}
@@ -252,7 +252,7 @@
           </Tabs.Trigger>
           <Tabs.Trigger value="activity" class="gap-2">
             <History class="h-4 w-4" />
-            Activity
+            Atividade
           </Tabs.Trigger>
         </Tabs.List>
         <Tabs.Content value="discussion" class="">

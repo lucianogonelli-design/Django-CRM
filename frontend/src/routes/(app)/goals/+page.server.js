@@ -21,7 +21,7 @@ export async function load({ locals, cookies, url }) {
   }
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   const page = parseInt(url.searchParams.get('page') || '1');
@@ -144,7 +144,7 @@ export async function load({ locals, cookies, url }) {
     };
   } catch (err) {
     console.error('Error loading goals from API:', err);
-    throw error(500, 'Failed to load goals');
+    throw error(500, 'Falha ao carregar metas');
   }
 }
 
@@ -155,7 +155,7 @@ export const actions = {
       const org = locals.org;
 
       if (!org) {
-        return fail(400, { message: 'Organization context required' });
+        return fail(400, { message: 'Contexto da organização é obrigatório' });
       }
 
       const goalData = {
@@ -172,7 +172,7 @@ export const actions = {
 
       await apiRequest('/opportunities/goals/', { method: 'POST', body: goalData }, { cookies, org });
 
-      return { success: true, message: 'Goal created successfully' };
+      return { success: true, message: 'Meta criada com sucesso' };
     } catch (err) {
       console.error('Error creating goal:', err);
       return fail(500, { message: `Failed to create goal: ${err.message}` });
@@ -186,7 +186,7 @@ export const actions = {
       const org = locals.org;
 
       if (!goalId || !org) {
-        return fail(400, { message: 'Missing required data' });
+        return fail(400, { message: 'Dados obrigatórios ausentes' });
       }
 
       /** @type {Record<string, any>} */
@@ -212,7 +212,7 @@ export const actions = {
         { cookies, org }
       );
 
-      return { success: true, message: 'Goal updated successfully' };
+      return { success: true, message: 'Meta atualizada com sucesso' };
     } catch (err) {
       console.error('Error updating goal:', err);
       return fail(500, { message: `Failed to update goal: ${err.message}` });
@@ -226,7 +226,7 @@ export const actions = {
       const org = locals.org;
 
       if (!goalId || !org) {
-        return fail(400, { message: 'Missing required data' });
+        return fail(400, { message: 'Dados obrigatórios ausentes' });
       }
 
       await apiRequest(
@@ -235,7 +235,7 @@ export const actions = {
         { cookies, org }
       );
 
-      return { success: true, message: 'Goal deleted successfully' };
+      return { success: true, message: 'Meta excluída com sucesso' };
     } catch (err) {
       console.error('Error deleting goal:', err);
       return fail(500, { message: `Failed to delete goal: ${err.message}` });

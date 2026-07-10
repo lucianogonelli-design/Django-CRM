@@ -9,7 +9,7 @@ import { apiRequest } from '$lib/api-helpers.js';
  * @type {import('./$types').PageServerLoad}
  */
 export async function load({ url, cookies, locals }) {
-  if (!locals.org) throw error(401, 'Organization context required');
+  if (!locals.org) throw error(401, 'Contexto da organização é obrigatório');
 
   const tab = url.searchParams.get('tab') || 'mine'; // 'mine' | 'all'
   const state = url.searchParams.get('state') || 'pending';

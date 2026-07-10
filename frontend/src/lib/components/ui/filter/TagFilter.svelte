@@ -125,7 +125,7 @@
                 }
               }}
               class="-mr-1 ml-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-sm hover:bg-[color:var(--violet)]/15"
-              aria-label="Clear filter"
+              aria-label="Limpar filtro"
             >
               <X class="size-3" />
             </span>
@@ -144,8 +144,8 @@
       {#if tags.length === 0}
         <div class="flex flex-col items-center justify-center py-6 text-center">
           <Tag class="text-muted-foreground/30 mb-2 h-8 w-8" />
-          <p class="text-muted-foreground text-sm font-medium">No tags available</p>
-          <p class="text-muted-foreground/60 mt-1 text-xs">Create tags to organize your leads</p>
+          <p class="text-muted-foreground text-sm font-medium">Nenhuma tag disponível</p>
+          <p class="text-muted-foreground/60 mt-1 text-xs">Crie tags para organizar seus leads</p>
         </div>
       {:else}
         <!-- Header with selected count -->
@@ -164,7 +164,7 @@
               onclick={clearAll}
               class="text-primary/70 hover:text-primary text-xs font-medium transition-colors"
             >
-              Clear all
+              Limpar tudo
             </button>
           </div>
         {/if}

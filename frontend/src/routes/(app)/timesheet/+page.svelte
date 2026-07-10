@@ -156,10 +156,10 @@
 </script>
 
 <svelte:head>
-  <title>Timesheet - BottleCRM</title>
+  <title>Apontamento de horas - BottleCRM</title>
 </svelte:head>
 
-<PageHeader title="Timesheet">
+<PageHeader title="Apontamento de horas">
   {#snippet titleIcon()}
     <Clock class="size-4" />
   {/snippet}
@@ -171,7 +171,7 @@
     class="flex flex-wrap items-end gap-3 rounded-lg border border-[var(--border-default)] bg-[var(--surface-default)] p-3"
   >
     <div>
-      <Label for="start" class="text-xs">From</Label>
+      <Label for="start" class="text-xs">De</Label>
       <Input
         id="start"
         type="date"
@@ -180,7 +180,7 @@
       />
     </div>
     <div>
-      <Label for="end" class="text-xs">To</Label>
+      <Label for="end" class="text-xs">Para</Label>
       <Input
         id="end"
         type="date"
@@ -191,13 +191,13 @@
 
     {#if data.isAdmin}
       <div>
-        <Label for="profile" class="text-xs">Profile</Label>
+        <Label for="profile" class="text-xs">Perfil</Label>
         <select
           id="profile"
           bind:value={profileInput}
           class="h-8 rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-2 text-xs"
         >
-          <option value="">Me</option>
+          <option value="">Eu</option>
           {#each data.users as u (u.id)}
             <option value={u.id}>{u.name || u.email}</option>
           {/each}
@@ -205,24 +205,24 @@
       </div>
     {/if}
 
-    <Button size="sm" onclick={applyInputs}>Apply</Button>
+    <Button size="sm" onclick={applyInputs}>Aplicar</Button>
 
     <div class="ml-auto flex items-center gap-1">
       <Button variant="outline" size="sm" onclick={() => shiftWeek(-7)} class="gap-1">
         <ChevronLeft class="h-3.5 w-3.5" /> Prev
       </Button>
       <Button variant="outline" size="sm" onclick={() => shiftWeek(7)} class="gap-1">
-        Next <ChevronRight class="h-3.5 w-3.5" />
+        Próxima <ChevronRight class="h-3.5 w-3.5" />
       </Button>
     </div>
 
     <div class="flex w-full flex-wrap items-center gap-1.5 pt-1">
-      <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Quick select:</span>
-      <Button variant="ghost" size="sm" class="h-6 px-2 text-xs" onclick={() => applyPreset('this-week')}>This week</Button>
-      <Button variant="ghost" size="sm" class="h-6 px-2 text-xs" onclick={() => applyPreset('last-week')}>Last week</Button>
-      <Button variant="ghost" size="sm" class="h-6 px-2 text-xs" onclick={() => applyPreset('last-7')}>Last 7d</Button>
-      <Button variant="ghost" size="sm" class="h-6 px-2 text-xs" onclick={() => applyPreset('last-30')}>Last 30d</Button>
-      <Button variant="ghost" size="sm" class="h-6 px-2 text-xs" onclick={() => applyPreset('this-month')}>This month</Button>
+      <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Seleção rápida:</span>
+      <Button variant="ghost" size="sm" class="h-6 px-2 text-xs" onclick={() => applyPreset('this-week')}>Esta semana</Button>
+      <Button variant="ghost" size="sm" class="h-6 px-2 text-xs" onclick={() => applyPreset('last-week')}>Semana passada</Button>
+      <Button variant="ghost" size="sm" class="h-6 px-2 text-xs" onclick={() => applyPreset('last-7')}>Últimos 7 dias</Button>
+      <Button variant="ghost" size="sm" class="h-6 px-2 text-xs" onclick={() => applyPreset('last-30')}>Últimos 30 dias</Button>
+      <Button variant="ghost" size="sm" class="h-6 px-2 text-xs" onclick={() => applyPreset('this-month')}>Este mês</Button>
     </div>
   </section>
 
@@ -235,7 +235,7 @@
       {viewingLabel}
     </span>
     <span><span class="text-[var(--text-secondary)]">Total:</span> <strong>{formatMinutes(totalMinutes)}</strong></span>
-    <span><span class="text-[var(--text-secondary)]">Billable:</span> <strong>{formatMinutes(billableMinutes)}</strong></span>
+    <span><span class="text-[var(--text-secondary)]">Faturável:</span> <strong>{formatMinutes(billableMinutes)}</strong></span>
     {#if runningCount > 0}
       <span class="inline-flex items-center gap-1 rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100">
         <span class="size-1.5 animate-pulse rounded-full bg-emerald-600 dark:bg-emerald-300"></span>
@@ -261,7 +261,7 @@
         </header>
 
         {#if day.entries.length === 0}
-          <p class="text-xs text-[var(--text-secondary)]">No entries.</p>
+          <p class="text-xs text-[var(--text-secondary)]">Nenhum registro.</p>
         {:else}
           <ul class="space-y-1.5 text-xs">
             {#each day.entries as e (e.id)}
@@ -277,7 +277,7 @@
                     class="truncate font-medium hover:underline"
                     href={`/tickets/${e.case}`}
                   >
-                    {e.description || 'Untitled session'}
+                    {e.description || 'Sessão sem título'}
                   </a>
                   <span class="font-mono text-[10px] tabular-nums text-[var(--text-secondary)]">
                     {formatMinutes(minutes)}
@@ -292,9 +292,9 @@
                         Running
                       </span>
                     {/if}
-                    {#if e.billable}<span class="rounded bg-emerald-100 px-1 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100">Billable</span>{/if}
-                    {#if e.invoice}<span class="rounded bg-blue-100 px-1 text-blue-900 dark:bg-blue-900/40 dark:text-blue-100">Invoiced</span>{/if}
-                    {#if e.auto_stopped}<span class="rounded bg-amber-100 px-1 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">Auto</span>{/if}
+                    {#if e.billable}<span class="rounded bg-emerald-100 px-1 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100">Faturável</span>{/if}
+                    {#if e.invoice}<span class="rounded bg-blue-100 px-1 text-blue-900 dark:bg-blue-900/40 dark:text-blue-100">Faturado</span>{/if}
+                    {#if e.auto_stopped}<span class="rounded bg-amber-100 px-1 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">Automático</span>{/if}
                   </span>
                 </div>
               </li>

@@ -98,12 +98,12 @@
 </script>
 
 <svelte:head>
-  <title>Macros - Settings - BottleCRM</title>
+  <title>Macros - Configurações - BottleCRM</title>
 </svelte:head>
 
 <PageHeader
   title="Macros"
-  subtitle="Reusable canned responses agents apply to a ticket comment in one click"
+  subtitle="Respostas prontas reutilizáveis que os agentes aplicam a um comentário de ticket com um clique"
 />
 
 <div class="flex-1 p-4 md:p-6 lg:p-8">
@@ -119,7 +119,7 @@
         </div>
         <div>
           <h2 class="text-base font-medium text-[var(--text-primary)]">
-            New macro
+            Nova macro
           </h2>
           <p class="text-sm text-[var(--text-secondary)]">
             Use placeholders like
@@ -144,10 +144,10 @@
             if (result.type === 'success') {
               newTitle = '';
               newBody = '';
-              toast.success('Macro created');
+              toast.success('Macro criada');
               await invalidateAll();
             } else if (result.type === 'failure') {
-              toast.error(/** @type {any} */ (result.data)?.error || 'Failed to create');
+              toast.error(/** @type {any} */ (result.data)?.error || 'Falha ao criar');
             }
           };
         }}
@@ -155,7 +155,7 @@
       >
         <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div class="space-y-1">
-            <Label for="m-title" class="text-sm">Title</Label>
+            <Label for="m-title" class="text-sm">Título</Label>
             <Input
               id="m-title"
               name="title"
@@ -163,33 +163,33 @@
               maxlength="255"
               bind:value={newTitle}
               required
-              placeholder="e.g. Greeting"
+              placeholder="ex.: Saudação"
             />
           </div>
           <div class="space-y-1">
-            <Label for="m-scope" class="text-sm">Scope</Label>
+            <Label for="m-scope" class="text-sm">Escopo</Label>
             <select
               id="m-scope"
               name="scope"
               bind:value={newScope}
               class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--color-primary-default)]"
             >
-              <option value="personal">Personal (only you)</option>
+              <option value="personal">Pessoal (somente você)</option>
               {#if isAdmin}
-                <option value="org">Org (all agents)</option>
+                <option value="org">Organização (todos os agentes)</option>
               {/if}
             </select>
           </div>
         </div>
         <div class="space-y-1">
-          <Label for="m-body" class="text-sm">Body</Label>
+          <Label for="m-body" class="text-sm">Corpo</Label>
           <Textarea
             id="m-body"
             name="body"
             rows={5}
             bind:value={newBody}
             required
-            placeholder="Hi %customer_name%, this is %agent_name%..."
+            placeholder="Olá %customer_name%, aqui é %agent_name%..."
           />
           {#if unknownInNew.length > 0}
             <div
@@ -217,7 +217,7 @@
               Creating…
             {:else}
               <Plus class="h-4 w-4" />
-              Create macro
+              Criar macro
             {/if}
           </Button>
         </div>
@@ -235,9 +235,8 @@
           Org macros
         </h2>
         <p class="text-sm text-[var(--text-secondary)]">
-          Visible to every agent in the org. {isAdmin
-            ? 'You can edit and deactivate.'
-            : 'Only admins can edit.'}
+          Visível para todos os agentes da organização. {isAdmin
+            ? 'Você pode editar e desativar.' : 'Somente administradores podem editar.'}
         </p>
       </header>
       {#if orgMacros.length === 0}
@@ -258,7 +257,7 @@
                     <span
                       class="rounded bg-[var(--surface-sunken)] px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-[var(--text-secondary)]"
                     >
-                      Inactive
+                      Inativo
                     </span>
                   {/if}
                   {#if unknown.length > 0}
@@ -284,8 +283,8 @@
                     variant="ghost"
                     size="sm"
                     onclick={() => openEdit(m)}
-                    aria-label="Edit macro"
-                    title="Edit"
+                    aria-label="Editar macro"
+                    title="Editar"
                     class="h-7 w-7 p-0"
                   >
                     <Pencil class="h-4 w-4" />
@@ -296,10 +295,10 @@
                     use:enhance={() => async ({ result, update }) => {
                       await update();
                       if (result.type === 'success') {
-                        toast.success('Macro deactivated');
+                        toast.success('Macro desativada');
                         await invalidateAll();
                       } else if (result.type === 'failure') {
-                        toast.error(/** @type {any} */ (result.data)?.error || 'Failed to deactivate');
+                        toast.error(/** @type {any} */ (result.data)?.error || 'Falha ao desativar');
                       }
                     }}
                   >
@@ -308,8 +307,8 @@
                       type="submit"
                       variant="ghost"
                       size="sm"
-                      aria-label="Deactivate macro"
-                      title="Deactivate"
+                      aria-label="Desativar macro"
+                      title="Desativar"
                       class="h-7 w-7 p-0 text-[var(--text-secondary)] hover:text-[var(--color-danger-default)]"
                     >
                       <Power class="h-4 w-4" />
@@ -331,11 +330,11 @@
           My macros
         </h2>
         <p class="text-sm text-[var(--text-secondary)]">
-          Only you can see and use these.
+          Somente você pode ver e usar estas.
         </p>
       </header>
       {#if personalMacros.length === 0}
-        <p class="text-sm text-[var(--text-secondary)]">No personal macros yet.</p>
+        <p class="text-sm text-[var(--text-secondary)]">Nenhuma macro pessoal ainda.</p>
       {:else}
         <ul
           class="divide-y divide-[var(--border-default)] rounded-md border border-[var(--border-default)]"
@@ -368,8 +367,8 @@
                   variant="ghost"
                   size="sm"
                   onclick={() => openEdit(m)}
-                  aria-label="Edit macro"
-                  title="Edit"
+                  aria-label="Editar macro"
+                  title="Editar"
                   class="h-7 w-7 p-0"
                 >
                   <Pencil class="h-4 w-4" />
@@ -380,10 +379,10 @@
                   use:enhance={() => async ({ result, update }) => {
                     await update();
                     if (result.type === 'success') {
-                      toast.success('Macro deleted');
+                      toast.success('Macro excluída');
                       await invalidateAll();
                     } else if (result.type === 'failure') {
-                      toast.error(/** @type {any} */ (result.data)?.error || 'Failed to delete');
+                      toast.error(/** @type {any} */ (result.data)?.error || 'Falha ao excluir');
                     }
                   }}
                 >
@@ -392,8 +391,8 @@
                     type="submit"
                     variant="ghost"
                     size="sm"
-                    aria-label="Delete macro"
-                    title="Delete"
+                    aria-label="Excluir macro"
+                    title="Excluir"
                     class="h-7 w-7 p-0 text-[var(--text-secondary)] hover:text-[var(--color-danger-default)]"
                   >
                     <Trash2 class="h-4 w-4" />
@@ -411,9 +410,9 @@
 <Dialog.Root bind:open={editOpen}>
   <Dialog.Content class="max-w-xl">
     <Dialog.Header>
-      <Dialog.Title>Edit macro</Dialog.Title>
+      <Dialog.Title>Editar macro</Dialog.Title>
       <Dialog.Description>
-        Changes apply the next time someone inserts this macro.
+        As alterações valem a partir da próxima vez que alguém inserir esta macro.
       </Dialog.Description>
     </Dialog.Header>
     {#if editing}
@@ -427,10 +426,10 @@
             saving = false;
             if (result.type === 'success') {
               editOpen = false;
-              toast.success('Macro saved');
+              toast.success('Macro salva');
               await invalidateAll();
             } else if (result.type === 'failure') {
-              toast.error(/** @type {any} */ (result.data)?.error || 'Failed to save');
+              toast.error(/** @type {any} */ (result.data)?.error || 'Falha ao salvar');
             }
           };
         }}
@@ -438,7 +437,7 @@
       >
         <input type="hidden" name="id" value={editing.id} />
         <div class="space-y-1">
-          <Label for="edit-title" class="text-sm">Title</Label>
+          <Label for="edit-title" class="text-sm">Título</Label>
           <Input
             id="edit-title"
             name="title"
@@ -449,7 +448,7 @@
           />
         </div>
         <div class="space-y-1">
-          <Label for="edit-body" class="text-sm">Body</Label>
+          <Label for="edit-body" class="text-sm">Corpo</Label>
           <Textarea
             id="edit-body"
             name="body"
@@ -483,7 +482,7 @@
               bind:checked={editIsActive}
               class="h-4 w-4"
             />
-            <Label for="edit-active" class="text-sm">Active</Label>
+            <Label for="edit-active" class="text-sm">Ativo</Label>
             <input
               type="hidden"
               name="is_active"
@@ -497,14 +496,14 @@
             variant="outline"
             onclick={() => (editOpen = false)}
           >
-            Cancel
+            Cancelar
           </Button>
           <Button type="submit" disabled={saving} class="gap-2">
             {#if saving}
               <Loader2 class="h-4 w-4 animate-spin" />
               Saving…
             {:else}
-              Save
+              Salvar
             {/if}
           </Button>
         </Dialog.Footer>

@@ -16,7 +16,7 @@ function isoWeekRange(/** @type {Date} */ date) {
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ url, locals, cookies }) {
-  if (!locals.org) throw error(401, 'Organization context required');
+  if (!locals.org) throw error(401, 'Contexto da organização é obrigatório');
 
   let start = url.searchParams.get('start');
   let end = url.searchParams.get('end');

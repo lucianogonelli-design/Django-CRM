@@ -3,7 +3,7 @@ import { apiRequest } from '$lib/api-helpers.js';
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ params, locals, cookies }) {
-  if (!locals.org) throw error(401, 'Organization context required');
+  if (!locals.org) throw error(401, 'Contexto da organização é obrigatório');
   try {
     const response = await apiRequest(`/leads/${params.id}/`, {}, { cookies, org: locals.org });
     if (response?.error) throw error(404, response.errors || 'Lead not found');
@@ -14,7 +14,7 @@ export async function load({ params, locals, cookies }) {
     };
   } catch (err) {
     if (err?.status) throw err;
-    throw error(500, 'Failed to load lead');
+    throw error(500, 'Falha ao carregar lead');
   }
 }
 
@@ -26,7 +26,7 @@ export const actions = {
 
     const title = get('title');
     if (!title) {
-      return fail(400, { error: 'Title is required', values: Object.fromEntries(form) });
+      return fail(400, { error: 'O título é obrigatório', values: Object.fromEntries(form) });
     }
 
     /** @type {Record<string, any>} */

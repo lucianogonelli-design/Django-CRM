@@ -5,7 +5,7 @@ import { apiRequest } from '$lib/api-helpers.js';
 export async function load({ cookies, locals }) {
   const profile = locals.profile;
   if (profile?.role !== 'ADMIN' && !profile?.is_organization_admin) {
-    throw error(403, 'Only admins can manage the reopen policy');
+    throw error(403, 'Somente administradores podem gerenciar a política de reabertura');
   }
 
   try {
@@ -17,7 +17,7 @@ export async function load({ cookies, locals }) {
     return { policy };
   } catch (err) {
     console.error('Failed to load reopen policy:', err);
-    throw error(500, 'Failed to load reopen policy');
+    throw error(500, 'Falha ao carregar política de reabertura');
   }
 }
 

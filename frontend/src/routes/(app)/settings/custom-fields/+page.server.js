@@ -17,7 +17,7 @@ const SUPPORTED_TARGETS = [
 export async function load({ url, cookies, locals }) {
   const profile = locals.profile;
   if (profile?.role !== 'ADMIN' && !profile?.is_organization_admin) {
-    throw error(403, 'Only admins can manage custom fields');
+    throw error(403, 'Somente administradores podem gerenciar campos personalizados');
   }
 
   const target = url.searchParams.get('target') || 'Case';
@@ -35,7 +35,7 @@ export async function load({ url, cookies, locals }) {
     };
   } catch (err) {
     console.error('Failed to load custom fields:', err);
-    throw error(500, 'Failed to load custom fields');
+    throw error(500, 'Falha ao carregar campos personalizados');
   }
 }
 
@@ -92,7 +92,7 @@ export const actions = {
   update: async ({ request, cookies, locals }) => {
     const formData = await request.formData();
     const id = String(formData.get('id') || '');
-    if (!id) return fail(400, { error: 'Missing field id' });
+    if (!id) return fail(400, { error: 'ID do campo ausente' });
     const body = buildBody(formData);
     // key/target_model/field_type are immutable post-create; the API rejects changes,
     // but we strip them client-side too so a stale form can't accidentally bump them.
@@ -115,7 +115,7 @@ export const actions = {
   delete: async ({ request, cookies, locals }) => {
     const formData = await request.formData();
     const id = String(formData.get('id') || '');
-    if (!id) return fail(400, { error: 'Missing field id' });
+    if (!id) return fail(400, { error: 'ID do campo ausente' });
     try {
       await apiRequest(
         `/custom-fields/${id}/`,

@@ -10,7 +10,7 @@ export async function load({ cookies }) {
     };
   } catch (err) {
     console.error('Failed to load org settings:', err);
-    throw error(500, 'Failed to load organization settings');
+    throw error(500, 'Falha ao carregar configurações da organização');
   }
 }
 

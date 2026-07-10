@@ -28,7 +28,7 @@
   <button
     type="button"
     onclick={reopen}
-    aria-label="Show side panel"
+    aria-label="Mostrar painel lateral"
     class="fixed right-0 top-1/2 z-30 hidden h-16 w-3 -translate-y-1/2 items-center justify-center rounded-l-md border border-r-0 border-[color:var(--border)] bg-[color:var(--bg-card)] text-[color:var(--text-subtle)] hover:text-[color:var(--text)] hover:bg-[color:var(--bg-hover)] xl:flex"
   >
     <ChevronLeft class="size-3.5" />
@@ -45,13 +45,13 @@
         {#if hasActive && head}
           {@render head()}
         {:else}
-          <p class="text-[13px] text-[color:var(--text-subtle)]">No row selected</p>
+          <p class="text-[13px] text-[color:var(--text-subtle)]">Nenhuma linha selecionada</p>
         {/if}
       </div>
       <button
         type="button"
         onclick={close}
-        aria-label="Hide side panel"
+        aria-label="Ocultar painel lateral"
         class="-mr-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[color:var(--text-subtle)] hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--text)]"
       >
         <X class="size-4" />
@@ -66,7 +66,7 @@
       {:else if empty}
         {@render empty()}
       {:else}
-        <p class="text-[12px] text-[color:var(--text-subtle)]">Click a row to peek.</p>
+        <p class="text-[12px] text-[color:var(--text-subtle)]">Clique em uma linha para visualizar.</p>
       {/if}
     </div>
   </aside>

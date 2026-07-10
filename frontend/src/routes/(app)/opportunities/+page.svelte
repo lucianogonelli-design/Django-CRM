@@ -67,35 +67,35 @@
   const stageOptions = [
     {
       value: 'PROSPECTING',
-      label: 'Prospecting',
+      label: 'Prospecção',
       color: 'bg-[var(--stage-new-bg)] text-[var(--stage-new)] dark:bg-[var(--stage-new)]/15'
     },
     {
       value: 'QUALIFICATION',
-      label: 'Qualification',
+      label: 'Qualificação',
       color:
         'bg-[var(--stage-qualified-bg)] text-[var(--stage-qualified)] dark:bg-[var(--stage-qualified)]/15'
     },
     {
       value: 'PROPOSAL',
-      label: 'Proposal',
+      label: 'Proposta',
       color:
         'bg-[var(--stage-proposal-bg)] text-[var(--stage-proposal)] dark:bg-[var(--stage-proposal)]/15'
     },
     {
       value: 'NEGOTIATION',
-      label: 'Negotiation',
+      label: 'Negociação',
       color:
         'bg-[var(--stage-negotiation-bg)] text-[var(--stage-negotiation)] dark:bg-[var(--stage-negotiation)]/15'
     },
     {
       value: 'CLOSED_WON',
-      label: 'Won',
+      label: 'Ganho',
       color: 'bg-[var(--stage-won-bg)] text-[var(--stage-won)] dark:bg-[var(--stage-won)]/15'
     },
     {
       value: 'CLOSED_LOST',
-      label: 'Lost',
+      label: 'Perdido',
       color: 'bg-[var(--stage-lost-bg)] text-[var(--stage-lost)] dark:bg-[var(--stage-lost)]/15'
     }
   ];
@@ -131,7 +131,7 @@
   const columns = [
     {
       key: 'name',
-      label: 'Opportunity',
+      label: 'Oportunidade',
       type: 'text',
       width: 'w-48',
       canHide: false,
@@ -140,7 +140,7 @@
     },
     {
       key: 'account',
-      label: 'Account',
+      label: 'Conta',
       type: 'relation',
       width: 'w-40',
       relationIcon: 'building',
@@ -150,17 +150,17 @@
     },
     {
       key: 'amount',
-      label: 'Amount',
+      label: 'Valor',
       type: 'number',
       width: 'w-32',
       editable: false,
       format: (value, row) => formatAmount(value, row?.currency)
     },
-    { key: 'stage', label: 'Stage', type: 'select', options: stageOptions, width: 'w-32' },
-    { key: 'closedOn', label: 'Close Date', type: 'date', width: 'w-36', editable: false },
+    { key: 'stage', label: 'Etapa', type: 'select', options: stageOptions, width: 'w-32' },
+    { key: 'closedOn', label: 'Data de fechamento', type: 'date', width: 'w-36', editable: false },
     {
       key: 'assignedTo',
-      label: 'Assigned To',
+      label: 'Atribuído a',
       type: 'relation',
       width: 'w-40',
       relationIcon: 'user',
@@ -176,7 +176,7 @@
     // Hidden by default
     {
       key: 'probability',
-      label: 'Probability',
+      label: 'Probabilidade',
       type: 'number',
       width: 'w-28',
       canHide: true,
@@ -185,7 +185,7 @@
     },
     {
       key: 'opportunityType',
-      label: 'Type',
+      label: 'Tipo',
       type: 'select',
       options: typeOptions,
       width: 'w-32',
@@ -193,7 +193,7 @@
     },
     {
       key: 'daysInStage',
-      label: 'Age',
+      label: 'Idade',
       type: 'text',
       width: 'w-20',
       canHide: true,
@@ -306,98 +306,98 @@
 
   // Drawer column definitions for CrmDrawer (derived since some options come from data)
   const drawerColumns = $derived([
-    { key: 'name', label: 'Name', type: 'text' },
+    { key: 'name', label: 'Nome', type: 'text' },
     // Account field: readonly when pre-filled from URL, select otherwise
     accountFromUrl
       ? {
           key: 'account',
-          label: 'Account',
+          label: 'Conta',
           type: 'readonly',
           icon: Building2,
-          getValue: () => accountName || 'Loading...'
+          getValue: () => accountName || 'Carregando...'
         }
       : {
           key: 'account',
-          label: 'Account',
+          label: 'Conta',
           type: 'select',
           icon: Building2,
           options: accountOptions,
-          placeholder: 'Select account'
+          placeholder: 'Selecionar conta'
         },
     {
       key: 'stage',
-      label: 'Stage',
+      label: 'Etapa',
       type: 'select',
       icon: Target,
       options: stageOptions
     },
     {
       key: 'opportunityType',
-      label: 'Type',
+      label: 'Tipo',
       type: 'select',
       icon: Briefcase,
       options: typeOptions,
-      placeholder: 'Select type'
+      placeholder: 'Selecionar tipo'
     },
     {
       key: 'amount',
-      label: 'Amount',
+      label: 'Valor',
       type: 'number',
       icon: DollarSign,
       placeholder: '0'
     },
     {
       key: 'currency',
-      label: 'Currency',
+      label: 'Moeda',
       type: 'select',
       icon: Banknote,
       options: currencyOptions,
-      placeholder: 'Select currency'
+      placeholder: 'Selecionar moeda'
     },
     {
       key: 'probability',
-      label: 'Probability',
+      label: 'Probabilidade',
       type: 'number',
       icon: Percent,
       placeholder: '0'
     },
     {
       key: 'closedOn',
-      label: 'Close Date',
+      label: 'Data de fechamento',
       type: 'date',
       icon: Calendar
     },
     {
       key: 'leadSource',
-      label: 'Lead Source',
+      label: 'Origem do lead',
       type: 'select',
       icon: Globe,
       options: sourceOptions,
-      placeholder: 'Select source'
+      placeholder: 'Selecionar origem'
     },
     {
       key: 'contacts',
-      label: 'Contacts',
+      label: 'Contatos',
       type: 'multiselect',
       icon: Contact,
       options: contactOptions,
-      placeholder: 'Select contacts'
+      placeholder: 'Selecionar contatos'
     },
     {
       key: 'assignedTo',
-      label: 'Assigned To',
+      label: 'Atribuído a',
       type: 'multiselect',
       icon: Users,
       options: userOptions,
-      placeholder: 'Select users'
+      placeholder: 'Selecionar usuários'
     },
     {
       key: 'teams',
-      label: 'Teams',
+      label: 'Equipes',
       type: 'multiselect',
       icon: Users,
       options: teamOptions,
-      placeholder: 'Select teams'
+      placeholder: 'Selecionar equipes'
     },
     {
       key: 'tags',
@@ -405,14 +405,14 @@
       type: 'multiselect',
       icon: Tags,
       options: tagOptions,
-      placeholder: 'Select tags'
+      placeholder: 'Selecionar tags'
     },
     {
       key: 'description',
-      label: 'Notes',
+      label: 'Notas',
       type: 'textarea',
       icon: FileText,
-      placeholder: 'Add notes...'
+      placeholder: 'Adicionar notas...'
     }
   ]);
 
@@ -420,7 +420,7 @@
   const filters = $derived(data.filters || {});
 
   // Stage options for filter dropdown (includes ALL option)
-  const stageFilterOptions = $derived([{ value: '', label: 'All Stages' }, ...stageOptions]);
+  const stageFilterOptions = $derived([{ value: '', label: 'Todas as etapas' }, ...stageOptions]);
 
   // Count active filters (excluding stage since it's handled via chips in header)
   const activeFiltersCount = $derived.by(() => {
@@ -728,14 +728,14 @@
       const result = await response.json();
 
       if (result.type === 'success' || result.data?.success) {
-        toast.success('Changes saved');
+        toast.success('Alterações salvas');
         await invalidateAll();
       } else {
-        toast.error(result.data?.message || 'Failed to save changes');
+        toast.error(result.data?.message || 'Falha ao salvar alterações');
       }
     } catch (err) {
       console.error('Error saving field:', err);
-      toast.error('Failed to save changes');
+      toast.error('Falha ao salvar alterações');
     }
   }
 
@@ -754,7 +754,7 @@
   function formatDate(dateStr) {
     if (!dateStr) return '-';
     const date = new Date(dateStr);
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    return date.toLocaleDateString('pt-BR', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
   /**
@@ -852,15 +852,15 @@
       const result = await response.json();
 
       if (result.type === 'success' || result.data?.success) {
-        toast.success('Opportunity updated');
+        toast.success('Oportunidade atualizada');
         closeDrawer();
         await invalidateAll();
       } else {
-        toast.error(result.data?.message || 'Failed to update opportunity');
+        toast.error(result.data?.message || 'Falha ao atualizar oportunidade');
       }
     } catch (err) {
       console.error('Update error:', err);
-      toast.error('An error occurred');
+      toast.error('Ocorreu um erro');
     } finally {
       isLoading = false;
     }
@@ -875,7 +875,7 @@
     isLoading = true;
     try {
       const form = new FormData();
-      form.append('name', drawerFormData.name || 'New Opportunity');
+      form.append('name', drawerFormData.name || 'Nova oportunidade');
       form.append('stage', drawerFormData.stage || 'PROSPECTING');
       form.append('amount', drawerFormData.amount?.toString() || '0');
       form.append('probability', drawerFormData.probability?.toString() || '50');
@@ -917,15 +917,15 @@
       const result = await response.json();
 
       if (result.type === 'success' || result.data?.success) {
-        toast.success('Opportunity created');
+        toast.success('Oportunidade criada');
         closeDrawer();
         await invalidateAll();
       } else {
-        toast.error(result.data?.message || 'Failed to create opportunity');
+        toast.error(result.data?.message || 'Falha ao criar oportunidade');
       }
     } catch (err) {
       console.error('Create error:', err);
-      toast.error('An error occurred');
+      toast.error('Ocorreu um erro');
     } finally {
       isLoading = false;
     }
@@ -937,7 +937,7 @@
   async function handleMarkWon() {
     if (!selectedRowId) return;
     await saveFieldValue(selectedRowId, 'stage', 'CLOSED_WON');
-    toast.success('Opportunity marked as won!');
+    toast.success('Oportunidade marcada como ganha!');
   }
 
   /**
@@ -946,7 +946,7 @@
   async function handleMarkLost() {
     if (!selectedRowId) return;
     await saveFieldValue(selectedRowId, 'stage', 'CLOSED_LOST');
-    toast.success('Opportunity marked as lost');
+    toast.success('Oportunidade marcada como perdida');
   }
 
   async function deleteSelectedRow() {
@@ -960,15 +960,15 @@
       const result = await response.json();
 
       if (result.type === 'success' || result.data?.success) {
-        toast.success('Opportunity deleted');
+        toast.success('Oportunidade excluída');
         closeDrawer();
         await invalidateAll();
       } else {
-        toast.error(result.data?.message || 'Failed to delete opportunity');
+        toast.error(result.data?.message || 'Falha ao excluir oportunidade');
       }
     } catch (err) {
       console.error('Delete error:', err);
-      toast.error('An error occurred while deleting');
+      toast.error('Ocorreu um erro ao excluir');
     } finally {
       isLoading = false;
     }
@@ -1018,7 +1018,7 @@
 
     if (result.type === 'failure' || result.data?.error) {
       // Throw so KanbanBoard can roll back its optimistic move.
-      throw new Error(result.data?.message || 'Failed to move opportunity');
+      throw new Error(result.data?.message || 'Falha ao mover oportunidade');
     }
     await invalidateAll();
   }
@@ -1103,18 +1103,18 @@
       const result = await response.json();
 
       if (result.type === 'success' || result.data?.success) {
-        toast.success('Product added');
+        toast.success('Produto adicionado');
         // Reset form
         newLineItemProductId = '';
         newLineItemQty = 1;
         newLineItemPrice = 0;
         await invalidateAll();
       } else {
-        toast.error(result.data?.message || 'Failed to add product');
+        toast.error(result.data?.message || 'Falha ao adicionar produto');
       }
     } catch (err) {
       console.error('Add line item error:', err);
-      toast.error('An error occurred');
+      toast.error('Ocorreu um erro');
     } finally {
       isAddingLineItem = false;
     }
@@ -1137,14 +1137,14 @@
       const result = await response.json();
 
       if (result.type === 'success' || result.data?.success) {
-        toast.success('Product removed');
+        toast.success('Produto removido');
         await invalidateAll();
       } else {
-        toast.error(result.data?.message || 'Failed to remove product');
+        toast.error(result.data?.message || 'Falha ao remover produto');
       }
     } catch (err) {
       console.error('Delete line item error:', err);
-      toast.error('An error occurred');
+      toast.error('Ocorreu um erro');
     } finally {
       isDeletingLineItem = '';
     }
@@ -1166,7 +1166,7 @@
       const result = await response.json();
 
       if (result.type === 'success' || result.data?.success) {
-        toast.success('Invoice created');
+        toast.success('Fatura criada');
         // Navigate to the new invoice
         if (result.data?.invoiceId) {
           goto(`/invoices/${result.data.invoiceId}`);
@@ -1174,11 +1174,11 @@
           goto('/invoices');
         }
       } else {
-        toast.error(result.data?.message || 'Failed to create invoice');
+        toast.error(result.data?.message || 'Falha ao criar fatura');
       }
     } catch (err) {
       console.error('Create invoice error:', err);
-      toast.error('An error occurred');
+      toast.error('Ocorreu um erro');
     } finally {
       isLoading = false;
     }
@@ -1186,11 +1186,11 @@
 </script>
 
 <svelte:head>
-  <title>Opportunities - BottleCRM</title>
+  <title>Oportunidades - BottleCRM</title>
 </svelte:head>
 
 <div class="flex flex-col">
-<PageHeader title="Opportunities" subtitle="Pipeline: {formatCurrency(stats.pipeline)}">
+<PageHeader title="Oportunidades" subtitle="Pipeline: {formatCurrency(stats.pipeline)}">
   {#snippet actions()}
     <div class="flex items-center gap-2">
       <!-- Status Filter Chips -->
@@ -1203,7 +1203,7 @@
             ? 'bg-[var(--color-primary-default)] text-white'
             : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
         >
-          All
+          Todos
           <span
             class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'ALL'
               ? 'bg-[var(--color-primary-dark)] text-white/90'
@@ -1220,7 +1220,7 @@
             ? 'bg-[var(--stage-qualified)] text-white'
             : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
         >
-          Open
+          Aberto
           <span
             class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'open'
               ? 'bg-black/20 text-white/90'
@@ -1237,7 +1237,7 @@
             ? 'bg-[var(--stage-won)] text-white'
             : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
         >
-          Won
+          Ganho
           <span
             class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'won'
               ? 'bg-black/20 text-white/90'
@@ -1254,7 +1254,7 @@
             ? 'bg-[var(--stage-lost)] text-white'
             : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
         >
-          Lost
+          Perdido
           <span
             class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'lost'
               ? 'bg-black/20 text-white/90'
@@ -1296,7 +1296,7 @@
           'list'
             ? 'bg-[var(--color-primary-default)] text-white'
             : 'text-[var(--text-secondary)] hover:bg-[var(--surface-sunken)]'}"
-          title="List view"
+          title="Visualização em lista"
         >
           <ListIcon class="h-4 w-4" />
           List
@@ -1308,7 +1308,7 @@
           'kanban'
             ? 'bg-[var(--color-primary-default)] text-white'
             : 'text-[var(--text-secondary)] hover:bg-[var(--surface-sunken)]'}"
-          title="Kanban view"
+          title="Visualização Kanban"
         >
           <LayoutGrid class="h-4 w-4" />
           Kanban
@@ -1334,7 +1334,7 @@
             {/snippet}
           </DropdownMenu.Trigger>
           <DropdownMenu.Content align="end" class="w-48">
-            <DropdownMenu.Label>Toggle columns</DropdownMenu.Label>
+            <DropdownMenu.Label>Alternar colunas</DropdownMenu.Label>
             <DropdownMenu.Separator />
             {#each columns as column (column.key)}
               <DropdownMenu.CheckboxItem
@@ -1352,12 +1352,12 @@
 
       <Button onclick={addNewRow} disabled={isLoading}>
         <Plus class="mr-2 h-4 w-4" />
-        New
+        Novo
       </Button>
     </div>
   {/snippet}
   {#snippet tabs()}
-    <ViewTabs views={[{ id: 'all', label: 'All', count: pagination.total }]} active="all" />
+    <ViewTabs views={[{ id: 'all', label: 'Todos', count: pagination.total }]} active="all" />
   {/snippet}
 </PageHeader>
 
@@ -1367,17 +1367,17 @@
     <SearchInput
       value={filters.search}
       onchange={(value) => updateFilters({ ...filters, search: value })}
-      placeholder="Search opportunities..."
+      placeholder="Buscar oportunidades..."
     />
     <DateRangeFilter
-      label="Close Date"
+      label="Data de fechamento"
       startDate={filters.closed_on_gte}
       endDate={filters.closed_on_lte}
       onchange={(start, end) =>
         updateFilters({ ...filters, closed_on_gte: start, closed_on_lte: end })}
     />
     <DateRangeFilter
-      label="Created"
+      label="Criado"
       startDate={filters.created_at_gte}
       endDate={filters.created_at_lte}
       onchange={(start, end) =>
@@ -1389,7 +1389,7 @@
       onchange={(ids) => updateFilters({ ...filters, tags: ids })}
     />
     {#if activeFiltersCount > 0}
-      <FilterPill label="Clear all" dashed onclick={clearFilters} />
+      <FilterPill label="Limpar tudo" dashed onclick={clearFilters} />
     {/if}
     {#snippet meta()}
       <span>{filteredOpportunities.length} of {pagination.total} opportunities</span>
@@ -1413,9 +1413,9 @@
       >
         <Target class="size-8 text-[var(--text-tertiary)]" />
       </div>
-      <h3 class="text-lg font-medium text-[var(--text-primary)]">No opportunities found</h3>
+      <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhuma oportunidade encontrada</h3>
       <p class="mt-1 text-sm text-[var(--text-secondary)]">
-        Try adjusting your filters or create a new opportunity
+        Tente ajustar os filtros ou crie uma nova oportunidade
       </p>
     </div>
   {:else}
@@ -1434,7 +1434,7 @@
           >
             <Target class="size-8 text-[var(--text-tertiary)]" />
           </div>
-          <h3 class="text-lg font-medium text-[var(--text-primary)]">No opportunities found</h3>
+          <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhuma oportunidade encontrada</h3>
         </div>
       {/snippet}
     </CrmTable>
@@ -1476,23 +1476,23 @@
         href={`/opportunities/${selectedRow.id}`}
         class="mb-4 inline-flex items-center gap-1.5 rounded-[var(--r-sm)] border border-[color:var(--border-faint)] bg-[color:var(--bg-elevated)] px-2.5 py-1 text-[11px] font-medium text-[color:var(--text-muted)] transition-colors hover:bg-[color:var(--bg-hover)] hover:text-[color:var(--text)]"
       >
-        Open full detail
+        Abrir detalhe completo
         <ArrowUpRight class="size-3.5" />
       </a>
       <div class="mb-4">
         <p class="mb-2 text-xs font-medium tracking-wider text-[var(--text-tertiary)] uppercase">
-          Details
+          Detalhes
         </p>
         <div class="grid grid-cols-2 gap-3 text-sm">
           <div>
-            <p class="text-xs text-[var(--text-tertiary)]">Account</p>
+            <p class="text-xs text-[var(--text-tertiary)]">Conta</p>
             <p class="font-medium text-[var(--text-primary)]">
               {selectedRow.account?.name || '-'}
             </p>
           </div>
           {#if selectedRow.createdAt}
             <div>
-              <p class="text-xs text-[var(--text-tertiary)]">Created</p>
+              <p class="text-xs text-[var(--text-tertiary)]">Criado</p>
               <p class="font-medium text-[var(--text-primary)]">
                 {formatRelativeDate(selectedRow.createdAt)}
               </p>
@@ -1500,7 +1500,7 @@
           {/if}
           {#if !isClosed && selectedRow.daysInStage != null}
             <div>
-              <p class="text-xs text-[var(--text-tertiary)]">Days in Stage</p>
+              <p class="text-xs text-[var(--text-tertiary)]">Dias na etapa</p>
               <p class="font-medium {selectedRow.agingStatus === 'red' ? 'text-red-600' : selectedRow.agingStatus === 'yellow' ? 'text-amber-500' : 'text-green-600'}">
                 {selectedRow.daysInStage}d
               </p>
@@ -1508,7 +1508,7 @@
           {/if}
           {#if isClosed && selectedRow.closedBy}
             <div>
-              <p class="text-xs text-[var(--text-tertiary)]">Closed By</p>
+              <p class="text-xs text-[var(--text-tertiary)]">Fechado por</p>
               <p class="font-medium text-[var(--text-primary)]">
                 {selectedRow.closedBy.name || '-'}
               </p>
@@ -1516,7 +1516,7 @@
           {/if}
           {#if isClosed && selectedRow.closedOn}
             <div>
-              <p class="text-xs text-[var(--text-tertiary)]">Closed On</p>
+              <p class="text-xs text-[var(--text-tertiary)]">Fechado em</p>
               <p class="font-medium text-[var(--text-primary)]">
                 {formatDate(selectedRow.closedOn)}
               </p>
@@ -1532,7 +1532,7 @@
             class="flex items-center gap-2 text-xs font-medium tracking-wider text-[var(--text-tertiary)] uppercase"
           >
             <Package class="size-4" />
-            Products
+            Produtos
           </p>
           {#if hasLineItems}
             <span class="text-sm font-medium text-[var(--text-primary)]">
@@ -1553,7 +1553,7 @@
               >
                 <div class="min-w-0 flex-1">
                   <p class="truncate text-sm font-medium text-[var(--text-primary)]">
-                    {item.productName || item.name || 'Custom Item'}
+                    {item.productName || item.name || 'Item personalizado'}
                   </p>
                   <p class="text-xs text-[var(--text-secondary)]">
                     {item.quantity} x {formatCurrency(
@@ -1596,7 +1596,7 @@
             {/each}
           </div>
         {:else}
-          <p class="mb-4 text-sm text-[var(--text-secondary)]">No products added yet.</p>
+          <p class="mb-4 text-sm text-[var(--text-secondary)]">Nenhum produto adicionado ainda.</p>
         {/if}
 
         <!-- Add product form (only if not closed) -->
@@ -1604,7 +1604,7 @@
           <div
             class="space-y-3 rounded-[var(--radius-lg)] border border-[var(--border-default)] bg-[var(--surface-sunken)] p-3"
           >
-            <p class="text-xs font-medium text-[var(--text-secondary)]">Add Product</p>
+            <p class="text-xs font-medium text-[var(--text-secondary)]">Adicionar produto</p>
             <div class="grid grid-cols-1 gap-2">
               <Select.Root
                 type="single"
@@ -1619,13 +1619,13 @@
               >
                 <Select.Trigger class="w-full">
                   {productOptions.find((p) => p.value === newLineItemProductId)?.label ||
-                    'Select product...'}
+                    'Selecionar produto...'}
                 </Select.Trigger>
                 <Select.Content class="max-h-60">
                   <div class="sticky top-0 bg-[var(--surface-raised)] p-2">
                     <Input
                       type="text"
-                      placeholder="Search products..."
+                      placeholder="Buscar produtos..."
                       bind:value={productSearchQuery}
                       class="h-8 text-sm"
                       onclick={(e) => e.stopPropagation()}
@@ -1633,7 +1633,7 @@
                     />
                   </div>
                   {#if filteredProductOptions.length === 0}
-                    <div class="px-3 py-2 text-sm text-gray-500">No products found</div>
+                    <div class="px-3 py-2 text-sm text-gray-500">Nenhum produto encontrado</div>
                   {:else}
                     {#each filteredProductOptions as product (product.value)}
                       <Select.Item value={product.value}>
@@ -1649,14 +1649,14 @@
               <div class="flex gap-2">
                 <Input
                   type="number"
-                  placeholder="Qty"
+                  placeholder="Qtd."
                   bind:value={newLineItemQty}
                   min="1"
                   class="w-20"
                 />
                 <Input
                   type="number"
-                  placeholder="Price"
+                  placeholder="Preço"
                   bind:value={newLineItemPrice}
                   min="0"
                   step="0.01"
@@ -1691,7 +1691,7 @@
   {#snippet footerActions()}
     {#if drawerMode === 'create'}
       <Button onclick={handleDrawerSave} disabled={isLoading || !drawerFormData.name?.trim()}>
-        {isLoading ? 'Creating...' : 'Create Opportunity'}
+        {isLoading ? 'Criando...' : 'Criar oportunidade'}
       </Button>
     {:else}
       {#if !isClosed}
@@ -1725,32 +1725,32 @@
                 disabled={isLoading}
               >
                 <Receipt class="mr-1.5 size-4" />
-                Create Invoice
+                Criar fatura
               </Button>
             {/snippet}
           </AlertDialog.Trigger>
           <AlertDialog.Content>
             <AlertDialog.Header>
-              <AlertDialog.Title>Create Invoice</AlertDialog.Title>
+              <AlertDialog.Title>Criar fatura</AlertDialog.Title>
               <AlertDialog.Description>
-                This will create a new invoice from this opportunity with {lineItems.length} product{lineItems.length ===
+                Isto criará uma nova fatura a partir desta oportunidade com {lineItems.length} produto{lineItems.length ===
                 1
                   ? ''
-                  : 's'} totaling {formatCurrency(
+                  : 's'} totalizando {formatCurrency(
                   selectedRow?.lineItemsTotal || 0,
                   selectedRow?.currency || 'USD'
                 )}.
               </AlertDialog.Description>
             </AlertDialog.Header>
             <AlertDialog.Footer>
-              <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-              <AlertDialog.Action onclick={confirmCreateInvoice}>Create Invoice</AlertDialog.Action>
+              <AlertDialog.Cancel>Cancelar</AlertDialog.Cancel>
+              <AlertDialog.Action onclick={confirmCreateInvoice}>Criar fatura</AlertDialog.Action>
             </AlertDialog.Footer>
           </AlertDialog.Content>
         </AlertDialog.Root>
       {/if}
       <Button onclick={handleDrawerUpdate} disabled={isLoading || !drawerFormData.name?.trim()}>
-        {isLoading ? 'Saving...' : 'Save'}
+        {isLoading ? 'Salvando...' : 'Salvar'}
       </Button>
     {/if}
   {/snippet}

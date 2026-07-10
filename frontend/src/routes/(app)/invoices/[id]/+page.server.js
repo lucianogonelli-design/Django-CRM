@@ -11,7 +11,7 @@ export async function load({ params, locals, cookies }) {
   const org = locals.org;
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   try {
@@ -281,7 +281,7 @@ export const actions = {
         { method: 'POST' },
         { cookies, org: locals.org }
       );
-      return { success: true, message: 'Invoice sent successfully' };
+      return { success: true, message: 'Fatura enviada com sucesso' };
     } catch (err) {
       console.error('Error sending invoice:', err);
       return fail(400, { error: err.message || 'Failed to send invoice' });
@@ -309,7 +309,7 @@ export const actions = {
         { cookies, org: locals.org }
       );
 
-      return { success: true, message: 'Payment recorded' };
+      return { success: true, message: 'Pagamento registrado' };
     } catch (err) {
       console.error('Error marking paid:', err);
       return fail(400, { error: err.message || 'Failed to record payment' });
@@ -328,7 +328,7 @@ export const actions = {
           parsed = /** @type {Record<string, unknown>} */ (candidate);
         }
       } catch {
-        return fail(400, { error: 'Invalid custom fields payload' });
+        return fail(400, { error: 'Payload de campos personalizados inválido' });
       }
 
       await apiRequest(
@@ -350,13 +350,13 @@ export const actions = {
     try {
       const org = locals.org;
       if (!org) {
-        return fail(401, { error: 'Organization context required' });
+        return fail(401, { error: 'Contexto da organização é obrigatório' });
       }
 
       // Get the JWT token from cookies
       const accessToken = cookies.get('jwt_access');
       if (!accessToken) {
-        return fail(401, { error: 'Authentication required' });
+        return fail(401, { error: 'Autenticação necessária' });
       }
 
       // Make request to Django backend for PDF

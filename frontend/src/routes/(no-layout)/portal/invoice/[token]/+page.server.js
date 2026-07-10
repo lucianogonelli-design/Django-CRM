@@ -12,7 +12,7 @@ export async function load({ params, fetch }) {
   const { token } = params;
 
   if (!token) {
-    throw error(400, 'Invoice token is required');
+    throw error(400, 'O token da fatura é obrigatório');
   }
 
   try {
@@ -21,7 +21,7 @@ export async function load({ params, fetch }) {
 
     if (!response.ok) {
       if (response.status === 404) {
-        throw error(404, 'Invoice not found or link has expired');
+        throw error(404, 'Fatura não encontrada ou link expirado');
       }
       throw error(response.status, 'Failed to load invoice');
     }
@@ -68,6 +68,6 @@ export async function load({ params, fetch }) {
   } catch (err) {
     if (err.status) throw err;
     console.error('Error loading public invoice:', err);
-    throw error(500, 'Failed to load invoice');
+    throw error(500, 'Falha ao carregar fatura');
   }
 }

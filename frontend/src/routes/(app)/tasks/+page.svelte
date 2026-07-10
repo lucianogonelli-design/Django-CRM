@@ -54,19 +54,19 @@
   const statusOptions = [
     {
       value: 'New',
-      label: 'New',
+      label: 'Novo',
       color:
         'bg-[var(--task-upcoming-bg)] text-[var(--task-upcoming)] dark:bg-[var(--task-upcoming)]/15'
     },
     {
       value: 'In Progress',
-      label: 'In Progress',
+      label: 'Em andamento',
       color:
         'bg-[var(--task-due-today-bg)] text-[var(--task-due-today)] dark:bg-[var(--task-due-today)]/15'
     },
     {
       value: 'Completed',
-      label: 'Completed',
+      label: 'Concluído',
       color:
         'bg-[var(--task-completed-bg)] text-[var(--task-completed)] dark:bg-[var(--task-completed)]/15'
     }
@@ -75,19 +75,19 @@
   const priorityOptions = [
     {
       value: 'High',
-      label: 'High',
+      label: 'Alta',
       color:
         'bg-[var(--priority-high-bg)] text-[var(--priority-high)] dark:bg-[var(--priority-high)]/15'
     },
     {
       value: 'Medium',
-      label: 'Medium',
+      label: 'Média',
       color:
         'bg-[var(--priority-medium-bg)] text-[var(--priority-medium)] dark:bg-[var(--priority-medium)]/15'
     },
     {
       value: 'Low',
-      label: 'Low',
+      label: 'Baixa',
       color:
         'bg-[var(--priority-low-bg)] text-[var(--priority-low)] dark:bg-[var(--priority-low)]/15'
     }
@@ -142,7 +142,7 @@
   const taskColumns = [
     {
       key: 'subject',
-      label: 'Task',
+      label: 'Tarefa',
       type: 'text',
       width: 'w-64',
       canHide: false,
@@ -150,19 +150,19 @@
     },
     {
       key: 'relatedTo',
-      label: 'Related To',
+      label: 'Relacionado a',
       type: 'relation',
       width: 'w-48',
       relationIcon: 'link',
       editable: false,
       getValue: getRelatedEntity
     },
-    { key: 'dueDate', label: 'Due Date', type: 'date', width: 'w-36', editable: false },
-    { key: 'priority', label: 'Priority', type: 'select', options: priorityOptions, width: 'w-28' },
+    { key: 'dueDate', label: 'Data de vencimento', type: 'date', width: 'w-36', editable: false },
+    { key: 'priority', label: 'Prioridade', type: 'select', options: priorityOptions, width: 'w-28' },
     { key: 'status', label: 'Status', type: 'select', options: statusOptions, width: 'w-36' },
     {
       key: 'assignedTo',
-      label: 'Assigned To',
+      label: 'Atribuído a',
       type: 'relation',
       width: 'w-36',
       relationIcon: 'user',
@@ -177,7 +177,7 @@
     // Hidden by default
     {
       key: 'account',
-      label: 'Account',
+      label: 'Conta',
       type: 'relation',
       width: 'w-40',
       relationIcon: 'building',
@@ -187,7 +187,7 @@
     },
     {
       key: 'contacts',
-      label: 'Contacts',
+      label: 'Contatos',
       type: 'relation',
       width: 'w-36',
       relationIcon: 'contact',
@@ -202,7 +202,7 @@
     },
     {
       key: 'teams',
-      label: 'Teams',
+      label: 'Equipes',
       type: 'relation',
       width: 'w-36',
       relationIcon: 'users',
@@ -345,11 +345,11 @@
   const filters = $derived(data.filters || {});
 
   // Status options for filter dropdown
-  const statusFilterOptions = $derived([{ value: '', label: 'All Statuses' }, ...statusOptions]);
+  const statusFilterOptions = $derived([{ value: '', label: 'Todos os status' }, ...statusOptions]);
 
   // Priority options for filter dropdown
   const priorityFilterOptions = $derived([
-    { value: '', label: 'All Priorities' },
+    { value: '', label: 'Todas as prioridades' },
     ...priorityOptions
   ]);
 
@@ -558,7 +558,7 @@
   function formatDate(dateStr) {
     if (!dateStr) return '';
     const date = new Date(dateStr);
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    return date.toLocaleDateString('pt-BR', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
   /**
@@ -677,7 +677,7 @@
 
   async function deleteSelectedTask() {
     if (!selectedTaskId) return;
-    if (!confirm('Are you sure you want to delete this task?')) return;
+    if (!confirm('Tem certeza de que deseja excluir esta tarefa?')) return;
     formState.taskId = selectedTaskId;
     await tick();
     deleteForm.requestSubmit();
@@ -717,9 +717,9 @@
           }
           await invalidateAll();
         } else if (result.type === 'failure') {
-          toast.error(result.data?.error || 'Operation failed');
+          toast.error(result.data?.error || 'A operação falhou');
         } else if (result.type === 'error') {
-          toast.error('An unexpected error occurred');
+          toast.error('Ocorreu um erro inesperado');
         }
       };
     };
@@ -843,7 +843,7 @@
 
   // Account options for sheet
   const accountOptions = $derived([
-    { value: '', label: 'None' },
+    { value: '', label: 'Nenhum' },
     ...accounts.map((/** @type {any} */ a) => ({ value: a.id, label: a.name }))
   ]);
 
@@ -864,19 +864,19 @@
 
   // Opportunity options for drawer
   const opportunityOptions = $derived([
-    { value: '', label: 'None' },
+    { value: '', label: 'Nenhum' },
     ...opportunities.map((/** @type {any} */ o) => ({ value: o.id, label: o.name }))
   ]);
 
   // Ticket options for drawer
   const caseOptions = $derived([
-    { value: '', label: 'None' },
+    { value: '', label: 'Nenhum' },
     ...cases.map((/** @type {any} */ c) => ({ value: c.id, label: c.name }))
   ]);
 
   // Lead options for drawer
   const leadOptions = $derived([
-    { value: '', label: 'None' },
+    { value: '', label: 'Nenhum' },
     ...leads.map((/** @type {any} */ l) => ({ value: l.id, label: l.name }))
   ]);
 
@@ -889,10 +889,10 @@
   // Parent entity fields (account, opportunity, case, lead) are only shown in edit mode
   // Exception: when creating from account quick action, show account as readonly and hide other parent fields
   const drawerColumns = $derived([
-    { key: 'subject', label: 'Subject', type: 'text', icon: FileText },
+    { key: 'subject', label: 'Assunto', type: 'text', icon: FileText },
     { key: 'status', label: 'Status', type: 'select', icon: Circle, options: statusOptions },
-    { key: 'priority', label: 'Priority', type: 'select', icon: Flag, options: priorityOptions },
-    { key: 'dueDate', label: 'Due Date', type: 'date', icon: Calendar },
+    { key: 'priority', label: 'Prioridade', type: 'select', icon: Flag, options: priorityOptions },
+    { key: 'dueDate', label: 'Data de vencimento', type: 'date', icon: Calendar },
     // Parent entity field handling:
     // - In edit mode: show readonly for the existing parent entity
     // - In create mode with accountFromUrl: show account as readonly only
@@ -902,12 +902,12 @@
           const task = localTasks.find((t) => t.id === selectedTaskId);
           if (!task) return [];
           if (task.account)
-            return [{ key: 'accountName', label: 'Account', type: 'readonly', icon: Building2 }];
+            return [{ key: 'accountName', label: 'Conta', type: 'readonly', icon: Building2 }];
           if (task.lead)
             return [{ key: 'leadName', label: 'Lead', type: 'readonly', icon: UserPlus }];
           if (task.opportunity)
             return [
-              { key: 'opportunityName', label: 'Opportunity', type: 'readonly', icon: Target }
+              { key: 'opportunityName', label: 'Oportunidade', type: 'readonly', icon: Target }
             ];
           if (task.case_)
             return [{ key: 'caseName', label: 'Ticket', type: 'readonly', icon: Briefcase }];
@@ -917,30 +917,30 @@
         ? [
             {
               key: 'accountDisplay',
-              label: 'Account',
+              label: 'Conta',
               type: 'readonly',
               icon: Building2,
-              getValue: () => accountNameFromUrl || 'Loading...'
+              getValue: () => accountNameFromUrl || 'Carregando...'
             }
           ]
         : []),
     {
       key: 'assignedTo',
-      label: 'Assigned To',
+      label: 'Atribuído a',
       type: 'multiselect',
       icon: User,
       options: userOptions
     },
     {
       key: 'contacts',
-      label: 'Contacts',
+      label: 'Contatos',
       type: 'multiselect',
       icon: Contact,
       options: contactOptions
     },
-    { key: 'teams', label: 'Teams', type: 'multiselect', icon: Users, options: teamOptions },
+    { key: 'teams', label: 'Equipes', type: 'multiselect', icon: Users, options: teamOptions },
     { key: 'tags', label: 'Tags', type: 'multiselect', icon: Tag, options: tagOptions },
-    { key: 'description', label: 'Description', type: 'textarea' }
+    { key: 'description', label: 'Descrição', type: 'textarea' }
   ]);
 
   // Drawer form data state
@@ -1106,11 +1106,11 @@
 </script>
 
 <svelte:head>
-  <title>Tasks - BottleCRM</title>
+  <title>Tarefas - BottleCRM</title>
 </svelte:head>
 
 <div class="flex flex-col">
-  <PageHeader title="Tasks" subtitle="{filteredTasks.length} of {tasks.length} tasks">
+  <PageHeader title="Tarefas" subtitle="{filteredTasks.length} of {tasks.length} tasks">
     {#snippet actions()}
       <div class="flex items-center gap-2">
         <!-- Status Filter Chips -->
@@ -1123,7 +1123,7 @@
               ? 'bg-[var(--color-primary-default)] text-white'
               : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
           >
-            All
+            Todos
             <span
               class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'ALL'
                 ? 'bg-[var(--color-primary-dark)] text-white/90'
@@ -1140,7 +1140,7 @@
               ? 'bg-[var(--task-due-today)] text-white'
               : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
           >
-            Active
+            Ativo
             <span
               class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'active'
                 ? 'bg-black/20 text-white/90'
@@ -1157,7 +1157,7 @@
               ? 'bg-[var(--task-completed)] text-white'
               : 'bg-[var(--surface-sunken)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'}"
           >
-            Completed
+            Concluído
             <span
               class="rounded-full px-1.5 py-0.5 text-xs {statusChipFilter === 'completed'
                 ? 'bg-black/20 text-white/90'
@@ -1219,7 +1219,7 @@
               {/snippet}
             </DropdownMenu.Trigger>
             <DropdownMenu.Content align="end" class="w-48">
-              <DropdownMenu.Label>Toggle columns</DropdownMenu.Label>
+              <DropdownMenu.Label>Alternar colunas</DropdownMenu.Label>
               <DropdownMenu.Separator />
               {#each taskColumns as column (column.key)}
                 <DropdownMenu.CheckboxItem
@@ -1237,12 +1237,12 @@
 
         <Button onclick={() => addNewTask()}>
           <Plus class="mr-2 h-4 w-4" />
-          New Task
+          Nova tarefa
         </Button>
       </div>
     {/snippet}
     {#snippet tabs()}
-      <ViewTabs views={[{ id: 'all', label: 'All', count: pagination.total }]} active="all" />
+      <ViewTabs views={[{ id: 'all', label: 'Todos', count: pagination.total }]} active="all" />
     {/snippet}
   </PageHeader>
 
@@ -1251,16 +1251,16 @@
       <SearchInput
         value={filters.search}
         onchange={(value) => updateFilters({ ...filters, search: value })}
-        placeholder="Search tasks..."
+        placeholder="Buscar tarefas..."
       />
       <SelectFilter
-        label="Priority"
+        label="Prioridade"
         options={priorityFilterOptions}
         value={filters.priority}
         onchange={(value) => updateFilters({ ...filters, priority: value })}
       />
       <DateRangeFilter
-        label="Due Date"
+        label="Data de vencimento"
         startDate={filters.due_date_gte}
         endDate={filters.due_date_lte}
         onchange={(start, end) =>
@@ -1272,7 +1272,7 @@
         onchange={(ids) => updateFilters({ ...filters, tags: ids })}
       />
       {#if activeFiltersCount > 0}
-        <FilterPill label="Clear all" dashed onclick={clearFilters} />
+        <FilterPill label="Limpar tudo" dashed onclick={clearFilters} />
       {/if}
       {#snippet meta()}
         <span>{filteredTasks.length} of {pagination.total} tasks</span>
@@ -1294,9 +1294,9 @@
             >
               <CheckSquare class="size-8 text-[var(--text-tertiary)]" />
             </div>
-            <h3 class="text-lg font-medium text-[var(--text-primary)]">No tasks found</h3>
+            <h3 class="text-lg font-medium text-[var(--text-primary)]">Nenhuma tarefa encontrada</h3>
             <p class="mt-1 text-sm text-[var(--text-secondary)]">
-              Try adjusting your filters or create a new task
+              Tente ajustar os filtros ou crie uma nova tarefa
             </p>
           </div>
         {/snippet}
@@ -1345,7 +1345,7 @@
                 onclick={goToToday}
                 class="text-primary-foreground bg-primary-foreground/10 hover:bg-primary-foreground/20"
               >
-                Today
+                Hoje
               </Button>
             </div>
             <!-- Days of Week -->
@@ -1417,7 +1417,7 @@
                 <h3
                   class="truncate text-[16px] font-medium leading-[1.3] text-[color:var(--text-primary)]"
                 >
-                  Tasks for {new Date(selectedDate + 'T00:00:00').toLocaleDateString('en-US', {
+                  Tarefas de {new Date(selectedDate + 'T00:00:00').toLocaleDateString('pt-BR', {
                     weekday: 'long',
                     month: 'long',
                     day: 'numeric'
@@ -1480,24 +1480,24 @@
             {:else}
               <div class="py-12 text-center">
                 <Calendar class="text-muted-foreground/50 mx-auto mb-4 h-12 w-12" />
-                <p class="text-muted-foreground text-sm">No tasks scheduled for this date</p>
+                <p class="text-muted-foreground text-sm">Nenhuma tarefa agendada para esta data</p>
                 <Button onclick={() => addNewTask()} variant="outline" size="sm" class="mt-4">
                   <Plus class="mr-2 h-4 w-4" />
-                  Add Task
+                  Adicionar tarefa
                 </Button>
               </div>
             {/if}
           </SectionCard>
 
           <!-- Monthly Stats -->
-          <SectionCard title="This Month" class="mt-4">
+          <SectionCard title="Este mês" class="mt-4">
             <div class="space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-muted-foreground text-sm">Total Tasks</span>
+                <span class="text-muted-foreground text-sm">Total de tarefas</span>
                 <span class="text-foreground font-medium">{totalMonthlyTasks}</span>
               </div>
               <div class="flex items-center justify-between">
-                <span class="text-muted-foreground text-sm">Days with Tasks</span>
+                <span class="text-muted-foreground text-sm">Dias com tarefas</span>
                 <span class="text-foreground font-medium">{monthlyTaskDates.length}</span>
               </div>
             </div>
@@ -1525,7 +1525,7 @@
   columns={drawerColumns}
   titleKey="subject"
   titlePlaceholder="Task title"
-  headerLabel={isCreateMode ? 'New Task' : 'Task'}
+  headerLabel={isCreateMode ? 'Nova tarefa' : 'Tarefa'}
   mode={isCreateMode ? 'create' : 'view'}
   onFieldChange={handleDrawerFieldChange}
   onDelete={deleteSelectedTask}
@@ -1535,7 +1535,7 @@
     <!-- Task metadata (only for existing tasks) -->
     {#if selectedTask && !isCreateMode}
       <div class="space-y-2 text-sm">
-        <div class="mb-3 text-[13px] font-medium text-[var(--text-tertiary)]">Details</div>
+        <div class="mb-3 text-[13px] font-medium text-[var(--text-tertiary)]">Detalhes</div>
         {#if selectedTask.createdBy}
           <div class="flex items-center gap-2 text-[var(--text-secondary)]">
             <User class="size-3.5" />
@@ -1556,7 +1556,7 @@
             target="Task"
             definitions={data.customFieldDefinitions || []}
             values={selectedTask.customFields || {}}
-            title="Custom Fields"
+            title="Campos personalizados"
             formAction="?/updateTaskCustomFields"
             extraFields={{ taskId: String(selectedTask.id) }}
           />
@@ -1578,10 +1578,10 @@
 
   {#snippet footerActions()}
     {#if isCreateMode}
-      <Button variant="outline" size="sm" onclick={closeTaskSheet}>Cancel</Button>
-      <Button size="sm" onclick={handleDrawerSave}>Create Task</Button>
+      <Button variant="outline" size="sm" onclick={closeTaskSheet}>Cancelar</Button>
+      <Button size="sm" onclick={handleDrawerSave}>Criar tarefa</Button>
     {:else if selectedTask}
-      <Button variant="outline" size="sm" onclick={closeTaskSheet}>Cancel</Button>
+      <Button variant="outline" size="sm" onclick={closeTaskSheet}>Cancelar</Button>
       {#if isCompleted}
         <Button variant="outline" size="sm" onclick={reopenSelectedTask}>
           <RotateCcw class="mr-2 h-4 w-4" />
@@ -1593,7 +1593,7 @@
           Complete
         </Button>
       {/if}
-      <Button size="sm" onclick={handleDrawerUpdate}>Save</Button>
+      <Button size="sm" onclick={handleDrawerUpdate}>Salvar</Button>
     {/if}
   {/snippet}
 </CrmDrawer>

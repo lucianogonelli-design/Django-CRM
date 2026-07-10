@@ -41,15 +41,15 @@
   async function copyToClipboard(value) {
     try {
       await navigator.clipboard.writeText(value);
-      toast.success('Copied');
+      toast.success('Copiado');
     } catch {
-      toast.error('Copy failed');
+      toast.error('Falha ao copiar');
     }
   }
 
   $effect(() => {
     if (form?.success) {
-      toast.success('Mailbox saved');
+      toast.success('Caixa de e-mail salva');
       dialogOpen = false;
       invalidateAll();
     } else if (form?.error) {
@@ -60,17 +60,17 @@
 </script>
 
 <svelte:head>
-  <title>Inbound Email - Settings - BottleCRM</title>
+  <title>E-mail de entrada - Configurações - BottleCRM</title>
 </svelte:head>
 
 <PageHeader
-  title="Inbound Email"
-  subtitle="Customers email these addresses; replies thread back to the same ticket automatically"
+  title="E-mail de entrada"
+  subtitle="Os clientes escrevem para estes endereços; as respostas voltam automaticamente para o mesmo ticket"
 >
   {#snippet actions()}
     <Button onclick={openCreate} class="gap-2">
       <Plus class="h-4 w-4" />
-      New mailbox
+      Nova caixa de e-mail
     </Button>
   {/snippet}
 </PageHeader>
@@ -83,14 +83,9 @@
       <div class="flex gap-2">
         <AlertTriangle class="h-4 w-4 flex-shrink-0" />
         <div>
-          <p class="font-medium">AWS SES setup required.</p>
+          <p class="font-medium">Configuração do AWS SES necessária.</p>
           <p>
-            Create an SES Receipt Rule on a verified domain that publishes to an
-            SNS Topic with action <strong>"SNS Notification with full content"</strong>.
-            Subscribe the topic to the webhook URL shown below for each mailbox.
-            The first POST will be a <code>SubscriptionConfirmation</code> — we
-            confirm it automatically. Other providers (Mailgun, Postmark, IMAP)
-            will be enabled in a follow-up.
+            Crie uma SES Receipt Rule em um domínio verificado que publique em um tópico SNS com a ação <strong>"Notificação SNS com conteúdo completo"</strong>. Inscreva o tópico na URL de webhook mostrada abaixo para cada caixa. O primeiro POST será uma <code>SubscriptionConfirmation</code> — nós a confirmamos automaticamente. Outros provedores (Mailgun, Postmark, IMAP) serão habilitados futuramente.
           </p>
         </div>
       </div>
@@ -101,8 +96,8 @@
         class="rounded-lg border border-[var(--border-default)] bg-[var(--surface-default)] p-8 text-center text-sm text-[var(--text-secondary)]"
       >
         <Mail class="mx-auto mb-3 h-10 w-10 text-[var(--text-tertiary)]" />
-        <p>No inbound mailboxes yet.</p>
-        <p class="mt-1">Click <strong>New mailbox</strong> to add one.</p>
+        <p>Nenhuma caixa de e-mail de entrada ainda.</p>
+        <p class="mt-1">Clique <strong>Nova caixa de e-mail</strong> para adicionar um.</p>
       </section>
     {:else}
       <ul class="space-y-3">
@@ -133,21 +128,21 @@
                   </span>
                   {#if !mailbox.is_active}
                     <span class="rounded-full bg-slate-200 px-2 py-0.5 text-xs text-slate-700 dark:bg-slate-700 dark:text-slate-200">
-                      Inactive
+                      Inativo
                     </span>
                   {/if}
                 </div>
                 <div class="flex items-center gap-1">
                   <Button type="submit" size="sm" class="gap-1">
                     <Save class="h-3.5 w-3.5" />
-                    Save
+                    Salvar
                   </Button>
                 </div>
               </header>
 
               <div class="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
                 <div class="space-y-1">
-                  <Label class="text-xs">Webhook URL</Label>
+                  <Label class="text-xs">URL do webhook</Label>
                   <div class="flex items-center gap-1">
                     <code class="flex-1 truncate rounded bg-[var(--surface-muted)] px-2 py-1 text-[11px]">
                       {webhookUrl(mailbox.id)}
@@ -157,14 +152,14 @@
                       variant="ghost"
                       size="sm"
                       onclick={() => copyToClipboard(webhookUrl(mailbox.id))}
-                      title="Copy URL"
+                      title="Copiar URL"
                     >
                       <Copy class="h-3.5 w-3.5" />
                     </Button>
                   </div>
                 </div>
                 <div class="space-y-1">
-                  <Label class="text-xs">Webhook secret</Label>
+                  <Label class="text-xs">Segredo do webhook</Label>
                   <div class="flex items-center gap-1">
                     <code class="flex-1 truncate rounded bg-[var(--surface-muted)] px-2 py-1 text-[11px]">
                       {mailbox.webhook_secret}
@@ -174,7 +169,7 @@
                       variant="ghost"
                       size="sm"
                       onclick={() => copyToClipboard(mailbox.webhook_secret)}
-                      title="Copy secret"
+                      title="Copiar segredo"
                     >
                       <Copy class="h-3.5 w-3.5" />
                     </Button>
@@ -182,7 +177,7 @@
                 </div>
 
                 <div class="space-y-1">
-                  <Label class="text-xs">Default priority</Label>
+                  <Label class="text-xs">Prioridade padrão</Label>
                   <select
                     name="default_priority"
                     value={mailbox.default_priority}
@@ -195,7 +190,7 @@
                 </div>
 
                 <div class="space-y-1">
-                  <Label class="text-xs">Default ticket type</Label>
+                  <Label class="text-xs">Tipo de ticket padrão</Label>
                   <select
                     name="default_case_type"
                     value={mailbox.default_case_type || ''}
@@ -208,13 +203,13 @@
                 </div>
 
                 <div class="space-y-1 sm:col-span-2">
-                  <Label class="text-xs">Default assignee</Label>
+                  <Label class="text-xs">Responsável padrão</Label>
                   <select
                     name="default_assignee_id"
                     value={mailbox.default_assignee?.id || ''}
                     class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-3 py-2 text-sm"
                   >
-                    <option value="">— Unassigned —</option>
+                    <option value="">— Não atribuído —</option>
                     {#each profiles as p (p.id)}
                       <option value={p.id}>{p.name}</option>
                     {/each}
@@ -245,7 +240,7 @@
                   class="gap-1 text-[var(--color-danger-default)]"
                 >
                   <Trash2 class="h-3.5 w-3.5" />
-                  Delete mailbox
+                  Excluir caixa de e-mail
                 </Button>
               </form>
             </div>
@@ -259,9 +254,9 @@
 <Dialog.Root bind:open={dialogOpen}>
   <Dialog.Content class="sm:max-w-md">
     <Dialog.Header>
-      <Dialog.Title>New inbound mailbox</Dialog.Title>
+      <Dialog.Title>Nova caixa de e-mail de entrada</Dialog.Title>
       <Dialog.Description>
-        Configure an address customers can email to open tickets.
+        Configure um endereço para o qual os clientes possam escrever para abrir tickets.
       </Dialog.Description>
     </Dialog.Header>
 
@@ -277,7 +272,7 @@
       <input type="hidden" name="is_active" value="true" />
 
       <div class="space-y-1.5">
-        <Label for="address">Email address *</Label>
+        <Label for="address">Endereço de e-mail *</Label>
         <Input
           id="address"
           name="address"
@@ -287,12 +282,12 @@
           bind:value={dialogAddress}
         />
         <p class="text-xs text-[var(--text-secondary)]">
-          Must match the domain configured in your SES Receipt Rule.
+          Deve corresponder ao domínio configurado na sua SES Receipt Rule.
         </p>
       </div>
 
       <div class="space-y-1.5">
-        <Label for="default_priority">Default priority</Label>
+        <Label for="default_priority">Prioridade padrão</Label>
         <select
           id="default_priority"
           name="default_priority"
@@ -306,7 +301,7 @@
       </div>
 
       <div class="space-y-1.5">
-        <Label for="default_case_type">Default ticket type</Label>
+        <Label for="default_case_type">Tipo de ticket padrão</Label>
         <select
           id="default_case_type"
           name="default_case_type"
@@ -320,14 +315,14 @@
       </div>
 
       <div class="space-y-1.5">
-        <Label for="default_assignee_id">Default assignee</Label>
+        <Label for="default_assignee_id">Responsável padrão</Label>
         <select
           id="default_assignee_id"
           name="default_assignee_id"
           bind:value={dialogAssigneeId}
           class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-3 py-2 text-sm"
         >
-          <option value="">— Unassigned —</option>
+          <option value="">— Não atribuído —</option>
           {#each profiles as p (p.id)}
             <option value={p.id}>{p.name}</option>
           {/each}
@@ -336,9 +331,9 @@
 
       <Dialog.Footer>
         <Button type="button" variant="outline" onclick={() => (dialogOpen = false)}>
-          Cancel
+          Cancelar
         </Button>
-        <Button type="submit">Create</Button>
+        <Button type="submit">Criar</Button>
       </Dialog.Footer>
     </form>
   </Dialog.Content>

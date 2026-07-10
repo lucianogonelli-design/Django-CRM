@@ -67,7 +67,7 @@ export async function load({ params, locals, cookies }) {
     console.error('Error loading board:', err);
 
     if (err.message.includes('404') || err.message.includes('not found')) {
-      throw error(404, 'Board not found');
+      throw error(404, 'Quadro não encontrado');
     }
 
     throw error(500, err.message || 'Failed to load board');
@@ -89,7 +89,7 @@ export const actions = {
       const color = formData.get('color')?.toString() || '#6B7280';
 
       if (!name) {
-        return fail(400, { error: 'Column name is required' });
+        return fail(400, { error: 'O nome da coluna é obrigatório' });
       }
 
       await apiRequest(
@@ -123,7 +123,7 @@ export const actions = {
       const priority = formData.get('priority')?.toString() || 'medium';
 
       if (!columnId || !title) {
-        return fail(400, { error: 'Column ID and title are required' });
+        return fail(400, { error: 'ID e título da coluna são obrigatórios' });
       }
 
       await apiRequest(
@@ -163,7 +163,7 @@ export const actions = {
       const priority = formData.get('priority')?.toString();
 
       if (!taskId) {
-        return fail(400, { error: 'Task ID is required' });
+        return fail(400, { error: 'O ID da tarefa é obrigatório' });
       }
 
       /** @type {Record<string, unknown>} */
@@ -201,7 +201,7 @@ export const actions = {
       const taskId = formData.get('taskId')?.toString();
 
       if (!taskId) {
-        return fail(400, { error: 'Task ID is required' });
+        return fail(400, { error: 'O ID da tarefa é obrigatório' });
       }
 
       await apiRequest(
@@ -232,7 +232,7 @@ export const actions = {
       const order = parseInt(formData.get('order')?.toString() || '0');
 
       if (!taskId || !columnId) {
-        return fail(400, { error: 'Task ID and column ID are required' });
+        return fail(400, { error: 'ID da tarefa e ID da coluna são obrigatórios' });
       }
 
       await apiRequest(

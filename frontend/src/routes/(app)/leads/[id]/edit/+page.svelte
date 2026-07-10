@@ -36,10 +36,10 @@
     return async ({ result, update }) => {
       submitting = false;
       if (result.type === 'redirect') {
-        toast.success('Lead updated');
+        toast.success('Lead atualizado');
         await update();
       } else if (result.type === 'failure') {
-        toast.error(/** @type {any} */ (result.data)?.error || 'Failed to update');
+        toast.error(/** @type {any} */ (result.data)?.error || 'Falha ao atualizar');
         await update({ reset: false });
       }
     };
@@ -70,7 +70,7 @@
   breadcrumb={[
     { label: 'Leads', href: '/leads' },
     { label: displayName, href: lead?.id ? `/leads/${lead.id}` : '/leads' },
-    { label: 'Edit' }
+    { label: 'Editar' }
   ]}
 />
 
@@ -78,17 +78,17 @@
   {#snippet children()}
     <!-- Section 1: Basics -->
     <section class="flex flex-col gap-3">
-      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Basics</h3>
+      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Informações básicas</h3>
 
       <div class="flex flex-col gap-1.5">
-        <Label for="lead-title">Title <span class="text-[color:var(--red)]">*</span></Label>
+        <Label for="lead-title">Título <span class="text-[color:var(--red)]">*</span></Label>
         <Input id="lead-title" name="title" required maxlength="200"
-               value={fv('title', lead?.title)} placeholder="Lead title" />
+               value={fv('title', lead?.title)} placeholder="Título do lead" />
       </div>
 
       <div class="grid grid-cols-[100px_1fr_1fr] gap-3">
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-salutation">Salutation</Label>
+          <Label for="lead-salutation">Tratamento</Label>
           <select id="lead-salutation" name="salutation"
                   class="flex h-9 w-full rounded-[var(--r-md)] border border-[color:var(--border)] bg-[color:var(--bg-input)] px-3 text-[13px] text-[color:var(--text)] outline-none hover:border-[color:var(--border-strong)] focus-visible:border-[color:var(--text)] focus-visible:shadow-[0_0_0_3px_var(--focus-ring)]">
             <option value="" selected={!fv('salutation', lead?.salutation)}></option>
@@ -98,12 +98,12 @@
           </select>
         </div>
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-first-name">First name</Label>
+          <Label for="lead-first-name">Nome</Label>
           <Input id="lead-first-name" name="firstName" maxlength="50"
                  value={fv('firstName', lead?.first_name)} />
         </div>
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-last-name">Last name</Label>
+          <Label for="lead-last-name">Sobrenome</Label>
           <Input id="lead-last-name" name="lastName" maxlength="50"
                  value={fv('lastName', lead?.last_name)} />
         </div>
@@ -112,23 +112,23 @@
 
     <!-- Section 2: Contact -->
     <section class="flex flex-col gap-3">
-      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Contact</h3>
+      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Contato</h3>
 
       <div class="grid grid-cols-2 gap-3">
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-email">Email</Label>
+          <Label for="lead-email">E-mail</Label>
           <Input id="lead-email" name="email" type="email" maxlength="254"
                  value={fv('email', lead?.email)} />
         </div>
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-phone">Phone</Label>
+          <Label for="lead-phone">Telefone</Label>
           <Input id="lead-phone" name="phone" type="tel" maxlength="20"
                  value={fv('phone', lead?.phone)} />
         </div>
       </div>
 
       <div class="flex flex-col gap-1.5">
-        <Label for="lead-job-title">Job title</Label>
+        <Label for="lead-job-title">Cargo</Label>
         <Input id="lead-job-title" name="jobTitle" maxlength="100"
                value={fv('jobTitle', lead?.job_title)} />
       </div>
@@ -136,17 +136,17 @@
 
     <!-- Section 3: Company -->
     <section class="flex flex-col gap-3">
-      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Company</h3>
+      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Empresa</h3>
 
       <div class="flex flex-col gap-1.5">
-        <Label for="lead-company">Company</Label>
+        <Label for="lead-company">Empresa</Label>
         <Input id="lead-company" name="company" maxlength="255"
                value={fv('company', lead?.company_name)} />
       </div>
 
       <div class="grid grid-cols-2 gap-3">
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-website">Website</Label>
+          <Label for="lead-website">Site</Label>
           <Input id="lead-website" name="website" type="url" maxlength="255" placeholder="https://"
                  value={fv('website', lead?.website)} />
         </div>
@@ -158,15 +158,15 @@
       </div>
 
       <div class="flex flex-col gap-1.5">
-        <Label for="lead-industry">Industry</Label>
-        <Input id="lead-industry" name="industry" maxlength="100" placeholder="e.g. Software, Healthcare"
+        <Label for="lead-industry">Setor</Label>
+        <Input id="lead-industry" name="industry" maxlength="100" placeholder="ex.: Software, Saúde"
                value={fv('industry', lead?.industry)} />
       </div>
     </section>
 
     <!-- Section 4: Classification -->
     <section class="flex flex-col gap-3">
-      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Classification</h3>
+      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Classificação</h3>
 
       <div class="grid grid-cols-3 gap-3">
         <div class="flex flex-col gap-1.5">
@@ -179,7 +179,7 @@
           </select>
         </div>
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-source">Source</Label>
+          <Label for="lead-source">Origem</Label>
           <select id="lead-source" name="source"
                   class="flex h-9 w-full rounded-[var(--r-md)] border border-[color:var(--border)] bg-[color:var(--bg-input)] px-3 text-[13px] text-[color:var(--text)] outline-none hover:border-[color:var(--border-strong)] focus-visible:border-[color:var(--text)] focus-visible:shadow-[0_0_0_3px_var(--focus-ring)]">
             <option value="">—</option>
@@ -189,7 +189,7 @@
           </select>
         </div>
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-rating">Rating</Label>
+          <Label for="lead-rating">Classificação</Label>
           <select id="lead-rating" name="rating"
                   class="flex h-9 w-full rounded-[var(--r-md)] border border-[color:var(--border)] bg-[color:var(--bg-input)] px-3 text-[13px] text-[color:var(--text)] outline-none hover:border-[color:var(--border-strong)] focus-visible:border-[color:var(--text)] focus-visible:shadow-[0_0_0_3px_var(--focus-ring)]">
             <option value="">—</option>
@@ -203,16 +203,16 @@
 
     <!-- Section 5: Opportunity -->
     <section class="flex flex-col gap-3">
-      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Opportunity</h3>
+      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Oportunidade</h3>
 
       <div class="grid grid-cols-[1fr_140px] gap-3">
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-opp-amount">Estimated value</Label>
+          <Label for="lead-opp-amount">Valor estimado</Label>
           <Input id="lead-opp-amount" name="opportunityAmount" type="number" min="0" step="0.01"
                  value={fv('opportunityAmount', lead?.opportunity_amount)} placeholder="0.00" />
         </div>
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-currency">Currency</Label>
+          <Label for="lead-currency">Moeda</Label>
           <select id="lead-currency" name="currency"
                   class="flex h-9 w-full rounded-[var(--r-md)] border border-[color:var(--border)] bg-[color:var(--bg-input)] px-3 text-[13px] text-[color:var(--text)] outline-none hover:border-[color:var(--border-strong)] focus-visible:border-[color:var(--text)] focus-visible:shadow-[0_0_0_3px_var(--focus-ring)]">
             {#each currencyChoices as c (c.value)}
@@ -224,12 +224,12 @@
 
       <div class="grid grid-cols-2 gap-3">
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-probability">Probability</Label>
+          <Label for="lead-probability">Probabilidade</Label>
           <Input id="lead-probability" name="probability" type="number" min="0" max="100" step="1"
                  value={fv('probability', lead?.probability)} placeholder="0–100" />
         </div>
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-close-date">Close date</Label>
+          <Label for="lead-close-date">Data de fechamento</Label>
           <Input id="lead-close-date" name="closeDate" type="date"
                  value={fv('closeDate', lead?.close_date)} />
         </div>
@@ -238,34 +238,34 @@
 
     <!-- Section 6: Address -->
     <section class="flex flex-col gap-3">
-      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Address</h3>
+      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Endereço</h3>
 
       <div class="flex flex-col gap-1.5">
-        <Label for="lead-address-line">Street</Label>
+        <Label for="lead-address-line">Rua</Label>
         <Input id="lead-address-line" name="addressLine" maxlength="255"
                value={fv('addressLine', lead?.address_line)} />
       </div>
 
       <div class="grid grid-cols-[1fr_120px_140px] gap-3">
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-city">City</Label>
+          <Label for="lead-city">Cidade</Label>
           <Input id="lead-city" name="city" maxlength="100"
                  value={fv('city', lead?.city)} />
         </div>
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-state">State</Label>
+          <Label for="lead-state">Estado</Label>
           <Input id="lead-state" name="state" maxlength="100"
                  value={fv('state', lead?.state)} />
         </div>
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-postcode">Postcode</Label>
+          <Label for="lead-postcode">CEP</Label>
           <Input id="lead-postcode" name="postcode" maxlength="20"
                  value={fv('postcode', lead?.postcode)} />
         </div>
       </div>
 
       <div class="flex flex-col gap-1.5">
-        <Label for="lead-country">Country</Label>
+        <Label for="lead-country">País</Label>
         <Input id="lead-country" name="country" maxlength="100"
                value={fv('country', lead?.country)} />
       </div>
@@ -273,23 +273,23 @@
 
     <!-- Section 7: Activity -->
     <section class="flex flex-col gap-3">
-      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Activity</h3>
+      <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--text-subtle)]">Atividade</h3>
 
       <div class="grid grid-cols-2 gap-3">
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-last-contacted">Last contacted</Label>
+          <Label for="lead-last-contacted">Último contato em</Label>
           <Input id="lead-last-contacted" name="lastContacted" type="date"
                  value={fv('lastContacted', lead?.last_contacted)} />
         </div>
         <div class="flex flex-col gap-1.5">
-          <Label for="lead-next-follow-up">Next follow-up</Label>
+          <Label for="lead-next-follow-up">Próximo acompanhamento</Label>
           <Input id="lead-next-follow-up" name="nextFollowUp" type="date"
                  value={fv('nextFollowUp', lead?.next_follow_up)} />
         </div>
       </div>
 
       <div class="flex flex-col gap-1.5">
-        <Label for="lead-description">Description</Label>
+        <Label for="lead-description">Descrição</Label>
         <textarea id="lead-description" name="description" rows="5"
                   class="flex w-full resize-y rounded-[var(--r-md)] border border-[color:var(--border)] bg-[color:var(--bg-input)] px-3 py-2 text-[13px] text-[color:var(--text)] outline-none hover:border-[color:var(--border-strong)] focus-visible:border-[color:var(--text)] focus-visible:shadow-[0_0_0_3px_var(--focus-ring)]">{fv('description', lead?.description)}</textarea>
       </div>
@@ -298,11 +298,11 @@
 
   {#snippet actions()}
     <Button type="button" variant="ghost" onclick={() => goto(lead?.id ? `/leads/${lead.id}` : '/leads')}>
-      Cancel
+      Cancelar
     </Button>
     <Button type="submit" disabled={submitting}>
       {#if submitting}<Loader2 class="mr-1 size-3.5 animate-spin" />{/if}
-      Save changes
+      Salvar alterações
     </Button>
   {/snippet}
 </FormShell>

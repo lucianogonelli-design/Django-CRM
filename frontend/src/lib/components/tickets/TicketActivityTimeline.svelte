@@ -149,7 +149,7 @@
       case 'EMAIL_RECEIVED':
         return m.from_address
           ? `Received email from ${m.from_address}`
-          : 'Received inbound email';
+          : 'E-mail de entrada recebido';
       default:
         return `${who} ${a.action.toLowerCase().replace(/_/g, ' ')}`;
     }
@@ -186,7 +186,7 @@
   </div>
 
   {#if activities.length === 0}
-    <p class="text-sm text-[var(--text-secondary)]">No activity yet.</p>
+    <p class="text-sm text-[var(--text-secondary)]">Nenhuma atividade ainda.</p>
   {:else}
     <ol class="space-y-3">
       {#each activities as a (a.id)}

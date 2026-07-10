@@ -13,7 +13,7 @@ export async function load({ url, locals, cookies }) {
   const org = locals.org;
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   // Parse filter params from URL
@@ -123,7 +123,7 @@ export const actions = {
       const templateId = form.get('templateId')?.toString();
 
       if (!templateId) {
-        return fail(400, { error: 'Template ID is required' });
+        return fail(400, { error: 'O ID do modelo é obrigatório' });
       }
 
       const templateData = {
@@ -158,7 +158,7 @@ export const actions = {
       const templateId = form.get('templateId')?.toString();
 
       if (!templateId) {
-        return fail(400, { error: 'Template ID is required' });
+        return fail(400, { error: 'O ID do modelo é obrigatório' });
       }
 
       await apiRequest(

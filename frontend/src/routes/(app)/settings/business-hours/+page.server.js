@@ -30,7 +30,7 @@ function normalizeTime(raw) {
 export async function load({ cookies, locals }) {
   const profile = locals.profile;
   if (profile?.role !== 'ADMIN' && !profile?.is_organization_admin) {
-    throw error(403, 'Only admins can manage business hours');
+    throw error(403, 'Somente administradores podem gerenciar o horário comercial');
   }
 
   try {
@@ -42,7 +42,7 @@ export async function load({ cookies, locals }) {
     return { calendar };
   } catch (err) {
     console.error('Failed to load business calendar:', err);
-    throw error(500, 'Failed to load business calendar');
+    throw error(500, 'Falha ao carregar calendário comercial');
   }
 }
 
@@ -52,7 +52,7 @@ export const actions = {
     const formData = await request.formData();
     const id = formData.get('id');
     if (!id) {
-      return fail(400, { error: 'Missing calendar id' });
+      return fail(400, { error: 'ID do calendário ausente' });
     }
 
     /** @type {Record<string, unknown>} */
@@ -93,7 +93,7 @@ export const actions = {
     const date = formData.get('date');
     const name = formData.get('name');
     if (!id || !date || !name) {
-      return fail(400, { error: 'Date and name are required' });
+      return fail(400, { error: 'Data e nome são obrigatórios' });
     }
     try {
       await apiRequest(
@@ -113,7 +113,7 @@ export const actions = {
     const id = formData.get('id');
     const hid = formData.get('hid');
     if (!id || !hid) {
-      return fail(400, { error: 'Missing holiday id' });
+      return fail(400, { error: 'ID do feriado ausente' });
     }
     try {
       await apiRequest(

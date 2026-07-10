@@ -13,7 +13,7 @@ export async function load({ url, locals, cookies }) {
   const org = locals.org;
 
   if (!org) {
-    throw error(401, 'Organization context required');
+    throw error(401, 'Contexto da organização é obrigatório');
   }
 
   // Parse filter params from URL
@@ -319,7 +319,7 @@ export const actions = {
       const estimateId = form.get('estimateId')?.toString();
 
       if (!estimateId) {
-        return fail(400, { error: 'Estimate ID is required' });
+        return fail(400, { error: 'O ID do orçamento é obrigatório' });
       }
 
       // Build estimate data
@@ -389,7 +389,7 @@ export const actions = {
       const estimateId = form.get('estimateId')?.toString();
 
       if (!estimateId) {
-        return fail(400, { error: 'Estimate ID is required' });
+        return fail(400, { error: 'O ID do orçamento é obrigatório' });
       }
 
       await apiRequest(
@@ -411,7 +411,7 @@ export const actions = {
       const estimateId = form.get('estimateId')?.toString();
 
       if (!estimateId) {
-        return fail(400, { error: 'Estimate ID is required' });
+        return fail(400, { error: 'O ID do orçamento é obrigatório' });
       }
 
       await apiRequest(
@@ -420,7 +420,7 @@ export const actions = {
         { cookies, org: locals.org }
       );
 
-      return { success: true, message: 'Estimate sent successfully' };
+      return { success: true, message: 'Orçamento enviado com sucesso' };
     } catch (err) {
       console.error('Error sending estimate:', err);
       return fail(400, { error: err.message || 'Failed to send estimate' });
@@ -433,7 +433,7 @@ export const actions = {
       const estimateId = form.get('estimateId')?.toString();
 
       if (!estimateId) {
-        return fail(400, { error: 'Estimate ID is required' });
+        return fail(400, { error: 'O ID do orçamento é obrigatório' });
       }
 
       const response = await apiRequest(
@@ -444,7 +444,7 @@ export const actions = {
 
       return {
         success: true,
-        message: 'Estimate converted to invoice',
+        message: 'Orçamento convertido em fatura',
         invoiceId: response.invoice?.id
       };
     } catch (err) {
@@ -459,7 +459,7 @@ export const actions = {
       const estimateId = form.get('estimateId')?.toString();
 
       if (!estimateId) {
-        return fail(400, { error: 'Estimate ID is required' });
+        return fail(400, { error: 'O ID do orçamento é obrigatório' });
       }
 
       await apiRequest(
@@ -471,7 +471,7 @@ export const actions = {
         { cookies, org: locals.org }
       );
 
-      return { success: true, message: 'Estimate marked as accepted' };
+      return { success: true, message: 'Orçamento marcado como aceito' };
     } catch (err) {
       console.error('Error accepting estimate:', err);
       return fail(400, { error: err.message || 'Failed to accept estimate' });
@@ -484,7 +484,7 @@ export const actions = {
       const estimateId = form.get('estimateId')?.toString();
 
       if (!estimateId) {
-        return fail(400, { error: 'Estimate ID is required' });
+        return fail(400, { error: 'O ID do orçamento é obrigatório' });
       }
 
       await apiRequest(
@@ -496,7 +496,7 @@ export const actions = {
         { cookies, org: locals.org }
       );
 
-      return { success: true, message: 'Estimate marked as declined' };
+      return { success: true, message: 'Orçamento marcado como recusado' };
     } catch (err) {
       console.error('Error declining estimate:', err);
       return fail(400, { error: err.message || 'Failed to decline estimate' });
@@ -508,7 +508,7 @@ export const actions = {
       const form = await request.formData();
       const estimateId = form.get('estimateId')?.toString();
       if (!estimateId) {
-        return fail(400, { error: 'Estimate ID is required' });
+        return fail(400, { error: 'O ID do orçamento é obrigatório' });
       }
 
       const raw = form.get('custom_fields')?.toString() || '{}';
@@ -520,7 +520,7 @@ export const actions = {
           parsed = /** @type {Record<string, unknown>} */ (candidate);
         }
       } catch {
-        return fail(400, { error: 'Invalid custom fields payload' });
+        return fail(400, { error: 'Payload de campos personalizados inválido' });
       }
 
       await apiRequest(

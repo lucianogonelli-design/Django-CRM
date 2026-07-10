@@ -3,7 +3,7 @@ import { apiRequest } from '$lib/api-helpers.js';
 
 /** @type {import('./$types').PageServerLoad} */
 export async function load({ params, locals, cookies }) {
-  if (!locals.org) throw error(401, 'Organization context required');
+  if (!locals.org) throw error(401, 'Contexto da organização é obrigatório');
 
   try {
     const detail = await apiRequest(
@@ -11,7 +11,7 @@ export async function load({ params, locals, cookies }) {
       {},
       { cookies, org: locals.org }
     );
-    if (!detail || !detail.id) throw error(404, 'Solution not found');
+    if (!detail || !detail.id) throw error(404, 'Solução não encontrada');
     return { solution: detail };
   } catch (err) {
     if (err?.status) throw err;
@@ -27,7 +27,7 @@ export const actions = {
     const title = form.get('title')?.toString().trim();
     const description = form.get('description')?.toString() || '';
     const status = form.get('status')?.toString() || 'draft';
-    if (!title) return fail(400, { error: 'Title is required' });
+    if (!title) return fail(400, { error: 'O título é obrigatório' });
 
     try {
       await apiRequest(

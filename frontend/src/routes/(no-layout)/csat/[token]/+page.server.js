@@ -44,7 +44,7 @@ export const actions = {
     const rating = Number(form.get('rating'));
     const comment = (form.get('comment')?.toString() || '').trim();
     if (!Number.isFinite(rating) || rating < 1 || rating > 5) {
-      return fail(400, { error: 'Please pick a rating between 1 and 5.' });
+      return fail(400, { error: 'Escolha uma avaliação entre 1 e 5.' });
     }
     const res = await fetch(`${API_BASE_URL}/public/csat/${params.token}/`, {
       method: 'POST',
@@ -52,10 +52,10 @@ export const actions = {
       body: JSON.stringify({ rating, comment })
     });
     if (res.status === 410) {
-      return fail(410, { error: 'This survey link has expired.' });
+      return fail(410, { error: 'Este link de pesquisa expirou.' });
     }
     if (res.status === 409) {
-      return fail(409, { error: 'This survey is locked — the edit window has closed.' });
+      return fail(409, { error: 'Esta pesquisa está bloqueada — a janela de edição foi encerrada.' });
     }
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));

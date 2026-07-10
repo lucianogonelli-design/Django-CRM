@@ -74,7 +74,7 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body?.error || 'Close failed');
+        toast.error(body?.error || 'Falha ao fechar');
         return;
       }
       const data = await res.json();
@@ -98,10 +98,10 @@
 >
   <Dialog.Content class="sm:max-w-lg">
     <Dialog.Header>
-      <Dialog.Title>Close ticket with children</Dialog.Title>
+      <Dialog.Title>Fechar ticket com filhos</Dialog.Title>
       <Dialog.Description>
-        Close <strong>{ticketSubject}</strong>{childCount > 0
-          ? ` and review the ${childCount} linked child ticket${childCount === 1 ? '' : 's'} below.`
+        Fechar <strong>{ticketSubject}</strong>{childCount > 0
+          ? ` e revise ${childCount === 1 ? 'o' : 'os'} ${childCount} ticket${childCount === 1 ? '' : 's'} filho${childCount === 1 ? '' : 's'} vinculado${childCount === 1 ? '' : 's'} abaixo.`
           : '.'}
       </Dialog.Description>
     </Dialog.Header>
@@ -114,7 +114,7 @@
       {:else if openDescendants.length > 0}
         <div class="rounded-md border border-amber-200 bg-amber-50 p-3 text-sm dark:border-amber-900/40 dark:bg-amber-900/20">
           <p class="mb-1 font-medium text-amber-900 dark:text-amber-100">
-            {openDescendants.length} open child ticket{openDescendants.length === 1 ? '' : 's'}:
+            {openDescendants.length} ticket{openDescendants.length === 1 ? '' : 's'} filho{openDescendants.length === 1 ? '' : 's'} em aberto:
           </p>
           <ul class="space-y-0.5 text-xs">
             {#each openDescendants as d (d.id)}
@@ -127,7 +127,7 @@
         </div>
       {:else if childCount > 0}
         <p class="text-xs text-[var(--text-secondary)]">
-          All linked children are already closed. Cascade is a no-op.
+          Todos os filhos vinculados já estão fechados. A cascata não terá efeito.
         </p>
       {/if}
 
@@ -139,9 +139,9 @@
           disabled={openDescendants.length === 0}
         />
         <span>
-          <span class="font-medium">Also close all open children</span>
+          <span class="font-medium">Fechar também todos os filhos abertos</span>
           <span class="block text-xs text-[var(--text-secondary)]">
-            Adds a "PARENT_CLOSED_CASCADE" audit row to each child.
+            Adiciona um registro de auditoria "PARENT_CLOSED_CASCADE" a cada filho.
           </span>
         </span>
       </label>
@@ -154,7 +154,7 @@
           id="resolution-comment"
           bind:value={comment}
           rows="3"
-          placeholder="Shared note recorded against each cascaded child"
+          placeholder="Nota compartilhada registrada em cada filho fechado em cascata"
           class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] p-2 text-sm"
         ></textarea>
       </div>
@@ -167,11 +167,11 @@
         onclick={() => (open = false)}
         disabled={submitting}
       >
-        Cancel
+        Cancelar
       </Button>
       <Button type="button" disabled={submitting} onclick={submit}>
         {#if submitting}<Loader2 class="mr-1 h-3.5 w-3.5 animate-spin" />{/if}
-        Close ticket
+        Fechar ticket
       </Button>
     </Dialog.Footer>
   </Dialog.Content>

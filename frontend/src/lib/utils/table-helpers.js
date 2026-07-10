@@ -124,29 +124,29 @@ export function getVisibleColumnCount(columns) {
 export const leadStatusOptions = [
   {
     value: 'ASSIGNED',
-    label: 'Assigned',
+    label: 'Atribuído',
     color: 'bg-[var(--stage-new-bg)] text-[var(--stage-new)] dark:bg-[var(--stage-new)]/15'
   },
   {
     value: 'IN_PROCESS',
-    label: 'In Process',
+    label: 'Em processamento',
     color:
       'bg-[var(--stage-contacted-bg)] text-[var(--stage-contacted)] dark:bg-[var(--stage-contacted)]/15'
   },
   {
     value: 'CONVERTED',
-    label: 'Converted',
+    label: 'Convertido',
     color: 'bg-[var(--stage-won-bg)] text-[var(--stage-won)] dark:bg-[var(--stage-won)]/15'
   },
   {
     value: 'RECYCLED',
-    label: 'Recycled',
+    label: 'Reciclado',
     color:
       'bg-[var(--color-primary-light)] text-[var(--color-primary-default)] dark:bg-[var(--color-primary-default)]/15'
   },
   {
     value: 'CLOSED',
-    label: 'Closed',
+    label: 'Fechado',
     color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]'
   }
 ];
@@ -155,17 +155,17 @@ export const leadStatusOptions = [
 export const leadRatingOptions = [
   {
     value: 'HOT',
-    label: 'Hot',
+    label: 'Quente',
     color: 'bg-[var(--lead-hot-bg)] text-[var(--lead-hot)] dark:bg-[var(--lead-hot)]/15'
   },
   {
     value: 'WARM',
-    label: 'Warm',
+    label: 'Morno',
     color: 'bg-[var(--lead-warm-bg)] text-[var(--lead-warm)] dark:bg-[var(--lead-warm)]/15'
   },
   {
     value: 'COLD',
-    label: 'Cold',
+    label: 'Frio',
     color: 'bg-[var(--lead-cold-bg)] text-[var(--lead-cold)] dark:bg-[var(--lead-cold)]/15'
   }
 ];
@@ -174,13 +174,13 @@ export const leadRatingOptions = [
 export const priorityOptions = [
   {
     value: 'URGENT',
-    label: 'Urgent',
+    label: 'Urgente',
     color:
       'bg-[var(--priority-urgent-bg)] text-[var(--priority-urgent)] dark:bg-[var(--priority-urgent)]/15'
   },
   {
     value: 'HIGH',
-    label: 'High',
+    label: 'Alta',
     color:
       'bg-[var(--priority-high-bg)] text-[var(--priority-high)] dark:bg-[var(--priority-high)]/15'
   },
@@ -192,13 +192,13 @@ export const priorityOptions = [
   },
   {
     value: 'MEDIUM',
-    label: 'Medium',
+    label: 'Média',
     color:
       'bg-[var(--priority-medium-bg)] text-[var(--priority-medium)] dark:bg-[var(--priority-medium)]/15'
   },
   {
     value: 'LOW',
-    label: 'Low',
+    label: 'Baixa',
     color: 'bg-[var(--priority-low-bg)] text-[var(--priority-low)] dark:bg-[var(--priority-low)]/15'
   }
 ];
@@ -207,31 +207,31 @@ export const priorityOptions = [
 export const taskStatusOptions = [
   {
     value: 'NOT STARTED',
-    label: 'Not Started',
+    label: 'Não iniciada',
     color:
       'bg-[var(--task-upcoming-bg)] text-[var(--task-upcoming)] dark:bg-[var(--task-upcoming)]/15'
   },
   {
     value: 'IN PROGRESS',
-    label: 'In Progress',
+    label: 'Em andamento',
     color:
       'bg-[var(--task-due-today-bg)] text-[var(--task-due-today)] dark:bg-[var(--task-due-today)]/15'
   },
   {
     value: 'PENDING',
-    label: 'Pending',
+    label: 'Pendente',
     color:
       'bg-[var(--color-primary-light)] text-[var(--color-primary-default)] dark:bg-[var(--color-primary-default)]/15'
   },
   {
     value: 'COMPLETED',
-    label: 'Completed',
+    label: 'Concluída',
     color:
       'bg-[var(--task-completed-bg)] text-[var(--task-completed)] dark:bg-[var(--task-completed)]/15'
   },
   {
     value: 'DEFERRED',
-    label: 'Deferred',
+    label: 'Adiada',
     color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]'
   }
 ];
@@ -240,34 +240,34 @@ export const taskStatusOptions = [
 export const ticketStatusOptions = [
   {
     value: 'New',
-    label: 'New',
+    label: 'Novo',
     color: 'bg-[var(--stage-new-bg)] text-[var(--stage-new)] dark:bg-[var(--stage-new)]/15'
   },
   {
     value: 'Assigned',
-    label: 'Assigned',
+    label: 'Atribuído',
     color:
       'bg-[var(--stage-qualified-bg)] text-[var(--stage-qualified)] dark:bg-[var(--stage-qualified)]/15'
   },
   {
     value: 'Pending',
-    label: 'Pending',
+    label: 'Pendente',
     color:
       'bg-[var(--stage-negotiation-bg)] text-[var(--stage-negotiation)] dark:bg-[var(--stage-negotiation)]/15'
   },
   {
     value: 'Closed',
-    label: 'Closed',
+    label: 'Fechado',
     color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]'
   },
   {
     value: 'Rejected',
-    label: 'Rejected',
+    label: 'Rejeitado',
     color: 'bg-[var(--stage-lost-bg)] text-[var(--stage-lost)] dark:bg-[var(--stage-lost)]/15'
   },
   {
     value: 'Duplicate',
-    label: 'Duplicate',
+    label: 'Duplicado',
     color:
       'bg-[var(--color-primary-light)] text-[var(--color-primary-default)] dark:bg-[var(--color-primary-default)]/15'
   }
@@ -277,19 +277,19 @@ export const ticketStatusOptions = [
 export const ticketTypeOptions = [
   {
     value: 'Question',
-    label: 'Question',
+    label: 'Pergunta',
     color:
       'bg-[var(--stage-qualified-bg)] text-[var(--stage-qualified)] dark:bg-[var(--stage-qualified)]/15'
   },
   {
     value: 'Incident',
-    label: 'Incident',
+    label: 'Incidente',
     color:
       'bg-[var(--color-primary-light)] text-[var(--color-primary-default)] dark:bg-[var(--color-primary-default)]/15'
   },
   {
     value: 'Problem',
-    label: 'Problem',
+    label: 'Problema',
     color: 'bg-[var(--stage-lost-bg)] text-[var(--stage-lost)] dark:bg-[var(--stage-lost)]/15'
   }
 ];
@@ -298,7 +298,7 @@ export const ticketTypeOptions = [
 export const ticketPriorityOptions = [
   {
     value: 'Low',
-    label: 'Low',
+    label: 'Baixa',
     color: 'bg-[var(--priority-low-bg)] text-[var(--priority-low)] dark:bg-[var(--priority-low)]/15'
   },
   {
@@ -309,13 +309,13 @@ export const ticketPriorityOptions = [
   },
   {
     value: 'High',
-    label: 'High',
+    label: 'Alta',
     color:
       'bg-[var(--priority-high-bg)] text-[var(--priority-high)] dark:bg-[var(--priority-high)]/15'
   },
   {
     value: 'Urgent',
-    label: 'Urgent',
+    label: 'Urgente',
     color:
       'bg-[var(--priority-urgent-bg)] text-[var(--priority-urgent)] dark:bg-[var(--priority-urgent)]/15'
   }
@@ -325,18 +325,18 @@ export const ticketPriorityOptions = [
 export const accountStatusOptions = [
   {
     value: 'ACTIVE',
-    label: 'Active',
+    label: 'Ativo',
     color:
       'bg-[var(--color-success-light)] text-[var(--color-success-default)] dark:bg-[var(--color-success-default)]/15'
   },
   {
     value: 'INACTIVE',
-    label: 'Inactive',
+    label: 'Inativo',
     color: 'bg-[var(--surface-sunken)] text-[var(--text-secondary)]'
   },
   {
     value: 'PENDING',
-    label: 'Pending',
+    label: 'Pendente',
     color:
       'bg-[var(--stage-negotiation-bg)] text-[var(--stage-negotiation)] dark:bg-[var(--stage-negotiation)]/15'
   }
@@ -346,35 +346,35 @@ export const accountStatusOptions = [
 export const opportunityStageOptions = [
   {
     value: 'PROSPECTING',
-    label: 'Prospecting',
+    label: 'Prospecção',
     color: 'bg-[var(--stage-new-bg)] text-[var(--stage-new)] dark:bg-[var(--stage-new)]/15'
   },
   {
     value: 'QUALIFICATION',
-    label: 'Qualification',
+    label: 'Qualificação',
     color:
       'bg-[var(--stage-qualified-bg)] text-[var(--stage-qualified)] dark:bg-[var(--stage-qualified)]/15'
   },
   {
     value: 'PROPOSAL',
-    label: 'Proposal',
+    label: 'Proposta',
     color:
       'bg-[var(--stage-proposal-bg)] text-[var(--stage-proposal)] dark:bg-[var(--stage-proposal)]/15'
   },
   {
     value: 'NEGOTIATION',
-    label: 'Negotiation',
+    label: 'Negociação',
     color:
       'bg-[var(--stage-negotiation-bg)] text-[var(--stage-negotiation)] dark:bg-[var(--stage-negotiation)]/15'
   },
   {
     value: 'CLOSED_WON',
-    label: 'Closed Won',
+    label: 'Fechado ganho',
     color: 'bg-[var(--stage-won-bg)] text-[var(--stage-won)] dark:bg-[var(--stage-won)]/15'
   },
   {
     value: 'CLOSED_LOST',
-    label: 'Closed Lost',
+    label: 'Fechado perdido',
     color: 'bg-[var(--stage-lost-bg)] text-[var(--stage-lost)] dark:bg-[var(--stage-lost)]/15'
   }
 ];

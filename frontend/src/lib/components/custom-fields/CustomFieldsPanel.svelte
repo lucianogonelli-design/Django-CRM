@@ -80,8 +80,8 @@
 
   {#if isEmpty}
     <p class="text-sm text-[var(--text-secondary)]">
-      No custom fields configured for {target.toLowerCase()}.
-      <a class="underline" href="/settings/custom-fields?target={target}">Manage</a>
+      Nenhum campo personalizado configurado para {target.toLowerCase()}.
+      <a class="underline" href="/settings/custom-fields?target={target}">Gerenciar</a>
     </p>
   {:else}
     <form
@@ -96,7 +96,7 @@
             toast.success(`${title} saved`);
             await invalidateAll();
           } else if (result.type === 'failure') {
-            toast.error(String(result.data?.error || 'Failed to save'));
+            toast.error(String(result.data?.error || 'Falha ao salvar'));
           }
         };
       }}
@@ -166,7 +166,7 @@
                 bind:value={draft[defn.key]}
                 class="w-full rounded-md border border-[var(--border-default)] bg-[var(--surface-default)] px-3 py-2 text-sm focus:ring-2 focus:ring-[var(--color-primary-default)]"
               >
-                <option value="">— None —</option>
+                <option value="">— Nenhum —</option>
                 {#each defn.options || [] as opt (opt.value)}
                   <option value={opt.value}>{opt.label}</option>
                 {/each}
@@ -188,7 +188,7 @@
           {:else}
             <Check class="h-3.5 w-3.5" />
           {/if}
-          Save
+          Salvar
         </Button>
       </div>
     </form>

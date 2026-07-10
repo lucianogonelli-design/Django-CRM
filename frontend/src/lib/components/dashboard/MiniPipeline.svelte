@@ -134,7 +134,7 @@
           <div class="h-4 w-px bg-[var(--border-default)]/50"></div>
           <span
             class="text-[8px] font-medium tracking-widest text-[var(--text-tertiary)]/50 uppercase"
-            >Closed</span
+            >Fechado</span
           >
           <div class="h-4 w-px bg-[var(--border-default)]/50"></div>
         </div>

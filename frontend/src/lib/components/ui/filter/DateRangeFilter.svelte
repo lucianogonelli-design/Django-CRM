@@ -37,15 +37,15 @@
   /** @type {{ label: string, shortLabel: string, getRange: () => { start: string, end: string } }[]} */
   const presets = [
     {
-      label: 'Today',
-      shortLabel: 'Today',
+      label: 'Hoje',
+      shortLabel: 'Hoje',
       getRange: () => {
         const d = todayDate.toString();
         return { start: d, end: d };
       }
     },
     {
-      label: 'Last 7 days',
+      label: 'Últimos 7 dias',
       shortLabel: '7d',
       getRange: () => ({
         start: todayDate.subtract({ days: 7 }).toString(),
@@ -53,7 +53,7 @@
       })
     },
     {
-      label: 'Last 30 days',
+      label: 'Últimos 30 dias',
       shortLabel: '30d',
       getRange: () => ({
         start: todayDate.subtract({ days: 30 }).toString(),
@@ -61,16 +61,16 @@
       })
     },
     {
-      label: 'This month',
-      shortLabel: 'Month',
+      label: 'Este mês',
+      shortLabel: 'Mês',
       getRange: () => ({
         start: todayDate.set({ day: 1 }).toString(),
         end: todayDate.toString()
       })
     },
     {
-      label: 'Last month',
-      shortLabel: 'Prev',
+      label: 'Mês passado',
+      shortLabel: 'Ant.',
       getRange: () => {
         const lastMonth = todayDate.subtract({ months: 1 });
         const lastDayOfLastMonth = lastMonth
@@ -84,7 +84,7 @@
       }
     },
     {
-      label: 'Last 90 days',
+      label: 'Últimos 90 dias',
       shortLabel: '90d',
       getRange: () => ({
         start: todayDate.subtract({ days: 90 }).toString(),
@@ -109,7 +109,7 @@
   function formatDate(dateStr) {
     if (!dateStr) return '';
     const date = new Date(dateStr);
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    return date.toLocaleDateString('pt-BR', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
   /**
@@ -118,7 +118,7 @@
   function formatDateShort(dateStr) {
     if (!dateStr) return '';
     const date = new Date(dateStr);
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return date.toLocaleDateString('pt-BR', { month: 'short', day: 'numeric' });
   }
 
   /**
@@ -195,7 +195,7 @@
               onclick={(e) => { e.stopPropagation(); e.preventDefault(); handleClear(); }}
               onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); e.preventDefault(); handleClear(); } }}
               class="-mr-1 ml-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-sm hover:bg-[color:var(--violet)]/15"
-              aria-label="Clear filter"
+              aria-label="Limpar filtro"
             >
               <X class="size-3" />
             </span>
@@ -223,7 +223,7 @@
             <span
               class="text-muted-foreground/60 text-[10px] font-semibold tracking-wider uppercase"
             >
-              Quick select
+              Seleção rápida
             </span>
           </div>
           {#each presets as preset, i}
@@ -264,7 +264,7 @@
                 </span>
               </div>
             {:else}
-              <span class="text-muted-foreground text-xs">Start date</span>
+              <span class="text-muted-foreground text-xs">Data de início</span>
             {/if}
 
             <ArrowRight class="text-muted-foreground/50 h-3 w-3" />
@@ -278,7 +278,7 @@
               </div>
             {:else}
               <span class="text-muted-foreground text-xs">
-                {selectingEnd ? 'Select end' : 'End date'}
+                {selectingEnd ? 'Selecionar fim' : 'Data final'}
               </span>
             {/if}
           </div>
@@ -292,9 +292,9 @@
             )}
           >
             {#if selectingEnd}
-              <span class="animate-pulse">Click to select end date</span>
+              <span class="animate-pulse">Clique para selecionar a data final</span>
             {:else}
-              Select start date
+              Selecionar data de início
             {/if}
           </div>
 
